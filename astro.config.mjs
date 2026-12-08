@@ -54,6 +54,7 @@ export default defineConfig({
       customCss: [
         './src/assets/styles/theme.css',
         './src/assets/styles/starlight.css',
+        './src/assets/styles/headings.css',
       ],
     }),
   ],

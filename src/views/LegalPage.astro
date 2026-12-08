@@ -1,7 +1,9 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Layout from '@/layouts/MainLayout.astro';
+import Heading from '@components/Heading.astro';
 import { localePath } from '@utils/locale';
+import { headingText } from '@/copy/headings';
 
 interface Props {
   entry: CollectionEntry<'legal'>;
@@ -12,10 +14,10 @@ const { title, description, draft_review } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<Layout title={`${title} · VitaBridge`} description={description}>
+<Layout title={`${headingText(title)} · VitaBridge`} description={description}>
   <div class="shell page-intro">
     {draft_review && <p class="legal-draft">{copy.legal.draft}</p>}
-    <h1>{title}</h1>
+    <Heading as="h1" text={title} />
     <p class="lead">{description}</p>
   </div>
   <div class="shell">

@@ -1,4 +1,5 @@
 ---
+import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 const { copy } = Astro.locals;
 const icons = ['puzzle', 'dashboard', 'share'] as const;
@@ -10,7 +11,7 @@ const icons = ['puzzle', 'dashboard', 'share'] as const;
       <span class="section-icon">
         <Icon name={icons[index]} />
       </span>
-      <h2>{title}</h2>
+      <Heading as="h2" text={title} />
       <p>{body}</p>
     </li>
   ))}

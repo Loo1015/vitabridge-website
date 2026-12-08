@@ -1,5 +1,5 @@
 ---
-title: '商标与品牌中立声明'
+title: ['商标与', '品牌中立声明']
 description: '设备和品牌名称用于说明兼容性。'
 draft_review: true
 ---

@@ -1,0 +1,13 @@
+.heading-with-phrases,
+:is(h1, h2):has(> .heading-phrase),
+.sl-heading-wrapper:has(> :is(h1, h2) > .heading-phrase) {
+  text-wrap: wrap;
+}
+
+.heading-phrase {
+  display: inline-block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}

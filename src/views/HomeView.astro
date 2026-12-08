@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/MainLayout.astro';
+import Heading from '@components/Heading.astro';
 import HeroSection from '@components/sections/landing/HeroSection.astro';
 import ClientsSection from '@components/sections/landing/ClientsSection.astro';
 import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
@@ -11,6 +12,7 @@ import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
 import { localePath } from '@utils/locale';
 import { getRelease } from '@utils/release';
 import { github } from '@utils/project';
+import { headingText } from '@/copy/headings';
 
 const { locale, copy } = Astro.locals;
 const release = await getRelease();
@@ -18,7 +20,7 @@ const path = (url: string) => localePath(locale, url);
 ---
 
 <Layout
-  title={`VitaBridge · ${copy.headline.join(locale === 'en' ? ' ' : '')}`}
+  title={`VitaBridge · ${headingText(copy.headline)}`}
   description={copy.description}
   applicationVersion={release.version}
 >
@@ -37,7 +39,7 @@ const path = (url: string) => localePath(locale, url);
       <span class="section-icon">
         <Icon name="sparks" />
       </span>
-      <h2 id="ai-title">{copy.ai.title}</h2>
+      <Heading as="h2" id="ai-title" text={copy.ai.title} />
       <p>{copy.ai.body}</p>
       <a class="text-link" href={path('/ai/')}>
         {copy.ai.more}
@@ -52,7 +54,7 @@ const path = (url: string) => localePath(locale, url);
         <Icon name="verified" />
       </span>
       <div>
-        <h2 id="privacy-title">{copy.privacy.title}</h2>
+        <Heading as="h2" id="privacy-title" text={copy.privacy.title} />
         <p>{copy.privacy.body}</p>
       </div>
       <a class="text-link" href={path('/legal/privacy/')}>
@@ -80,7 +82,7 @@ const path = (url: string) => localePath(locale, url);
   <FAQ />
   <section class="shell section">
     <div class="closing">
-      <h2>{copy.close.title}</h2>
+      <Heading as="h2" text={copy.close.title} />
       <div class="actions">
         <a class="button primary" href={path('/download/thanks/')}>
           {copy.download.button} <span class="numbers">{release.tag}</span>

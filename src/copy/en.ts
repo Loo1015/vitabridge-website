@@ -15,7 +15,7 @@ export const en: Copy = {
   description:
     'VitaBridge is an open-source Android companion and health data bridge. Connect wearables and scales, view records locally, and use Health Connect or your own AI assistant.',
   lead: 'Connect bands, watches and smart scales over Bluetooth. See your records in one place and connect Health Connect or your own AI assistant when you need them.',
-  headline: ['An open companion for', 'your devices and data'],
+  headline: 'An open companion for your devices and data',
   android: 'Android',
   license: 'AGPLv3 open source',
   demo: {

@@ -1,3 +1,5 @@
+import { headingPhrases } from './headings';
+
 export const zh = {
   nav: {
     features: '功能',
@@ -13,7 +15,7 @@ export const zh = {
   description:
     'VitaBridge 是开源 Android 硬件伴侣和健康数据桥梁。用蓝牙直连多品牌穿戴与体脂秤，在本机查看记录，按需接入 Health Connect 和 AI 助理。',
   lead: '用蓝牙连接手环、手表和体脂秤，在一处查看健康记录。需要时，把数据接到 Health Connect 或自己的 AI 助理。',
-  headline: ['开源硬件伴侣，', '开放健康数据桥梁'],
+  headline: headingPhrases('开源硬件伴侣，', '开放健康数据桥梁'),
   android: 'Android',
   license: 'AGPLv3 开源',
   demo: {
@@ -30,28 +32,28 @@ export const zh = {
       body: '支持的手环、手表与体脂秤可以直接与手机同步，日常使用无需厂商 App。部分型号配对时需要授权密钥。',
     },
     {
-      title: '把日常记录放在一处',
+      title: headingPhrases('把日常记录', '放在一处'),
       body: '在纸卡看板里查看步数、心率、睡眠和体重。按你的关注顺序排列卡片，也能回看训练记录。',
     },
     {
-      title: '数据由你选择出口',
+      title: headingPhrases('数据由你', '选择出口'),
       body: '用 Health Connect 交换授权数据，或通过本机 JSONL、HTTPS Webhook 和只读 MCP 使用自己的记录。',
     },
   ],
   gallery: {
-    title: '打开 VitaBridge，你会看到',
+    title: headingPhrases('打开 VitaBridge，', '你会看到'),
     lead: '看今天的变化、管理已连接设备，再翻回每场训练的记录。',
     labels: ['今日看板', '设备管理', '运动记录'],
     previous: '上一张截图',
     next: '下一张截图',
   },
   brand: {
-    title: '一部手机，连接不同品牌',
+    title: headingPhrases('一部手机，', '连接不同品牌'),
     body: '支持范围随设备型号、固件与协议而异，请先查询具体型号。',
     more: '查看设备兼容性',
   },
   ai: {
-    title: '让 AI 助理查阅你授权的记录',
+    title: headingPhrases('让 AI 助理查阅', '你授权的记录'),
     body: '如果启用云同步，你可以给每个助理发一把独立、可撤销的只读密钥，从支持远程 MCP 或 REST 的客户端查询睡眠、运动和体重趋势。',
     alt: '从手机开启云同步，复制配置，再把只读接入信息交给 AI 助理',
     architectureAlt:
@@ -83,7 +85,7 @@ export const zh = {
       '默认节点为 api.vitabridge.org。也可以部署自己的 vitabridge-server，并在应用高级设置中切换节点。',
   },
   privacy: {
-    title: '完整记录留在手机',
+    title: headingPhrases('完整记录', '留在手机'),
     body: '日常使用无需账户。云同步由你开启，使用 HTTPS 和服务端静态加密，云同步并非端到端加密。诊断报告会在你预览并确认后发送。',
     more: '阅读隐私政策',
   },
@@ -130,7 +132,10 @@ export const zh = {
       },
     ],
   },
-  close: { title: '把你的设备连起来', contribute: '参与贡献' },
+  close: {
+    title: headingPhrases('把你的设备', '连起来'),
+    contribute: '参与贡献',
+  },
   features: {
     title: '功能',
     lead: '用同一个应用连接设备、整理本机记录，也可以把数据交给你选的应用或服务。',
@@ -165,7 +170,7 @@ export const zh = {
     keyGuide: '查看配对密钥说明',
   },
   download: {
-    title: '下载 VitaBridge',
+    title: headingPhrases('下载 ', 'VitaBridge'),
     button: '下载 APK',
     lead: '下载 Android 安装包。首次安装时，Android 可能要求允许当前来源安装应用。',
     minAndroid: '最低系统',
@@ -179,7 +184,7 @@ export const zh = {
     notes: '阅读版本说明',
     beta: '公测版本',
     instructions: '安装帮助',
-    thanksTitle: '感谢下载 VitaBridge',
+    thanksTitle: headingPhrases('感谢下载 ', 'VitaBridge'),
     thanksBody:
       '下载会自动开始。如果浏览器拦截了自动下载，可以点击下面的按钮。',
     thanksStar: '如果 VitaBridge 对你有用，欢迎到项目仓库点个 Star。',

@@ -1,4 +1,5 @@
 ---
+import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 import { localePath } from '@utils/locale';
 const { copy, locale } = Astro.locals;
@@ -29,7 +30,7 @@ const brands =
 <section class="section shell brand-section" aria-labelledby="brand-heading">
   <div class="section-heading">
     <div>
-      <h2 id="brand-heading">{copy.brand.title}</h2>
+      <Heading as="h2" id="brand-heading" text={copy.brand.title} />
       <p>{copy.brand.body}</p>
     </div>
     <a class="text-link" href={localePath(locale, '/devices/')}>

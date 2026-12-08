@@ -1,12 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/MainLayout.astro';
+import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 import AiSetup from '@components/sections/landing/AiSetup.astro';
 import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
 import DownloadView from '@views/DownloadView.astro';
 import { localePath } from '@utils/locale';
 import { guide, legalSlugs, routeNames, serverRepo } from '@utils/project';
+import { headingText } from '@/copy/headings';
 
 interface Props {
   page: (typeof routeNames)[number];
@@ -32,9 +34,12 @@ const download = page === 'download' || page === 'download/thanks';
 {download ? (
   <DownloadView thanks={page === 'download/thanks'} />
 ) : (
-  <Layout title={`${meta.title} · VitaBridge`} description={meta.lead}>
+  <Layout
+    title={`${headingText(meta.title)} · VitaBridge`}
+    description={meta.lead}
+  >
     <div class="shell page-intro">
-      <h1>{meta.title}</h1>
+      <Heading as="h1" text={meta.title} />
       <p class="lead">{meta.lead}</p>
     </div>
     {page === 'features' && (
@@ -123,7 +128,9 @@ const download = page === 'download' || page === 'download/thanks';
             if (!draft) throw new Error(`Missing policy: ${locale}/${slug}`);
             return (
               <li>
-                <a href={path(`/legal/${slug}/`)}>{draft.data.title}</a>
+                <a href={path(`/legal/${slug}/`)}>
+                  {headingText(draft.data.title)}
+                </a>
               </li>
             );
           })}

@@ -1,6 +1,7 @@
 @import '@fontsource/barlow-semi-condensed/latin-600.css';
 @import 'tailwindcss';
 @import './theme.css';
+@import './headings.css';
 
 :root {
   --display-number: 'Barlow Semi Condensed', 'Segoe UI', sans-serif;

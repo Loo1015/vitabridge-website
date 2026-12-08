@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
 import zhDark from '@/assets/media/zh/hero-dashboard-dark.png';
@@ -27,7 +28,7 @@ const demo = locale === 'en' ? '/media/en/hero.gif' : '/media/hero.gif';
         <a href={localePath(locale, '/legal/license/')}>{copy.license}</a>
       </li>
     </ul>
-    <h1>{copy.headline.join(locale === 'en' ? ' ' : '')}</h1>
+    <Heading as="h1" text={copy.headline} />
     <p class="lead">{copy.lead}</p>
     <div class="actions">
       <a class="button primary" href={localePath(locale, '/download/thanks/')}>

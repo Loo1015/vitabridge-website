@@ -10,7 +10,7 @@ export const collections = {
   legal: defineCollection({
     loader: glob({ base: './src/content/legal', pattern: '**/*.md' }),
     schema: z.object({
-      title: z.string(),
+      title: z.union([z.string(), z.array(z.string()).min(2)]),
       description: z.string(),
       draft_review: z.boolean(),
     }),

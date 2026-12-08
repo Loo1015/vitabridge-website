@@ -29,7 +29,7 @@
 - `pnpm build` 通过。Astro 检查 0 错误、0 警告，生成 36 个 HTML 页面。最大静态文件为中文演示 GIF，1,572,633 字节，低于 Cloudflare 单文件 25 MiB 上限。
 - `pnpm test:smoke` 通过 38 项路由和内容检查，包括双语页面、双语 404、政策草稿标记、下载和站点地图。冒烟会以本次构建生成的 `/release.json` 为基准，核对双语 HTML 的版本、首页 JSON-LD、下载链接及校验值。Wrangler 本地预览也实测 `/en/` 返回 200、英文深层无效链接返回 404。
 - Playwright 在 390 px 和 1440 px 检查了双语双主题和横向溢出。验证了移动导航、FAQ 展开、演示 GIF 播停、语言切换、主题在营销页与 Starlight 间保留、感谢页发起下载与 Issues 链接。在 Starlight 搜索 Health Connect 可找到兼容性指南。十张截图在下方。
-- 本次构建从官方发布镜像解析到 `v0.1.0-beta.2`。R2 域名尚无法解析，镜像没有摘要字段，构建从 GitHub `.sha256` 附件读取摘要。已下载实际官方 APK，大小 26,541,627 字节，SHA-256 为 `550493873f0a1e775d946b2d7f19f70c75d35f2d5af10d898f5151087c3bd5ec`，与附件及 GitHub 发布资产元数据一致。自动下载用浏览器内的测试响应验证。[GitHub 发布页](https://github.com/Loo1015/VitaBridge/releases/tag/v0.1.0-beta.2)
+- 发布解析专项验收时，构建从官方发布镜像解析到 `v0.1.0-beta.2`。当时 R2 域名无法解析，镜像没有摘要字段，构建从 GitHub `.sha256` 附件读取摘要。已下载实际官方 APK，大小 26,541,627 字节，SHA-256 为 `550493873f0a1e775d946b2d7f19f70c75d35f2d5af10d898f5151087c3bd5ec`，与附件及 GitHub 发布资产元数据一致。自动下载用浏览器内的测试响应验证。[GitHub 发布页](https://github.com/Loo1015/VitaBridge/releases/tag/v0.1.0-beta.2)
 - 模拟构建验证了 R2 缺少摘要时读取附件、R2 清单过旧且镜像缺 APK 大小时改用 GitHub API，以及三项联网来源全部不可用时使用仓库快照。将模拟构建的首页版本替换成旧版本后，冒烟测试按预期报错。
 - Cloudflare 分发 YAML 和 Bash 语法通过检查。发版同步、R2 访问、部署钩子和生产自定义域尚待实际联调。Workers 本地预览会忽略 Pages 专用的主机名跳转规则，使用 Workers 时应按部署说明在 Cloudflare 配置 `www` 跳转。[部署说明](../ops/DEPLOY.md)
 
@@ -118,6 +118,22 @@ Lighthouse 13.7.0 在本地 Cloudflare 预览分别测量两个主题下的中�
 ### 本轮复验截图
 
 [中文首页深色 1920 px](screenshots/home-zh-dark-1920.jpg) · [Starlight 兼容性文档深色 1440 px](screenshots/docs-zh-dark-1440.jpg) · [AI 接入浅色 1440 px](screenshots/home-ai-zh-light-1440.jpg) · [AI 接入深色 1440 px](screenshots/home-ai-zh-dark-1440.jpg)。上方首页、下载页和隐私政策截图也已按本轮构建刷新。
+
+### 中文标题短语换行
+
+中文多短语标题在文案表里标明边界，首页、独立 AI 页、下载与感谢页、商标声明复用同一个标题组件。兼容性文档使用相同的短语样式，原文、章节锚点和目录链接均已复验。标题区域放得下一整句时仍可单行显示，空间不足时优先在短语之间换行。单个短语超过容器宽度时，按容器宽度自然换行。英文保持正常排版。
+
+Chrome 实测首页首屏在以下五种宽度及 320 px 都按「开源硬件伴侣，」「开放健康数据桥梁」显示两行。320 px 下的 17 个中文页面及英文首页均无横向溢出。将首屏标题临时收至 120 px 时，短语可在容器内换行。构建和 38 项冒烟检查通过，构建读取了 R2 发布清单。
+
+| 视口宽度 | 首页首屏                                           | 首页 AI 标题                                        |
+| -------: | -------------------------------------------------- | --------------------------------------------------- |
+|   390 px | [首屏](screenshots/heading-hero-zh-light-390.jpg)  | [AI 标题](screenshots/heading-ai-zh-light-390.jpg)  |
+|  1024 px | [首屏](screenshots/heading-hero-zh-light-1024.jpg) | [AI 标题](screenshots/heading-ai-zh-light-1024.jpg) |
+|  1280 px | [首屏](screenshots/heading-hero-zh-light-1280.jpg) | [AI 标题](screenshots/heading-ai-zh-light-1280.jpg) |
+|  1440 px | [首屏](screenshots/heading-hero-zh-light-1440.jpg) | [AI 标题](screenshots/heading-ai-zh-light-1440.jpg) |
+|  1920 px | [首屏](screenshots/heading-hero-zh-light-1920.jpg) | [AI 标题](screenshots/heading-ai-zh-light-1920.jpg) |
+
+[1440 px 深色首页](screenshots/home-zh-dark-1440.jpg)和 [1920 px 深色首页](screenshots/home-zh-dark-1920.jpg)也已刷新。
 
 ## 隐私政策核查
 

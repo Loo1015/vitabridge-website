@@ -1,9 +1,11 @@
 ---
 import Layout from '@/layouts/MainLayout.astro';
+import Heading from '@components/Heading.astro';
 import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
 import { localePath, LOCALE_INFO } from '@utils/locale';
 import { getRelease } from '@utils/release';
 import { issues } from '@utils/project';
+import { headingText } from '@/copy/headings';
 
 interface Props {
   thanks: boolean;
@@ -14,6 +16,7 @@ const {
   locale,
 } = Astro.locals;
 const release = await getRelease();
+const title = thanks ? copy.thanksTitle : copy.title;
 const path = (url: string) => localePath(locale, url);
 const downloadLabel = release.source === 'r2' ? copy.primary : copy.fallback;
 const intl = LOCALE_INFO[locale].intl;
@@ -28,12 +31,12 @@ const date = new Intl.DateTimeFormat(intl, {
 ---
 
 <Layout
-  title={`${thanks ? copy.thanksTitle : copy.title} · VitaBridge`}
+  title={`${headingText(title)} · VitaBridge`}
   description={thanks ? copy.thanksBody : copy.lead}
   noIndex={thanks}
 >
   <div class="shell page-intro">
-    <h1>{thanks ? copy.thanksTitle : copy.title}</h1>
+    <Heading as="h1" text={title} />
     <p class="lead">{thanks ? copy.thanksBody : copy.lead}</p>
   </div>
   <div class="shell">

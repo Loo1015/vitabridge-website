@@ -1,5 +1,6 @@
 ---
 import ThemedImage from '@components/ThemedImage.astro';
+import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 import { localePath } from '@utils/locale';
 import { themedMedia } from '@utils/media';
@@ -12,7 +13,7 @@ const screens = ['pair-01-today', 'pair-02-devices', 'pair-03-workouts'];
   <div class="shell">
     <div class="section-heading">
       <div>
-        <h2 id="gallery-title">{copy.gallery.title}</h2>
+        <Heading as="h2" id="gallery-title" text={copy.gallery.title} />
         <p>{copy.gallery.lead}</p>
       </div>
       <a class="text-link" href={localePath(locale, '/features/')}>
