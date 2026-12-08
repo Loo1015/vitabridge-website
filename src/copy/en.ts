@@ -20,11 +20,11 @@ export const en: Copy = {
   license: 'AGPLv3 open source',
   demo: {
     alt: 'VitaBridge demo showing the Today dashboard, device management and workout history',
-    play: 'Play app demo',
+    title: 'App demo',
+    play: 'Play demo',
+    pause: 'Pause demo',
+    enlarge: 'View larger',
     close: 'Close app demo',
-    caption: 'VitaBridge Today dashboard',
-    screenshot:
-      'The VitaBridge Today dashboard shows calories, heart rate, sleep and weight',
   },
   github: 'Star on GitHub',
   values: [

@@ -85,10 +85,17 @@ const checks = ['', '/en'].flatMap(prefix => {
       const content = [];
 
       if (page === '/') {
+        const mediaBase = prefix ? '/media/en/hero' : '/media/hero';
         content.push(
           '"operatingSystem":"Android"',
           '"@type":"SoftwareApplication"',
-          `"softwareVersion":"${release.version}"`
+          `"softwareVersion":"${release.version}"`,
+          'data-demo-player',
+          'data-demo-toggle',
+          'data-demo-enlarge',
+          `${mediaBase}.webp`,
+          `${mediaBase}.webm`,
+          `${mediaBase}.mp4`
         );
         if (prefix) content.push('hreflang="zh-CN"', 'Star on GitHub');
         else content.push('hreflang="en"', '在 GitHub 上 Star');

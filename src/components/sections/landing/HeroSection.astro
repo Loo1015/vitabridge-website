@@ -1,21 +1,16 @@
 ---
-import { Image } from 'astro:assets';
 import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
-import zhDark from '@/assets/media/zh/hero-dashboard-dark.png';
-import enDark from '@/assets/media/en/hero-dashboard-dark.png';
 import { localePath } from '@utils/locale';
-import { themedMedia } from '@utils/media';
 interface Props {
   version: string;
   minimum: string;
 }
 const { version, minimum } = Astro.props;
 const { copy, locale } = Astro.locals;
-const { light } = themedMedia(locale, 'pair-01-today');
-const dark = locale === 'en' ? enDark : zhDark;
-const demo = locale === 'en' ? '/media/en/hero.gif' : '/media/hero.gif';
+const demo = locale === 'en' ? '/media/en/hero' : '/media/hero';
+const poster = `${demo}.webp`;
 ---
 
 <section class="shell hero">
@@ -39,53 +34,48 @@ const demo = locale === 'en' ? '/media/en/hero.gif' : '/media/hero.gif';
   </div>
   <figure class="hero-media" data-demo>
     <div class="hero-media-art">
-      <div class="hero-phone">
-        <Image
-          src={light}
-          alt={copy.demo.screenshot}
-          class="theme-light"
-          width={740}
-          loading="eager"
-          format="webp"
-          quality={90}
-        />
-        <Image
-          src={dark}
-          alt={copy.demo.screenshot}
-          class="theme-dark"
-          width={520}
-          loading="eager"
-          format="webp"
-          quality={90}
-        />
-      </div>
+      <video
+        data-demo-player
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        width="1000"
+        height="634"
+        poster={poster}
+        aria-label={copy.demo.alt}
+      ></video>
     </div>
+    <template data-demo-sources>
+      <source src={`${demo}.webm`} type="video/webm" />
+      <source src={`${demo}.mp4`} type="video/mp4" />
+    </template>
     <figcaption>
-      <span>{copy.demo.caption}</span>
-      <a class="demo-button" href={demo} data-demo-fallback>
-        <Icon name="arrowRight" />
-        <span>{copy.demo.play}</span>
-      </a>
+      <button type="button" class="demo-button" data-demo-toggle hidden>
+        <span data-demo-play>{copy.demo.play}</span>
+        <span data-demo-pause>{copy.demo.pause}</span>
+      </button>
       <button
         type="button"
         class="demo-button"
-        data-demo-toggle
+        data-demo-enlarge
         aria-haspopup="dialog"
         aria-controls="demo-dialog"
         hidden
       >
         <Icon name="arrowRight" />
-        <span>{copy.demo.play}</span>
+        <span>{copy.demo.enlarge}</span>
       </button>
+      <noscript>
+        <a class="demo-button" href={`${demo}.mp4`}>
+          {copy.demo.enlarge}
+        </a>
+      </noscript>
     </figcaption>
-    <dialog
-      id="demo-dialog"
-      class="demo-dialog"
-      aria-labelledby="demo-title"
-      data-demo-description={copy.demo.alt}
-    >
+    <dialog id="demo-dialog" class="demo-dialog" aria-labelledby="demo-title">
       <div class="demo-toolbar">
-        <h2 id="demo-title">{copy.demo.play}</h2>
+        <h2 id="demo-title">{copy.demo.title}</h2>
         <form method="dialog">
           <button
             type="submit"
@@ -102,38 +92,119 @@ const demo = locale === 'en' ? '/media/en/hero.gif' : '/media/hero.gif';
         role="region"
         aria-label={copy.demo.alt}
         tabindex="0"
-      ></div>
+      >
+        <video
+          data-demo-expanded
+          controls
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          width="1000"
+          height="634"
+          poster={poster}
+          aria-label={copy.demo.alt}
+        ></video>
+      </div>
     </dialog>
   </figure>
 </section>
 
 <script>
   const demo = document.querySelector('[data-demo]');
-  const fallback = demo?.querySelector<HTMLAnchorElement>(
-    '[data-demo-fallback]'
+  const video = demo?.querySelector<HTMLVideoElement>('[data-demo-player]');
+  const sources = demo?.querySelector<HTMLTemplateElement>(
+    '[data-demo-sources]'
   );
   const toggle = demo?.querySelector<HTMLButtonElement>('[data-demo-toggle]');
+  const enlarge = demo?.querySelector<HTMLButtonElement>('[data-demo-enlarge]');
   const dialog = demo?.querySelector<HTMLDialogElement>('dialog');
-  const stage = dialog?.querySelector('.demo-dialog-scroll');
-  if (fallback && toggle && dialog?.showModal && stage) {
-    fallback.hidden = true;
+  const expanded = dialog?.querySelector<HTMLVideoElement>(
+    '[data-demo-expanded]'
+  );
+
+  if (video && sources && toggle && enlarge && dialog && expanded) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = !('IntersectionObserver' in window);
+    let userWantsPlayback: boolean | undefined;
+    let autoplayBlocked = false;
+    let attempt = 0;
+    let resumeExpanded = false;
+
+    // Deferring the sources keeps the poster still before the motion check.
+    const loadSources = (player: HTMLVideoElement) => {
+      if (player.querySelector('source')) return;
+      player.append(sources.content.cloneNode(true));
+      player.load();
+    };
+
+    const playLabel = toggle.querySelector<HTMLElement>('[data-demo-play]');
+    const pauseLabel = toggle.querySelector<HTMLElement>('[data-demo-pause]');
+
+    const syncPlayback = () => {
+      const wantsPlayback =
+        userWantsPlayback ?? (!motion.matches && !autoplayBlocked);
+      const playing =
+        wantsPlayback && inView && !document.hidden && !dialog.open;
+      const currentAttempt = ++attempt;
+      video.autoplay = false;
+      toggle.dataset.playing = String(playing);
+      if (playLabel) playLabel.hidden = playing;
+      if (pauseLabel) pauseLabel.hidden = !playing;
+      if (!playing) {
+        video.pause();
+        return;
+      }
+      loadSources(video);
+      if (video.paused) {
+        void video.play().catch(() => {
+          if (currentAttempt !== attempt) return;
+          autoplayBlocked = true;
+          userWantsPlayback = undefined;
+          syncPlayback();
+        });
+      }
+    };
+
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
-      const animation = new Image(1000, 633);
-      animation.alt = dialog.dataset.demoDescription ?? '';
-      animation.addEventListener('error', () => {
-        if (!dialog.open) return;
-        const link = fallback.cloneNode(true) as HTMLAnchorElement;
-        link.hidden = false;
-        stage.replaceChildren(link);
+      userWantsPlayback = toggle.dataset.playing !== 'true';
+      syncPlayback();
+    });
+    motion.addEventListener('change', syncPlayback);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlayback();
+      }).observe(video);
+    }
+    document.addEventListener('visibilitychange', () => {
+      syncPlayback();
+      if (!dialog.open) return;
+      if (document.hidden) {
+        resumeExpanded = !expanded.paused;
+        expanded.pause();
+      } else if (resumeExpanded) {
+        resumeExpanded = false;
+        void expanded.play().catch(() => {});
+      }
+    });
+    if (dialog.showModal) {
+      enlarge.hidden = false;
+      enlarge.addEventListener('click', () => {
+        const wasPlaying = !video.paused;
+        dialog.showModal();
+        syncPlayback();
+        loadSources(expanded);
+        if (wasPlaying) void expanded.play().catch(() => {});
       });
-      dialog.showModal();
-      animation.src = fallback.href;
-      stage.replaceChildren(animation);
-    });
-    dialog.addEventListener('close', () => {
-      stage.replaceChildren();
-      toggle.focus();
-    });
+      dialog.addEventListener('close', () => {
+        expanded.pause();
+        resumeExpanded = false;
+        enlarge.focus();
+        syncPlayback();
+      });
+    }
+    syncPlayback();
   }
 </script>

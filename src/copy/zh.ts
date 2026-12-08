@@ -20,10 +20,11 @@ export const zh = {
   license: 'AGPLv3 开源',
   demo: {
     alt: 'VitaBridge 的今日看板、设备管理与运动记录界面演示',
-    play: '播放界面演示',
+    title: '界面演示',
+    play: '播放演示',
+    pause: '暂停演示',
+    enlarge: '放大查看',
     close: '关闭界面演示',
-    caption: 'VitaBridge 今日看板',
-    screenshot: 'VitaBridge 今日看板显示运动热量、心率、睡眠和体重',
   },
   github: '在 GitHub 上 Star',
   values: [
