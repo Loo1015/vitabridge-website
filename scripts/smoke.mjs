@@ -3,6 +3,18 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  starDisplayThreshold,
+  visibleStarCount,
+} from '../src/utils/project.ts';
+
+assert.equal(visibleStarCount(undefined), undefined);
+assert.equal(visibleStarCount(starDisplayThreshold - 1), undefined);
+assert.equal(visibleStarCount(starDisplayThreshold), starDisplayThreshold);
+assert.equal(
+  visibleStarCount(starDisplayThreshold + 1),
+  starDisplayThreshold + 1
+);
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const release = JSON.parse(
@@ -78,8 +90,8 @@ const checks = ['', '/en'].flatMap(prefix => {
           '"@type":"SoftwareApplication"',
           `"softwareVersion":"${release.version}"`
         );
-        if (prefix) content.push('hreflang="zh-CN"');
-        else content.push('hreflang="en"');
+        if (prefix) content.push('hreflang="zh-CN"', 'Star on GitHub');
+        else content.push('hreflang="en"', '在 GitHub 上 Star');
       }
       if (page === '/download/')
         content.push(
@@ -138,6 +150,23 @@ function assertVersionLabels(html, route, minimum) {
     );
 }
 
+function assertStarLinks(html, route) {
+  const links =
+    html.match(/<a\b[^>]*\bdata-github-star\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  if (route === '/' || route === '/en/') assert.ok(links.length >= 3, route);
+  for (const link of links) {
+    assert.ok(link.includes(`href="${github}"`), route);
+    const count = link.match(/class="star-count">([^<]+)<\//);
+    if (count) {
+      const stars = Number(count[1].replaceAll(/[^0-9]/g, ''));
+      assert.ok(
+        stars >= starDisplayThreshold,
+        `${route} exposes only ${stars} stars`
+      );
+    }
+  }
+}
+
 try {
   const metadataResponse = await fetch(`${origin}/release.json`);
   assert.equal(metadataResponse.status, 200);
@@ -156,6 +185,7 @@ try {
     if (normalizedLang) {
       assert.match(body, normalizedLang, route);
       assertVersionLabels(body, route, versionLabels);
+      assertStarLinks(body, route);
     }
     for (const needle of content)
       assert.ok(body.includes(needle), `${route} missing ${needle}`);

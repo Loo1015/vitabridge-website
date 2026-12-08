@@ -1,34 +1,19 @@
 ---
 import Icon from '@components/ui/icons/Icon.astro';
-import { github } from '@utils/project';
+import { github, visibleStarCount } from '@utils/project';
 import { getStars } from '@utils/stars';
 import { LOCALE_INFO } from '@utils/locale';
 
-interface Props {
-  compact?: boolean;
-}
-const { compact = false } = Astro.props;
 const { copy, locale } = Astro.locals;
-const stars = await getStars();
+const stars = visibleStarCount(await getStars());
 const count =
   stars === undefined
     ? undefined
     : new Intl.NumberFormat(LOCALE_INFO[locale].intl).format(stars);
-const repoLabel =
-  count === undefined ? copy.githubRepo : `★ ${count} · ${copy.githubRepo}`;
 ---
 
-<a
-  class:list={['button secondary', { 'icon-button': compact }]}
-  href={github}
-  aria-label={compact ? repoLabel : undefined}
->
+<a class="button secondary" href={github} data-github-star>
   <Icon name="githubMark" />
-  {!compact && <span>{copy.github}</span>}
-  {count !== undefined && (
-    <span class="star-count">
-      <span aria-hidden="true">{compact ? '★ ' : ''}</span>
-      {count}
-    </span>
-  )}
+  <span>{copy.github}</span>
+  {count !== undefined && <span class="star-count">{count}</span>}
 </a>

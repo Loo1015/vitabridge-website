@@ -21,11 +21,12 @@ export const en: Copy = {
   demo: {
     alt: 'VitaBridge demo showing the Today dashboard, device management and workout history',
     play: 'Play app demo',
-    pause: 'Stop app demo',
-    caption: 'VitaBridge app walkthrough',
+    close: 'Close app demo',
+    caption: 'VitaBridge Today dashboard',
+    screenshot:
+      'The VitaBridge Today dashboard shows calories, heart rate, sleep and weight',
   },
   github: 'Star on GitHub',
-  githubRepo: 'VitaBridge source repository',
   values: [
     {
       title: 'Connect across brands',
@@ -44,6 +45,8 @@ export const en: Copy = {
     title: 'Inside VitaBridge',
     lead: 'Review today’s records, manage connected devices and look back at individual workouts.',
     labels: ['Today dashboard', 'Connected devices', 'Workout history'],
+    previous: 'Previous screenshot',
+    next: 'Next screenshot',
   },
   brand: {
     title: 'One phone, many brands',
@@ -56,7 +59,24 @@ export const en: Copy = {
     alt: 'Enable cloud sync on your phone, copy the configuration and connect a read-only AI assistant',
     architectureAlt:
       'Wearables and Health Connect feed the local data layer, with optional outlets for MCP, JSONL and Webhook',
-    architectureLabel: 'See where data goes',
+    architectureLabel: 'View data flow',
+    setupTitle: 'Set up your assistant',
+    exampleAlt:
+      'Two examples of an AI assistant querying health records and receiving weight updates',
+    steps: [
+      {
+        title: 'Verify your email and sync',
+        body: 'Sign up with an email code. When you enable cloud sync, your last 30 days of records sync automatically.',
+      },
+      {
+        title: 'Copy the setup prompt',
+        body: 'Open the app’s one-click AI setup and copy the prompt with the server URL and a read-only key.',
+      },
+      {
+        title: 'Paste it into your assistant',
+        body: 'Use an assistant with remote MCP or REST support to query your synced records.',
+      },
+    ],
     more: 'Explore MCP and REST',
     guide: 'Open the setup guide',
     api: 'View REST fields and examples',

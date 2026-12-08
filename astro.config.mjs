@@ -51,7 +51,10 @@ export default defineConfig({
       ],
       disable404Route: true,
       favicon: '/media/app-icon.png',
-      customCss: ['./src/assets/styles/starlight.css'],
+      customCss: [
+        './src/assets/styles/theme.css',
+        './src/assets/styles/starlight.css',
+      ],
     }),
   ],
   vite: { plugins: [tailwindcss()] },

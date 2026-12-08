@@ -13,7 +13,12 @@ const { light, dark, alt, width } = Astro.props;
 <div class="themed-image">
   {[light, dark].map((src, index) =>
     src.format === 'svg' ? (
-      <Image src={src} alt={alt} class={index ? 'theme-dark' : 'theme-light'} />
+      <Image
+        src={src}
+        alt={alt}
+        class={index ? 'theme-dark' : 'theme-light'}
+        loading="lazy"
+      />
     ) : (
       <Image
         src={src}

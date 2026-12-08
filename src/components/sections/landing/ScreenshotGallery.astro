@@ -1,0 +1,109 @@
+---
+import ThemedImage from '@components/ThemedImage.astro';
+import Icon from '@components/ui/icons/Icon.astro';
+import { localePath } from '@utils/locale';
+import { themedMedia } from '@utils/media';
+
+const { copy, locale } = Astro.locals;
+const screens = ['pair-01-today', 'pair-02-devices', 'pair-03-workouts'];
+---
+
+<section class="section gallery-band" aria-labelledby="gallery-title">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <h2 id="gallery-title">{copy.gallery.title}</h2>
+        <p>{copy.gallery.lead}</p>
+      </div>
+      <a class="text-link" href={localePath(locale, '/features/')}>
+        {copy.nav.features}
+        <Icon name="arrowRight" />
+      </a>
+    </div>
+    <div class="gallery-controls" hidden>
+      <button
+        type="button"
+        class="icon-button"
+        aria-controls="gallery-screens"
+        aria-label={copy.gallery.previous}
+        data-gallery-prev
+        disabled
+      >
+        <Icon name="arrowRight" />
+      </button>
+      <button
+        type="button"
+        class="icon-button"
+        aria-controls="gallery-screens"
+        aria-label={copy.gallery.next}
+        data-gallery-next
+      >
+        <Icon name="arrowRight" />
+      </button>
+    </div>
+    <div
+      class="gallery-grid"
+      id="gallery-screens"
+      role="group"
+      aria-labelledby="gallery-title"
+      tabindex="0"
+    >
+      {screens.map((name, index) => (
+        <figure class="card screen">
+          <ThemedImage
+            {...themedMedia(locale, name)}
+            alt={copy.gallery.labels[index]}
+            width={560}
+          />
+          <figcaption>{copy.gallery.labels[index]}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('#gallery-screens');
+  const controls = document.querySelector<HTMLElement>('.gallery-controls');
+  const prev = controls?.querySelector<HTMLButtonElement>(
+    '[data-gallery-prev]'
+  );
+  const next = controls?.querySelector<HTMLButtonElement>(
+    '[data-gallery-next]'
+  );
+  if (rail && controls && prev && next) {
+    const mobile = matchMedia('(max-width: 768px)');
+    const cards = Array.from(rail.querySelectorAll('figure'));
+    const sync = () => {
+      const end = rail.scrollWidth - rail.clientWidth;
+      rail.tabIndex = mobile.matches ? 0 : -1;
+      prev.disabled = rail.scrollLeft < 2;
+      next.disabled = rail.scrollLeft >= end - 2;
+    };
+    const move = (direction: number) => {
+      const start = rail.getBoundingClientRect().left;
+      const edge = (card: HTMLElement) =>
+        card.getBoundingClientRect().left - start;
+      const target =
+        direction > 0
+          ? cards.find(card => edge(card) > 2)
+          : cards.findLast(card => edge(card) < -2);
+      if (target) {
+        rail.scrollBy({ left: edge(target) });
+      } else {
+        rail.scrollTo({ left: direction > 0 ? rail.scrollWidth : 0 });
+      }
+    };
+    controls.hidden = false;
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    rail.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+</script>

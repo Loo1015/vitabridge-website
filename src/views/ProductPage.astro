@@ -2,11 +2,10 @@
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/MainLayout.astro';
 import Icon from '@components/ui/icons/Icon.astro';
-import ThemedImage from '@components/ThemedImage.astro';
+import AiSetup from '@components/sections/landing/AiSetup.astro';
 import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
 import DownloadView from '@views/DownloadView.astro';
 import { localePath } from '@utils/locale';
-import { themedMedia } from '@utils/media';
 import { guide, legalSlugs, routeNames, serverRepo } from '@utils/project';
 
 interface Props {
@@ -91,13 +90,10 @@ const download = page === 'download' || page === 'download/thanks';
     )}
     {page === 'ai' && (
       <div class="shell detail-stack">
-        <div class="card diagram">
-          <ThemedImage
-            {...themedMedia(locale, 'ai-assistant-flow')}
-            alt={copy.ai.alt}
-            width={1080}
-          />
-        </div>
+        <section class="detail-stack" aria-labelledby="setup-heading">
+          <h2 id="setup-heading">{copy.ai.setupTitle}</h2>
+          <AiSetup showExample />
+        </section>
         <div class="detail-grid">
           <section class="card wide">
             <h2>MCP &amp; REST</h2>
@@ -116,12 +112,6 @@ const download = page === 'download' || page === 'download/thanks';
               </a>
             </div>
           </section>
-        </div>
-        <div class="card diagram">
-          <ThemedImage
-            {...themedMedia(locale, 'architecture', 'svg')}
-            alt={copy.ai.architectureAlt}
-          />
         </div>
       </div>
     )}

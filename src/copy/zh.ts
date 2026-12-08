@@ -19,11 +19,11 @@ export const zh = {
   demo: {
     alt: 'VitaBridge 的今日看板、设备管理与运动记录界面演示',
     play: '播放界面演示',
-    pause: '停止界面演示',
-    caption: 'VitaBridge 功能演示',
+    close: '关闭界面演示',
+    caption: 'VitaBridge 今日看板',
+    screenshot: 'VitaBridge 今日看板显示运动热量、心率、睡眠和体重',
   },
   github: '在 GitHub 上 Star',
-  githubRepo: 'VitaBridge 源码仓库',
   values: [
     {
       title: '多品牌蓝牙直连',
@@ -42,6 +42,8 @@ export const zh = {
     title: '打开 VitaBridge，你会看到',
     lead: '看今天的变化、管理已连接设备，再翻回每场训练的记录。',
     labels: ['今日看板', '设备管理', '运动记录'],
+    previous: '上一张截图',
+    next: '下一张截图',
   },
   brand: {
     title: '一部手机，连接不同品牌',
@@ -55,6 +57,22 @@ export const zh = {
     architectureAlt:
       '穿戴设备和 Health Connect 进入本机数据层，出口包括云端 MCP、JSONL 和 Webhook',
     architectureLabel: '查看数据流向',
+    setupTitle: '接入步骤',
+    exampleAlt: 'AI 助理按需查询健康记录与接收体重更新的两个示例',
+    steps: [
+      {
+        title: '邮箱验证，开启同步',
+        body: '使用邮件验证码注册，开启云同步后自动同步最近 30 天的记录。',
+      },
+      {
+        title: '复制一行配置',
+        body: '在 App 的一键 AI 接入页复制包含接入地址和只读密钥的配置。',
+      },
+      {
+        title: '粘贴给 AI 助理',
+        body: '将配置交给支持远程 MCP 或 REST 的助理，即可查询已同步的记录。',
+      },
+    ],
     more: '了解 MCP 与 REST',
     guide: '打开接入指南',
     api: '查看 REST 字段与示例',

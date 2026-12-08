@@ -20,9 +20,9 @@ const links = ['features', 'devices', 'ai', 'docs'] as const;
 
 <header class="site-header">
   <div class="shell site-nav">
-    <a class="wordmark" href={localePath(locale)}>
+    <a class="wordmark" href={localePath(locale)} aria-label="VitaBridge">
       <img src="/media/app-mark.webp" width="36" height="36" alt="" />{' '}
-      VitaBridge
+      <span>VitaBridge</span>
     </a>
     <nav class="desktop-nav" aria-label={copy.nav.menu}>
       {links.map(key => (
@@ -53,7 +53,7 @@ const links = ['features', 'devices', 'ai', 'docs'] as const;
         <Icon class="theme-dark" name="moon" />
       </button>
       <div class="desktop-github">
-        <GithubBtn compact />
+        <GithubBtn />
       </div>
       <a
         class="button primary nav-download"
@@ -104,5 +104,14 @@ const links = ['features', 'devices', 'ai', 'docs'] as const;
       !mobile.contains(event.target)
     )
       mobile.open = false;
+  });
+  document.addEventListener('focusin', event => {
+    if (
+      mobile?.open &&
+      event.target instanceof Node &&
+      !mobile.contains(event.target)
+    ) {
+      mobile.open = false;
+    }
   });
 </script>

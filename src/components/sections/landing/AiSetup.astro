@@ -1,0 +1,52 @@
+---
+import ThemedImage from '@components/ThemedImage.astro';
+import { themedMedia } from '@utils/media';
+
+interface Props {
+  showExample?: boolean;
+}
+const { showExample = false } = Astro.props;
+const {
+  copy: { ai: copy },
+  locale,
+} = Astro.locals;
+---
+
+<div class="ai-setup">
+  <ol class="ai-steps">
+    {copy.steps.map(({ title, body }, index) => (
+      <li class="card">
+        <div class="numbers ai-step-number" aria-hidden="true">
+          {index + 1}
+        </div>
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </li>
+    ))}
+  </ol>
+  <details class="architecture">
+    <summary>{copy.architectureLabel}</summary>
+    <div class="card diagram">
+      <ThemedImage
+        {...themedMedia(locale, 'ai-assistant-flow')}
+        alt={copy.alt}
+        width={1080}
+      />
+    </div>
+    <div class="card diagram">
+      <ThemedImage
+        {...themedMedia(locale, 'architecture', 'svg')}
+        alt={copy.architectureAlt}
+      />
+    </div>
+    {showExample && (
+      <div class="card diagram">
+        <ThemedImage
+          {...themedMedia(locale, 'ai-chat-demo')}
+          alt={copy.exampleAlt}
+          width={1080}
+        />
+      </div>
+    )}
+  </details>
+</div>
