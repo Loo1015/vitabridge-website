@@ -8,6 +8,8 @@ node_modules/
 dist/
 .astro/
 .vercel/
+.wrangler/
+.impeccable/hook.cache.json
 
 # env / OS
 .env
