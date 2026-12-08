@@ -52,7 +52,7 @@
   color: var(--sl-color-text-accent);
 }
 
-:root[data-theme='dark'] .docs-brand .site-title {
+:root .docs-brand .site-title {
   color: var(--ink);
   text-decoration: none;
 }
