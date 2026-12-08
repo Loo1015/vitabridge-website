@@ -1,11 +1,11 @@
 {
-  "version": "0.1.0-beta.1",
-  "tag": "v0.1.0-beta.1",
-  "published_at": "2026-12-07T13:55:18Z",
-  "size_bytes": 26403401,
-  "sha256": "17049e7e4ab364f8200d9596c68304cf598f168d75dd4369139ddbe506a988f2",
-  "apk_url": "https://github.com/Loo1015/VitaBridge/releases/download/v0.1.0-beta.1/VitaBridge-v0.1.0-beta.1-release.apk",
-  "github_url": "https://github.com/Loo1015/VitaBridge/releases/download/v0.1.0-beta.1/VitaBridge-v0.1.0-beta.1-release.apk",
-  "notes_url": "https://github.com/Loo1015/VitaBridge/releases/tag/v0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
+  "tag": "v0.1.0-beta.2",
+  "published_at": "2026-12-08T08:32:51Z",
+  "size_bytes": 26541627,
+  "sha256": "550493873f0a1e775d946b2d7f19f70c75d35f2d5af10d898f5151087c3bd5ec",
+  "apk_url": "https://github.com/Loo1015/VitaBridge/releases/download/v0.1.0-beta.2/VitaBridge-v0.1.0-beta.2-release.apk",
+  "github_url": "https://github.com/Loo1015/VitaBridge/releases/download/v0.1.0-beta.2/VitaBridge-v0.1.0-beta.2-release.apk",
+  "notes_url": "https://github.com/Loo1015/VitaBridge/releases/tag/v0.1.0-beta.2",
   "min_android": "7.0"
 }

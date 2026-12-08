@@ -6,7 +6,7 @@
 
 - `2f50d88` — 双语官网、Starlight 文档、Cloudflare 静态资源配置、下载和星标数据。
 - `343dd17` — APK 分发工作流示例、部署步骤和官网 README。
-- 本报告所在的提交保存 Playwright 验收截图。完整记录可用 `git log --oneline template/main..main` 查看。
+- `dcaa68f` — 首轮 Playwright 与 Lighthouse 验收。当前提交更新了发布数据解析和截图。完整记录可用 `git log --oneline template/main..main` 查看。
 
 ## 路由
 
@@ -25,12 +25,13 @@
 ## 验收结果
 
 - `pnpm build` 通过。Astro 检查 0 错误、0 警告，生成 36 个 HTML 页面。最大静态文件为中文演示 GIF，1,572,633 字节，低于 Cloudflare 单文件 25 MiB 上限。
-- `pnpm test:smoke` 通过 37 项路由和内容检查，包括双语页面、双语 404、政策草稿标记、下载和站点地图。Wrangler 本地预览也实测 `/en/` 返回 200、英文深层无效链接返回 404。
+- `pnpm test:smoke` 通过 38 项路由和内容检查，包括双语页面、双语 404、政策草稿标记、下载和站点地图。冒烟会以本次构建生成的 `/release.json` 为基准，核对双语 HTML 的版本、首页 JSON-LD、下载链接及校验值。Wrangler 本地预览也实测 `/en/` 返回 200、英文深层无效链接返回 404。
 - Playwright 在 390 px 和 1440 px 检查了双语双主题和横向溢出。验证了移动导航、FAQ 展开、演示 GIF 播停、语言切换、主题在营销页与 Starlight 间保留、感谢页发起下载与 Issues 链接。在 Starlight 搜索 Health Connect 可找到兼容性指南。十张截图在下方。
-- R2 的公开 manifest 在验收时无法读取，构建使用 GitHub Releases 回退。已实际下载官方 APK，大小 26,403,401 字节，SHA-256 为 `17049e7e4ab364f8200d9596c68304cf598f168d75dd4369139ddbe506a988f2`，与 GitHub 公示及 App 发布说明一致。自动下载用浏览器内的测试响应验证，R2 成功分支与 GitHub Star API 不可用分支用模拟响应验证。普通构建读到了 GitHub 返回的 3 星，全部星标均指向 Android 项目仓库。
+- 本次构建从官方发布镜像解析到 `v0.1.0-beta.2`。R2 域名尚无法解析，镜像没有摘要字段，构建从 GitHub `.sha256` 附件读取摘要。已下载实际官方 APK，大小 26,541,627 字节，SHA-256 为 `550493873f0a1e775d946b2d7f19f70c75d35f2d5af10d898f5151087c3bd5ec`，与附件及 GitHub 发布资产元数据一致。自动下载用浏览器内的测试响应验证。[GitHub 发布页](https://github.com/Loo1015/VitaBridge/releases/tag/v0.1.0-beta.2)
+- 模拟构建验证了 R2 缺少摘要时读取附件、R2 清单过旧且镜像缺 APK 大小时改用 GitHub API，以及三项联网来源全部不可用时使用仓库快照。将模拟构建的首页版本替换成旧版本后，冒烟测试按预期报错。
 - Cloudflare 分发 YAML 和 Bash 语法通过检查。发版同步、R2 访问、部署钩子和生产自定义域尚待实际联调。Workers 本地预览会忽略 Pages 专用的主机名跳转规则，使用 Workers 时应按部署说明在 Cloudflare 配置 `www` 跳转。[部署说明](../ops/DEPLOY.md)
 
-Lighthouse 13.7.0 用本地 Cloudflare 预览和 Chrome 158 审计中文首页。
+首轮 Lighthouse 13.7.0 用本地 Cloudflare 预览和 Chrome 158 审计中文首页。
 
 | 模式 | 性能 | 无障碍 | SEO | 最大内容渲染 |
 | ---- | ---: | -----: | --: | -----------: |
@@ -58,7 +59,7 @@ Android 源文件路径相对于 `app/src/main/java/nodomain/freeyourgadget/gadg
 | 云上传包括健康与运动摘要、结构化训练、聚合曲线和有界单次运动序列。禁止原始蓝牙地址、通知正文和未整理原始数据。自由文本备注与简化路线分别为默认关闭的开关，裁剪端点是默认开启的独立设置 | Android `VitaBridgeCloudCollector.kt`、`VitaBridgeCloudPayloadBuilder.kt`、`VitaBridgePrefs.kt`。服务端 `app/ingest/schemas.py`、`app/ingest/processor.py`                                                                           |
 | 公共节点健康载荷以 AES-256-GCM 静态加密。邮件账号查找使用 HMAC，保存的可恢复邮箱加密，验证码交邮件服务发送。服务端可解密响应查询。实时同步与历史补传分别保留 30 天与 7 天              | 服务端 `app/crypto.py`、`app/auth/router.py`、`app/auth/mailer.py`、`app/config.py`、`app/tasks/retention.py`。已读公开 [healthz](https://api.vitabridge.org/healthz) 和 [REST 接入指南](https://api.vitabridge.org/v1/health/guide) |
 | 只读密钥可撤销。清空云数据与删除账户是不同操作。账户删除清理相关记录、会话与密钥，手机记录由手机管理                                                                                   | Android `VitaBridgeCloudClient.kt`、`ui/VitaBridgeAccountActivity.kt`。服务端 `app/auth/router.py` 的密钥、清空和删除端点及 `app/mcp_server/rest_router.py` 的只读授权                                                               |
-| 诊断报告需预览与确认，免账户，可附说明和邮箱。上传按 IP 限流，报告 30 天到期。应用侧诊断功能出现在 beta.1 发布提交之后，因此政策限定于含该功能的应用版本                               | Android `diagnostics/VitaBridgeDiagnosticsActivity.kt`、`diagnostics/VitaBridgeDiagnosticsUpload.kt`，与 beta.1 源提交 `43ea790334` 对比。服务端 `app/diagnostics.py`、`app/tasks/retention.py`                                      |
+| 诊断报告需预览与确认，免账户，可附说明和邮箱。上传按 IP 限流，报告 30 天到期。政策明确设备问题报告自 2026 年 12 月 8 日发布的第二个公测版起提供                                        | Android `diagnostics/VitaBridgeDiagnosticsActivity.kt`、`diagnostics/VitaBridgeDiagnosticsUpload.kt`，已用 Git 确认 `794d3944ef` 是 `v0.1.0-beta.2` 的祖先提交。服务端 `app/diagnostics.py`、`app/tasks/retention.py`                |
 | 更新检查通过官方公开版本镜像，按需回退 GitHub，请求客户端标识可包含当前版本。天气、Webhook 和本机导出由用户分别选择                                                                    | Android `VitaBridgeAppUpdater.kt`、`ui/VitaBridgeUpdateUi.kt`、`VitaBridgeWeatherFetcher.kt`、`VitaBridgeWebhookClient.kt`、`ui/VitaBridgeDataOutletsActivity.kt`。服务端 `app/updates.py`                                           |
 
 App 英文及简体中文 `vitabridge_permission_strings.xml` 的 `vb_permissions_privacy_policy_body` 都有「不上传至 VitaBridge 服务器」的绝对表述，仅列天气、Webhook 和外链。这与可选云同步、用户确认后的诊断报告、官方节点更新检查三项实际行为冲突。官网草稿已分别说明用途、数据范围、保留期和用户控制。Android 仓库的文案更新需另行处理。

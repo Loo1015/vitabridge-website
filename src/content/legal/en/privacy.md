@@ -20,7 +20,7 @@ An AI assistant or other client holding a read-only key can read synced data and
 
 ## Device issue reports
 
-In app versions with device reporting, you can reproduce an issue, preview the report, and approve upload without a cloud account. Reports can include the device model, firmware, app and Android versions, issue category, structured events and relative timings, your description and an optional email address. The app’s report format excludes raw logs, health records and Bluetooth MAC addresses. Avoid including personal or health information in the description. The server uses the request IP for rate limiting. Reports are used for troubleshooting and expire after 30 days. Reports are independent of cloud accounts.
+Starting with the second public beta, released on December 8, 2026, you can reproduce an issue, preview the report, and approve upload without a cloud account. Reports can include the device model, firmware, app and Android versions, issue category, structured events and relative timings, your description and an optional email address. The app’s report format excludes raw logs, health records and Bluetooth MAC addresses. Avoid including personal or health information in the description. The server uses the request IP for rate limiting. Reports are used for troubleshooting and expire after 30 days. Reports are independent of cloud accounts.
 
 ## Update checks and other network features
 

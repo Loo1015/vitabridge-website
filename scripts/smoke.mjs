@@ -5,6 +5,12 @@ import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+const release = JSON.parse(
+  await readFile(resolve(dist, 'release.json'), 'utf8')
+);
+assert.match(release.tag, /^v\d+\.\d+\.\d+/);
+assert.equal(release.tag, `v${release.version}`);
+assert.match(release.sha256, /^[a-f0-9]{64}$/);
 const policies = [
   'privacy',
   'cloud-terms',
@@ -34,9 +40,12 @@ const server = createServer(async (req, res) => {
   try {
     const content = await readFile(resolve(dist, `.${route}`));
     res.writeHead(200, {
-      'Content-Type': route.endsWith('.xml')
-        ? 'application/xml'
-        : 'text/html; charset=utf-8',
+      'Content-Type':
+        route === '/release.json'
+          ? 'application/json'
+          : route.endsWith('.xml')
+            ? 'application/xml'
+            : 'text/html; charset=utf-8',
     });
     res.end(content);
   } catch {
@@ -66,20 +75,37 @@ const checks = ['', '/en'].flatMap(prefix => {
       if (page === '/') {
         content.push(
           '"operatingSystem":"Android"',
-          '"@type":"SoftwareApplication"'
+          '"@type":"SoftwareApplication"',
+          `"softwareVersion":"${release.version}"`
         );
         if (prefix) content.push('hreflang="zh-CN"');
         else content.push('hreflang="en"');
       }
       if (page === '/download/')
-        content.push('SHA-256', 'nodomain.freeyourgadget.vitabridge');
+        content.push(
+          'SHA-256',
+          release.sha256,
+          release.github_url,
+          release.notes_url,
+          'nodomain.freeyourgadget.vitabridge'
+        );
       if (page === '/download/thanks/')
-        content.push('data-autostart', `${github}/issues`);
+        content.push(
+          `href="${release.apk_url}" data-autostart`,
+          `${github}/issues`
+        );
       if (page === '/docs/mcp-rest/')
         content.push('https://api.vitabridge.org/v1/health/guide');
       if (page.startsWith('/legal/') && page !== '/legal/') content.push(draft);
 
-      return { route: prefix + page, status: 200, content, normalizedLang };
+      const versionLabels = page === '/' ? 2 : page === '/download/' ? 1 : 0;
+      return {
+        route: prefix + page,
+        status: 200,
+        content,
+        normalizedLang,
+        versionLabels,
+      };
     }),
     {
       route: `${prefix}/unknown/deep/path/`,
@@ -95,12 +121,42 @@ checks.push({
   content: ['https://vitabridge.org/'],
 });
 
+function assertVersionLabels(html, route, minimum) {
+  const visibleText = html
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]*>/g, ' ');
+  const versions =
+    visibleText.match(
+      /\bv?\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?\b/g
+    ) ?? [];
+  assert.ok(versions.length >= minimum, `${route} is missing a release label`);
+  for (const version of versions)
+    assert.equal(
+      version.replace(/^v/, ''),
+      release.version,
+      `${route} shows ${version}`
+    );
+}
+
 try {
-  for (const { route, status, content, normalizedLang } of checks) {
+  const metadataResponse = await fetch(`${origin}/release.json`);
+  assert.equal(metadataResponse.status, 200);
+  assert.deepEqual(await metadataResponse.json(), release);
+  console.log(`OK 200 /release.json (${release.tag}, ${release.source})`);
+  for (const {
+    route,
+    status,
+    content,
+    normalizedLang,
+    versionLabels = 0,
+  } of checks) {
     const response = await fetch(origin + route);
     const body = await response.text();
     assert.equal(response.status, status, route);
-    if (normalizedLang) assert.match(body, normalizedLang, route);
+    if (normalizedLang) {
+      assert.match(body, normalizedLang, route);
+      assertVersionLabels(body, route, versionLabels);
+    }
     for (const needle of content)
       assert.ok(body.includes(needle), `${route} missing ${needle}`);
     console.log(`OK ${response.status} ${route}`);
