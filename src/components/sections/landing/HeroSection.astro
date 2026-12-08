@@ -1,95 +1,108 @@
 ---
-// Import the necessary dependencies
 import { Image } from 'astro:assets';
-import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
-import SecondaryCTA from '@components/ui/buttons/SecondaryCTA.astro';
-import ReviewComponent from '@components/ui/blocks/ReviewComponent.astro';
-
-// Define props from Astro
-const {
-  title,
-  subTitle,
-  primaryBtn,
-  primaryBtnURL,
-  secondaryBtn,
-  secondaryBtnURL,
-  withReview,
-  avatars,
-  starCount,
-  rating,
-  reviews,
-  src,
-  alt,
-} = Astro.props;
-
-// Define TypeScript interface for props
+import Icon from '@components/ui/icons/Icon.astro';
+import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
+import zhPoster from '@/assets/media/zh/hero.webp';
+import enPoster from '@/assets/media/en/hero.webp';
+import { localePath } from '@utils/locale';
 interface Props {
-  title: string;
-  subTitle?: string;
-  primaryBtn?: string;
-  primaryBtnURL?: string;
-  secondaryBtn?: string;
-  secondaryBtnURL?: string;
-  withReview?: boolean;
-  avatars?: Array<string>;
-  starCount?: number;
-  rating?: string;
-  reviews?: string;
-  src?: any;
-  alt?: string;
+  version: string;
+  minimum: string;
 }
+const { version, minimum } = Astro.props;
+const { copy, locale } = Astro.locals;
+const poster = locale === 'en' ? enPoster : zhPoster;
+const demo = locale === 'en' ? '/media/en/hero.gif' : '/media/hero.gif';
 ---
 
-{/* Defining a grid container that holds all the content */}
-<section class="mx-auto grid max-w-[85rem] gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:gap-8 lg:px-8 2xl:max-w-full">
-  {/* Title and description */}
-  <div>
-    {/* Each h1 and p tag renders a portion of the title and subTitle defined above */}
-    <h1 class="block text-3xl font-bold tracking-tight text-balance text-neutral-800 sm:text-4xl lg:text-6xl lg:leading-tight dark:text-neutral-200">
-      {/* About Fragment: https://docs.astro.build/en/basics/astro-syntax/#fragments */}
-      <Fragment set:html={title} />
+<section class="shell hero">
+  <div class="hero-copy">
+    <ul class="hero-meta" aria-label="VitaBridge">
+      <li>
+        {copy.android} <span class="numbers">{minimum}+</span>
+      </li>
+      <li>
+        <a href={localePath(locale, '/legal/license/')}>{copy.license}</a>
+      </li>
+    </ul>
+    <h1>
+      {copy.headline.map(line => (
+        <span>{line}</span>
+      ))}
     </h1>
-    {subTitle && (
-      <p class="mt-3 text-lg leading-relaxed text-pretty text-neutral-700 lg:w-4/5 dark:text-neutral-400">
-        {subTitle}
-      </p>
-    )}
-    {/* Action Button Section: This section includes two CTAs with their own styles and URL */}
-    <div class="mt-7 grid w-full gap-3 sm:inline-flex">
-      {primaryBtn && <PrimaryCTA title={primaryBtn} url={primaryBtnURL} />}
-      {secondaryBtn && (
-        <SecondaryCTA title={secondaryBtn} url={secondaryBtnURL} />
-      )}
+    <p class="lead">{copy.lead}</p>
+    <div class="actions">
+      <a class="button primary" href={localePath(locale, '/download/thanks/')}>
+        {copy.download.button} <span class="numbers">{version}</span>
+      </a>
+      <GithubBtn />
     </div>
-
-    {/* Review Section: This section presents avatars, review ratings and the number of reviews */}
-    {withReview ? (
-      <ReviewComponent
-        avatars={avatars}
-        starCount={starCount}
-        rating={rating}
-        reviews={reviews}
+  </div>
+  <figure class="hero-media" data-demo>
+    <div class="hero-media-art">
+      <Image
+        src={poster}
+        alt={copy.demo.alt}
+        widths={[400, 680, 1000]}
+        sizes="(max-width: 740px) calc(100vw - 64px), (max-width: 1100px) 53vw, 630px"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
       />
-    ) : (
-      ''
-    )}
-  </div>
-  {/* Hero Image Section — aspect ratio reserves space before the AVIF loads */}
-  <div class="flex w-full">
-    <div class="aspect-[4067/2576] w-full overflow-hidden">
-      {src && alt && (
-        <Image
-          src={src}
-          alt={alt}
-          class="h-full w-full scale-110 object-cover object-center"
-          draggable={'false'}
-          loading="eager"
-          fetchpriority="high"
-          width={812}
-          height={515}
-          format={'avif'}
-        />
-      )}
     </div>
-  </div>
+    <figcaption>
+      <span>{copy.demo.caption}</span>
+      <a class="demo-button" href={demo} data-demo-fallback>
+        <Icon name="arrowRight" />
+        <span>{copy.demo.play}</span>
+      </a>
+      <button
+        type="button"
+        class="demo-button"
+        data-demo-toggle
+        data-play={copy.demo.play}
+        data-stop={copy.demo.pause}
+        hidden
+      >
+        <Icon name="arrowRight" />
+        <span>{copy.demo.play}</span>
+      </button>
+    </figcaption>
+  </figure>
 </section>
+
+<script>
+  const demo = document.querySelector('[data-demo]');
+  const fallback = demo?.querySelector<HTMLAnchorElement>(
+    '[data-demo-fallback]'
+  );
+  const toggle = demo?.querySelector<HTMLButtonElement>('[data-demo-toggle]');
+  const still = demo?.querySelector<HTMLImageElement>(
+    '.hero-media-art img:first-child'
+  );
+  const label = toggle?.querySelector('span');
+  if (fallback && toggle && still && label) {
+    fallback.hidden = true;
+    toggle.hidden = false;
+    const animation = new Image(1000, 633);
+    animation.className = 'hero-animation';
+    animation.alt = still.alt;
+    const stop = () => {
+      animation.remove();
+      animation.removeAttribute('src');
+      still.hidden = false;
+      label.textContent = toggle.dataset.play ?? '';
+    };
+    animation.addEventListener('error', stop);
+    toggle.addEventListener('click', () => {
+      if (animation.isConnected) {
+        stop();
+      } else {
+        animation.src = fallback.href;
+        still.after(animation);
+        still.hidden = true;
+        label.textContent = toggle.dataset.stop ?? '';
+      }
+    });
+  }
+</script>

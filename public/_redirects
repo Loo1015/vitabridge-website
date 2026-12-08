@@ -1,0 +1,3 @@
+# Cloudflare serves the closest 404.html for unknown URLs, including /en/*.
+# A wildcard rewrite here would also match valid English pages.
+https://www.vitabridge.org/* https://vitabridge.org/:splat 301

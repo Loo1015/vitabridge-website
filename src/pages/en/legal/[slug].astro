@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import LegalPage from '@views/LegalPage.astro';
+export async function getStaticPaths() {
+  return (await getCollection('legal'))
+    .filter(entry => entry.id.startsWith('en/'))
+    .map(entry => ({
+      params: { slug: entry.id.split('/')[1] },
+      props: { entry },
+    }));
+}
+---
+
+<LegalPage entry={Astro.props.entry} />

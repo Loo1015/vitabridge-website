@@ -1,50 +1,40 @@
 ---
-import mainLogo from '@images/starlight/screwfast_logo_dark.svg?raw';
-import docsLogo from '@images/starlight/docs_logo.svg?raw';
-import type { Props } from '@astrojs/starlight/props';
-
-const main = '/';
-const locale = Astro.props.locale ? Astro.props.locale + '/' : '';
-const docs = '/' + locale + 'welcome-to-docs/';
+import { localePath } from '@utils/locale';
+const home = localePath(Astro.locals.locale);
+const docs = localePath(Astro.locals.locale, '/docs/');
+const label = Astro.locals.copy.nav.docs;
 ---
 
-<span class="site-title flex">
-  <a class="main-logo" href={main} set:html={mainLogo} aria-label="ScrewFast" />
-  <a
-    class="docs-logo"
-    href={docs}
-    set:html={docsLogo}
-    aria-label="ScrewFast Docs"
-  />
-</span>
+<div class="docs-brand">
+  <a href={home} class="site-title">
+    <img src="/media/app-mark.webp" width="32" height="32" alt="" /> VitaBridge
+  </a>
+  <a class="docs-link" href={docs}>
+    {label}
+  </a>
+</div>
 
 <style>
-  .site-title {
-    gap: 1rem;
-    margin-right: 1rem;
-  }
-  .site-title a {
-    display: flex;
-  }
-
-  .flex {
+  .docs-brand {
     display: flex;
     align-items: center;
+    gap: 0.85rem;
+    white-space: nowrap;
   }
-  .site-title a:focus-visible {
-    outline: 0;
+  .site-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.15rem;
   }
-  .site-title a:focus-visible > :global(*) {
-    transform: translateY(calc(0.1rem * -1));
-    transition: transform 250ms cubic-bezier(0.33, 1, 0.68, 1);
+  .docs-brand img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.45rem;
   }
-
-  .site-title :global(svg) {
-    width: auto;
-    height: auto;
-  }
-  .site-title a:hover :global(svg) {
-    transform: translateY(calc(0.1rem * -1));
-    transition: transform 250ms cubic-bezier(0.33, 1, 0.68, 1);
+  .docs-link {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-size: 0.8rem;
   }
 </style>
