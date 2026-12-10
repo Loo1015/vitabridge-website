@@ -1,35 +1,55 @@
 ---
-title: '兼容性 FAQ'
-description: '查询设备、手机版本、自动导出和体脂秤监听的限制。'
+title: '兼容性与睡眠覆盖 FAQ'
+description: '手机系统版本、无谷歌框架机型、体脂秤隔夜唤醒、本地导出与各品牌睡眠小睡覆盖详表。'
 ---
 
-## <span class="heading-phrase">支持哪些设备</span><span class="heading-phrase">和手机？</span>
+## 手机系统与 Android 版本差异
 
-VitaBridge 基于 Gadgetbridge 的设备驱动。请按型号查询[支持设备](/devices/)与 [Gadgetbridge 设备列表](https://gadgetbridge.org/gadgets/)。部分设备需要先获取配对密钥。支持 Android 7.0（API 24）以上版本。目前无法运行于 iOS 和 HarmonyOS NEXT。
+VitaBridge 支持 Android 7.0（API 24）及以上系统（推荐 Android 14 及以上），可直接在站内[支持设备目录](/devices/)检索全部 670 款硬件型号。iOS 与 HarmonyOS 5 / NEXT 暂不支持。
 
-- Android 7 依赖常规连接，缺少 Android 8 引入的伴侣设备关联和体脂秤硬件过滤扫描。
-- Android 8–11 的 BLE 扫描通常需要系统定位开关。Android 12 起使用「附近设备」权限。
-- Android 13 起，侧载应用的通知使用权可能需要先允许受限设置。
-- Android 14 起，支持的系统将 Health Connect 集成到系统设置。Android 9–13 上是否可用取决于系统与 Health Connect 安装情况。
+| 系统版本                           | 权限与行为差异                                                                                                                                      |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Android 14 – 15（API 34–35）**   | Health Connect 原生内置于系统设置；蓝牙长连、伴侣设备关联、硬件过滤体脂秤唤醒与全部数据出口开箱即用。                                               |
+| **Android 13（API 33）**           | 引入独立通知权限与侧载「受限设置」保护；首次开启通知使用权前需先到系统应用详情右上角菜单点击「允许受限设置」。                                      |
+| **Android 12（API 31–32）**        | 引入独立「附近设备」蓝牙扫描与连接权限（无需再依赖定位权限）；后台拉起服务需配合忽略电池优化或伴侣设备关联。                                        |
+| **Android 8.0 – 11（API 26–30）**  | 支持硬件过滤 BLE 后台唤醒与伴侣设备关联；系统要求**定位总开关保持开启**，否则后台 BLE 扫描不会返回结果。                                            |
+| **Android 7.0 – 7.1（API 24–25）** | 最低可用版本；常规手环同步与本机图表正常，不支持 Android 8+ 的硬件过滤体脂秤后台唤醒与伴侣设备关联。                                                |
+| **HarmonyOS 2 / 3 / 4.x**          | 蓝牙直连、通知、本机图表、远程 MCP / REST 云热缓存及即时称重/晨起事件可用；因国行无原生 Health Connect，依赖 HC 的定时增量 JSONL/Webhook 无法触发。 |
 
-## <span class="heading-phrase">没有 Health Connect，</span><span class="heading-phrase">哪些功能还能用？</span>
+## 没有 Google Play 或 Health Connect 能用哪些功能？
 
-蓝牙同步、通知、本机图表以及从设备读取的训练记录仍可使用。公共节点可接收来自 VitaBridge 本机记录的云同步。依赖 Health Connect 的互通、定时增量 JSONL 和 Webhook 同步需要它可用。有条件触发的称重及晨起 Webhook 事件可以独立使用。
+纯国内无 GMS 机型、GrapheneOS 或未安装 Health Connect 的设备均可正常使用核心能力，不会闪退：
 
-## <span class="heading-phrase">为什么 JSONL 导出</span><span class="heading-phrase">适合本机目录？</span>
+- **完全可用**：手环/手表/体脂秤蓝牙直连、通知与天气推送、今日纸卡看板、本机历史趋势（步数/心率/睡眠/体脂）、GPX/FIT 离线轨迹导入、ZIP 本机备份、**公共或自建节点的远程 MCP / REST / 网页看板同步**，以及即时触发的称重/晨起事件。
+- **需 Health Connect 支持**：与 Open Gym 等第三方运动应用双向交换记录，以及基于 Health Connect 变更令牌触发的定时增量 JSONL 和定时增量 Webhook。
 
-使用 Android 文件选择器直接选择云盘时，写入依赖云盘应用的后台 DocumentsProvider。系统休眠或限制后台时，导出可能失败。可以选本机目录，例如「内部存储/VitaBridge」，再用自己选定的同步工具同步该目录。应用未内置 Google Drive REST API 直连。
+## 体脂秤隔夜免开应用自动读数与省电策略
 
-## <span class="heading-phrase">第二天上秤</span><span class="heading-phrase">能自动读数吗？</span>
+在 Android 8.0 及以上机型，VitaBridge 采用**蓝牙芯片硬件白名单过滤扫描（`PendingIntent`）**配合解锁静默自检。即使手机夜间进入深度休眠（Doze），清晨直接赤脚上秤**平稳站立 5–10 秒**，即可由硬件中断唤醒应用完成读数。
 
-支持的体脂秤在 Android 8 及以上可以用后台 BLE 扫描触发连接。开启相应监听模式，站稳约 5–10 秒。Android 8–11 检查定位开关，Android 12 及以后检查「附近设备」。部分通用 BLE 秤可全天或手动监听，但「称重后自动休眠」由其自身行为决定。功能也会受系统省电设置影响。
+| 体脂秤系列                                                           | 自动唤醒与休眠控制                                              | 体脂与围度校准                                          |
+| -------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| 小米体脂秤 1 / 2、轻牛 QN-Scale、1byone                              | 支持全天自动唤醒、按时段监听、手动唤醒及「称重后 N 秒自动休眠」 | 支持阻抗体脂（小米体脂秤 1/2、1byone 支持本地腰围校准） |
+| 小米体脂秤 S400 / S400 Pro（实验性）                                 | 填 32 位米家 Bindkey 后被动解密 MiBeacon v5 广播，零连接耗电    | 支持双频阻抗体脂 + 本地腰围校准                         |
+| 小米 S800 / S200（实验性）                                           | 填 32 位米家 Bindkey 后被动接收广播                             | 当前仅解析体重                                          |
+| OKOK 芯海 / 云麦好轻（SE·Mini·3代）/ 有品 PICOOC Mini Lite（实验性） | 支持后台监听稳定读数                                            | 支持阻抗体脂 + 本地腰围校准                             |
+| 通用标准蓝牙秤（GATT `0x181D`）                                      | 支持全天或手动监听，由秤自身超时关机自然断开                    | 标准 GATT 体重                                          |
 
-## <span class="heading-phrase">划掉应用后</span><span class="heading-phrase">通知为什么会断？</span>
+## 各品牌睡眠分期与零星小睡协议覆盖
 
-手机系统可能停止第三方应用的后台服务。请查看[后台连接指引](/docs/background/)。
+VitaBridge 按用户设定的睡眠窗口聚合记录：窗口内实际睡眠最长的一段作为**主睡眠**，其余独立短睡段及带明确小睡标记的记录自动归入**零星小睡**卡片（支持与 Health Connect 睡眠记录智能去重合并）：
 
-## 应用有哪些语言？
+| 品牌或协议族                                               | 睡眠会话驱动                 | 深浅睡 / REM 与零星小睡表现                                                                                                                                                                                          |
+| ---------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **华为 / 荣耀**（含荣耀手环 9 / 10、华为手环 8–11）        | `HuaweiSleepSessionProvider` | 支持深睡、浅睡、REM、清醒分期与科学睡眠小睡（阶段 5 保留独立小睡标记）；荣耀手环 10 已真机验证睡眠、自动血氧与自动压力历史入库；新款 HiChain PAKE 手表（如 Honor Watch 5 / 5 Pro / 6）在设备目录中标注为实验性适配。 |
+| **华米 / Amazfit / Zepp OS** 及华米协议小米手环            | `HuamiSleepSessionProvider`  | 原生睡眠记录无硬性最短时长截断，互不重叠的日间午睡与夜间主睡眠均可独立展示（仅旧款 Amazfit Bip 开启实验估算时受 150 分钟门槛限制）。                                                                                 |
+| **小米 / Redmi 专用协议**（小米手环 8–11、Redmi Watch 等） | `XiaomiSleepSessionProvider` | 按固件上报的睡眠起止与分期样本完整解析，无额外最短时长过滤，固件上报的独立午睡可直接展示。                                                                                                                           |
+| **Garmin 佳明**                                            | `GarminSleepSessionProvider` | 除常规睡眠分期外，FIT 数据流中的 `GarminNapSample` 会被专门解析并标记为零星小睡。                                                                                                                                    |
+| **CMF by Nothing / GloryFit / COLMI 戒指**                 | 各自专用会话提供器           | 凡带完整起止时间戳的独立短睡眠会话与深/浅/REM 分期均可直接展示。                                                                                                                                                     |
+| **Withings（Steel HR / ScanWatch）与 Pebble / Fossil**     | 样本重建或通用分段器         | 从连续活动样本重建睡眠，自动保留跨度大于 5 分钟的有效睡眠段以过滤伪影噪声。                                                                                                                                          |
 
-VitaBridge 的主要界面支持简体中文和英文。部分上游设备专用页面随 Gadgetbridge 的翻译而变化。
+## 为什么按天 JSONL 导出推荐选本机目录而非直接选云盘？
 
-来源：[VitaBridge 兼容性 FAQ](https://github.com/Loo1015/VitaBridge/blob/master/docs/VITABRIDGE_COMPATIBILITY_FAQ.md)。
+通过 Android 存储访问框架（SAF）直接选 Google 云盘等远程目录时，后台写入强依赖云盘应用自身的 `DocumentsProvider` 存活；锁屏或省电冻结时系统会拒绝拉起云盘进程导致导出中断。
+
+最稳妥的做法是选择本机目录（如 `内部存储/VitaBridge`），每天稳定落盘 `YYYY-MM-DD.jsonl`，再配合 **Syncthing、FolderSync 或 Autosync** 同步到你的 Obsidian 库或私有云盘。若遇到划掉卡片后断连，请对照[保持后台连接](/docs/background/)完成设置。

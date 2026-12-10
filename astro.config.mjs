@@ -24,6 +24,7 @@ export default defineConfig({
           translations: { 'zh-CN': '使用指南' },
           items: [
             { slug: 'docs' },
+            { slug: 'docs/pairing-key' },
             { slug: 'docs/compatibility' },
             { slug: 'docs/mcp-rest' },
             { slug: 'docs/background' },

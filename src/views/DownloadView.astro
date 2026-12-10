@@ -1,10 +1,11 @@
 ---
 import Layout from '@/layouts/MainLayout.astro';
 import Heading from '@components/Heading.astro';
+import Icon from '@components/ui/icons/Icon.astro';
 import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
 import { localePath, LOCALE_INFO } from '@utils/locale';
 import { getRelease } from '@utils/release';
-import { issues } from '@utils/project';
+import { apkSigningCertSha256, issues } from '@utils/project';
 import { headingText } from '@/copy/headings';
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 }
 const { thanks } = Astro.props;
 const {
-  copy: { download: copy },
+  copy: { download: copy, previewButton, deviceCheckButton },
   locale,
 } = Astro.locals;
 const release = await getRelease();
@@ -39,7 +40,7 @@ const date = new Intl.DateTimeFormat(intl, {
     <Heading as="h1" text={title} />
     <p class="lead">{thanks ? copy.thanksBody : copy.lead}</p>
   </div>
-  <div class="shell">
+  <div class="shell detail-stack">
     {thanks ? (
       <div class="card download-card thanks">
         <div class="actions">
@@ -51,70 +52,105 @@ const date = new Intl.DateTimeFormat(intl, {
               {copy.mirror}
             </a>
           )}
+          <a class="button secondary" href={path('/docs/')}>
+            {copy.instructions}
+          </a>
         </div>
         <p>{copy.thanksStar}</p>
         <div class="actions">
           <GithubBtn />
+          <a class="text-link" href={path('/devices/')}>
+            {deviceCheckButton}
+            <Icon name="arrowRight" />
+          </a>
           <a class="text-link" href={issues}>
             {copy.feedback}
           </a>
         </div>
       </div>
     ) : (
-      <div class="card download-card">
-        <div class="download-edition">
-          <h2>{release.tag}</h2>
-          {release.version.includes('-') && (
-            <span class="release-channel">{copy.beta}</span>
-          )}
+      <>
+        <div class="card download-card">
+          <div class="download-edition">
+            <h2>{release.tag}</h2>
+            {release.version.includes('-') && (
+              <span class="release-channel">{copy.beta}</span>
+            )}
+          </div>
+          <div class="actions">
+            <a class="button primary" href={path('/download/thanks/')}>
+              {downloadLabel}
+            </a>
+            <a class="button secondary" href={release.github_url}>
+              {copy.mirror}
+            </a>
+            <a class="button secondary" href={path('/dashboard/')}>
+              {previewButton}
+            </a>
+          </div>
+          <dl class="release-details">
+            <div>
+              <dt>{copy.minAndroid}</dt>
+              <dd>
+                Android <span class="numbers">{release.min_android}+</span>
+              </dd>
+            </div>
+            <div>
+              <dt>{copy.size}</dt>
+              <dd class="numbers">{size} MiB</dd>
+            </div>
+            <div>
+              <dt>{copy.date}</dt>
+              <dd>
+                <time datetime={release.published_at}>{date}</time>
+              </dd>
+            </div>
+            <div class="wide">
+              <dt>{copy.checksum}</dt>
+              <dd>
+                <code>{release.sha256}</code>
+              </dd>
+            </div>
+            <div class="wide">
+              <dt>{copy.certFingerprint}</dt>
+              <dd>
+                <code>{apkSigningCertSha256}</code>
+              </dd>
+            </div>
+            <div class="wide">
+              <dt>{copy.pkg}</dt>
+              <dd>
+                <code>nodomain.freeyourgadget.vitabridge</code>
+              </dd>
+            </div>
+          </dl>
+          <div class="release-links">
+            <a class="text-link" href={path('/docs/')}>
+              {copy.instructions}
+              <Icon name="arrowRight" />
+            </a>
+            <a class="text-link" href={path('/devices/')}>
+              {deviceCheckButton}
+              <Icon name="arrowRight" />
+            </a>
+            <a class="text-link" href={release.notes_url}>
+              {copy.notes}
+            </a>
+          </div>
         </div>
-        <div class="actions">
-          <a class="button primary" href={path('/download/thanks/')}>
-            {downloadLabel}
-          </a>
-          <a class="button secondary" href={release.github_url}>
-            {copy.mirror}
-          </a>
-        </div>
-        <dl class="release-details">
-          <div>
-            <dt>{copy.minAndroid}</dt>
-            <dd>
-              Android <span class="numbers">{release.min_android}+</span>
-            </dd>
-          </div>
-          <div>
-            <dt>{copy.size}</dt>
-            <dd class="numbers">{size} MiB</dd>
-          </div>
-          <div>
-            <dt>{copy.date}</dt>
-            <dd>
-              <time datetime={release.published_at}>{date}</time>
-            </dd>
-          </div>
-          <div class="wide">
-            <dt>{copy.checksum}</dt>
-            <dd>
-              <code>{release.sha256}</code>
-            </dd>
-          </div>
-          <div class="wide">
-            <dt>{copy.pkg}</dt>
-            <dd>
-              <code>nodomain.freeyourgadget.vitabridge</code>
-            </dd>
-          </div>
-        </dl>
-        <div class="release-links">
-          <a class="text-link" href={release.notes_url}>
-            {copy.notes}
-          </a>
-          <a class="text-link" href={path('/docs/')}>
-            {copy.instructions}
-          </a>
-        </div>
-      </div>
+
+        <section
+          class="card download-card sideload-checklist"
+          aria-labelledby="sideload-heading"
+        >
+          <h2 id="sideload-heading">{copy.sideloadTitle}</h2>
+          <ul class="checklist-items">
+            {copy.sideloadTips.map(tip => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </section>
+      </>
     )}
   </div>
 </Layout>

@@ -15,7 +15,7 @@ const languageLabel = other === 'en' ? 'EN' : '中文';
 const otherPath = path.includes('/404')
   ? localePath(other)
   : alternatePaths(Astro.url.pathname)[other];
-const links = ['features', 'devices', 'ai', 'docs'] as const;
+const links = ['features', 'devices', 'ai', 'dashboard', 'docs'] as const;
 ---
 
 <header class="site-header">

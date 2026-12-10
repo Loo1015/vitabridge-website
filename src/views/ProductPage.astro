@@ -5,9 +5,11 @@ import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 import AiSetup from '@components/sections/landing/AiSetup.astro';
 import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
+import DevicesDirectory from '@components/sections/devices/DevicesDirectory.astro';
 import DownloadView from '@views/DownloadView.astro';
+import DashboardView from '@views/DashboardView.astro';
 import { localePath } from '@utils/locale';
-import { guide, legalSlugs, routeNames, serverRepo } from '@utils/project';
+import { guide, legalSlugs, routeNames } from '@utils/project';
 import { headingText } from '@/copy/headings';
 
 interface Props {
@@ -20,6 +22,7 @@ const meta = {
   features: copy.features,
   devices: copy.devices,
   ai: { title: copy.ai.title, lead: copy.ai.body },
+  dashboard: copy.dashboard,
   legal: copy.legal,
   download: copy.download,
   'download/thanks': copy.download,
@@ -33,6 +36,8 @@ const download = page === 'download' || page === 'download/thanks';
 
 {download ? (
   <DownloadView thanks={page === 'download/thanks'} />
+) : page === 'dashboard' ? (
+  <DashboardView />
 ) : (
   <Layout
     title={`${headingText(meta.title)} · VitaBridge`}
@@ -52,47 +57,24 @@ const download = page === 'download' || page === 'download/thanks';
               <p>{body}</p>
             </section>
           ))}
-          <section class="card">
-            <h2>{copy.ai.more}</h2>
-            <p>{copy.ai.body}</p>
-            <a class="text-link" href={path('/ai/')}>
-              {copy.nav.ai}
-              <Icon name="arrowRight" />
+        </div>
+        <div class="card callout-card">
+          <div>
+            <h2>{copy.ai.dashboardCta}</h2>
+            <p>{copy.dashboard.lead}</p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href={path('/dashboard/')}>
+              {copy.previewButton}
             </a>
-          </section>
+            <a class="button secondary" href={path('/devices/')}>
+              {copy.deviceCheckButton}
+            </a>
+          </div>
         </div>
       </div>
     )}
-    {page === 'devices' && (
-      <div class="shell detail-grid">
-        <section class="card">
-          <h2>{copy.devices.wearables}</h2>
-          <p>{copy.devices.wearablesBody}</p>
-        </section>
-        <section class="card">
-          <h2>{copy.devices.scales}</h2>
-          <p>{copy.devices.scalesBody}</p>
-        </section>
-        <section class="card wide">
-          <h2>{copy.devices.limits}</h2>
-          <p>{copy.devices.limitsBody}</p>
-          <div class="release-links">
-            <a class="text-link" href={path('/docs/compatibility/')}>
-              {copy.faq.more}
-            </a>
-            <a class="text-link" href="https://gadgetbridge.org/gadgets/">
-              {copy.devices.officialList}
-            </a>
-            <a
-              class="text-link"
-              href="https://gadgetbridge.org/basics/pairing/#authentication-key"
-            >
-              {copy.devices.keyGuide}
-            </a>
-          </div>
-        </section>
-      </div>
-    )}
+    {page === 'devices' && <DevicesDirectory />}
     {page === 'ai' && (
       <div class="shell detail-stack">
         <section class="detail-stack" aria-labelledby="setup-heading">
@@ -100,20 +82,27 @@ const download = page === 'download' || page === 'download/thanks';
           <AiSetup showExample />
         </section>
         <div class="detail-grid">
-          <section class="card wide">
-            <h2>MCP &amp; REST</h2>
+          <section class="card wide ai-wide-card">
+            <h2>{copy.ai.cardTitle}</h2>
             <p>{copy.ai.pull}</p>
             <p>{copy.ai.push}</p>
             <p>{copy.ai.hosting}</p>
-            <div class="release-links">
-              <a class="text-link" href={path('/docs/mcp-rest/')}>
+            <div class="actions ai-card-actions">
+              <a class="button primary" href={path('/dashboard/')}>
+                {copy.ai.dashboardCta}
+              </a>
+              <a class="button secondary" href={path('/docs/mcp-rest/')}>
                 {copy.ai.guide}
               </a>
+            </div>
+            <div class="release-links">
               <a class="text-link" href={guide}>
                 {copy.ai.api}
+                <Icon name="arrowRight" />
               </a>
-              <a class="text-link" href={serverRepo}>
+              <a class="text-link" href={path('/docs/mcp-rest/#docker')}>
                 {copy.ai.source}
+                <Icon name="arrowRight" />
               </a>
             </div>
           </section>

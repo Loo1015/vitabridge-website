@@ -1,6 +1,28 @@
-# 部署 VitaBridge 官网
+# 部署 VitaBridge 官网与 Web 看板
 
-推荐使用 Cloudflare Pages，因为它原生支持由发版工作流调用的部署钩子。仓库中的 Wrangler 配置也可用来预览或部署 Workers Static Assets。改用 Workers Builds 时，请先确认所选发布方式支持触发静态资源重建，再设置工作流的部署钩子。
+推荐使用 Cloudflare Pages（或 Workers Static Assets），无需将官网从 Cloudflare 迁移到自有 VPS。官网保持 100% 纯静态边缘分发（`vitabridge.org`），安装包走 Cloudflare R2（`dl.vitabridge.org`），云端热缓存与 API 走独立后端（`api.vitabridge.org` 或自托管 HTTPS 节点）。浏览器端 `/dashboard/`（及 `/en/dashboard/`）通过 HTTPS + CORS 直连后端接口，既保留全球 CDN 秒开与零源站带宽消耗，又不让 Cloudflare 静态层经手健康数据。
+
+## Web 看板跨域直连配置（Cloudflare 静态站 + 独立 API 节点）
+
+1. **官网 CSP（已内置）**：`public/_headers` 的 `Content-Security-Policy` 已配置 `connect-src 'self' https://api.vitabridge.org https:`，允许浏览器端看板向官方节点及用户填写的自托管 HTTPS 节点发起请求（纯 `http://` 非本地节点仍被浏览器安全策略拦截）。
+2. **后端 CORS 白名单与看板限流**：升级 `vitabridge-server` 后，生产环境（`APP_ENV=production`）`CORS_ALLOW_ORIGINS` 默认仅放行 `https://vitabridge.org`（开发环境自动追加 `http://localhost:4321` 与 `http://127.0.0.1:4321`），同时启用每账号默认 60 次/分钟的看板限流（`DASHBOARD_RATE_LIMIT_PER_MINUTE=60`）。如果你部署了自定义预览域名或自托管前端域名，请在后端 `.env` 中补充：
+   ```env
+   CORS_ALLOW_ORIGINS=https://vitabridge.org,https://your-dashboard.example.com
+   # 可选：按正则放行 Cloudflare Pages 预览子域
+   # CORS_ALLOW_ORIGIN_REGEX=^https://[a-z0-9-]+\.vitabridge-website\.pages\.dev$
+   DASHBOARD_RATE_LIMIT_PER_MINUTE=60
+   ```
+3. **Nginx 反代无需额外改 CORS**：仓库自带的 `nginx.conf.example` 会将 `Origin`、`Access-Control-Request-Method` 与 `Authorization` 原样透传给 FastAPI `CORSMiddleware` 处理，请勿在 Nginx 层重复添加 `Access-Control-Allow-Origin` 以免产生双响应头冲突。
+
+## 同步支持设备目录（`src/data/devices.json`）
+
+站内「支持设备目录」直接从 Android 仓库的 `DeviceType.java`、各 `DeviceCoordinator` 实现与中英文 `strings.xml` 提取，无需跳出站外查表。每次 Android 端新增或更新设备驱动后，可在本地运行：
+
+```bash
+python3 scripts/sync-devices.py --android-repo ../VitaBridge
+```
+
+脚本会自动刷新 `src/data/devices.json`（含品牌、中英文型号、6 大分类、实验性标记、配对密钥标记与体脂秤标准阻抗校准标记），随后提交并触发常规构建即可。
 
 ## 下载域名
 
@@ -19,7 +41,7 @@
 1. 发布官网仓库后，在 **Workers & Pages → Create → Pages → Connect to Git** 创建项目，选择官网仓库与生产分支。构建命令为 `npx --yes pnpm@12.9.1 build`，输出目录 `dist`。设置 `NODE_VERSION=24` 与 `ASTRO_TELEMETRY_DISABLED=1`。可在构建环境中提供 `GITHUB_TOKEN`，提高 GitHub 星标数与发布 API 请求额度。令牌仅在构建时使用。
 2. 在项目的 **Settings → Builds & deployments → Deploy hooks** 创建生产分支的钩子，将地址作为前述 Actions secret 保存。
 3. 在 **Custom domains** 添加 `vitabridge.org`，验证证书和 DNS。让 `www.vitabridge.org` 指向已代理的入口，并通过 Cloudflare Redirect Rule 将原路径与查询参数以 301 保留到根域。使用 Pages 在项目里绑定 `www` 时，`public/_redirects` 也提供域名跳转。
-4. 审定六份双语政策，补全运营主体、隐私联系邮箱与数据删除请求邮箱，去掉两种语言版本的待审状态。验证双语首页和文档、正确的双语 404、移动设备 APK 下载、SHA-256 与 `/sitemap-index.xml`。
+4. 审定六份双语政策，补全运营主体、隐私联系邮箱与数据删除请求邮箱，去掉两种语言版本的待审状态。验证双语首页、支持设备目录、Web 数据看板（`/dashboard/` 与 `/en/dashboard/`）、双语文档、正确的双语 404、移动设备 APK 下载、SHA-256 与 `/sitemap-index.xml`。
 
 Cloudflare Workers 预览可在本地运行 `npx wrangler dev`，它读取 [wrangler.jsonc](../wrangler.jsonc) 及同一份 `dist`。如果使用 Workers 托管，请在控制台绑定根域并通过 Redirect Rule 处理 `www`；Workers Static Assets 的 `_redirects` 不支持以主机名匹配来源。
 

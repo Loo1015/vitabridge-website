@@ -1,0 +1,549 @@
+---
+import Icon from '@components/ui/icons/Icon.astro';
+import catalog from '@/data/devices.json';
+import { localePath } from '@utils/locale';
+
+const {
+  copy: { devices: copy },
+  locale,
+} = Astro.locals;
+const path = (url: string) => localePath(locale, url);
+const isZh = locale === 'zh';
+
+type CategoryKey =
+  'all' | 'watch' | 'band' | 'scale' | 'ring_strap' | 'medical' | 'peripheral';
+
+const categoryOrder: CategoryKey[] = [
+  'all',
+  'watch',
+  'band',
+  'scale',
+  'ring_strap',
+  'medical',
+  'peripheral',
+];
+
+const zhPriorityRank = new Map(
+  catalog.zhPriorityBrands.map((name, idx) => [name.toLowerCase(), idx])
+);
+const enPriorityBrands = [
+  'Garmin',
+  'Huawei',
+  'Honor',
+  'Xiaomi',
+  'Huami / Amazfit',
+  'Pebble',
+  'Withings',
+  'Samsung',
+  'Fossil',
+  'Polar',
+  'Casio',
+  'Nothing',
+  'Shokz',
+  'Sony',
+  'LeFu',
+  'Chipsea',
+  'Yunmai',
+  'PICOOC',
+];
+const enPriorityRank = new Map(
+  enPriorityBrands.map((name, idx) => [name.toLowerCase(), idx])
+);
+const zhLabels = catalog.zhDisplayLabels as Record<string, string>;
+const zhAliases = catalog.zhSearchAliases as Record<string, string[]>;
+
+function displayBrand(brand: string) {
+  return isZh ? (zhLabels[brand] ?? brand) : brand;
+}
+
+const trailingBrands = new Set(['generic', 'other', 'unknown', 'brandless']);
+function compareBrands(a: string, b: string) {
+  const aTrail = trailingBrands.has(a.toLowerCase()) ? 1 : 0;
+  const bTrail = trailingBrands.has(b.toLowerCase()) ? 1 : 0;
+  if (aTrail !== bTrail) return aTrail - bTrail;
+  const rankMap = isZh ? zhPriorityRank : enPriorityRank;
+  const ar = rankMap.get(a.toLowerCase()) ?? 9999;
+  const br = rankMap.get(b.toLowerCase()) ?? 9999;
+  if (ar !== br) return ar - br;
+  return a.toLowerCase().localeCompare(b.toLowerCase());
+}
+
+const groupedMap = new Map<string, typeof catalog.devices>();
+for (const dev of catalog.devices) {
+  const arr = groupedMap.get(dev.brand) ?? [];
+  arr.push(dev);
+  groupedMap.set(dev.brand, arr);
+}
+
+const sortedBrands = Array.from(groupedMap.entries())
+  .sort(([a], [b]) => compareBrands(a, b))
+  .map(([brand, items]) => ({
+    brand,
+    label: displayBrand(brand),
+    aliases: (zhAliases[brand] ?? []).join(' '),
+    expCount: items.filter(i => i.experimental).length,
+    authCount: items.filter(i => i.authKey).length,
+    items: [...items].sort((x, y) =>
+      (isZh ? x.modelZh : x.model).localeCompare(isZh ? y.modelZh : y.model)
+    ),
+  }));
+
+const summaryText = copy.summaryTemplate
+  .replace('{brands}', String(catalog.totalBrands))
+  .replace('{total}', String(catalog.totalDevices))
+  .replace('{exp}', String(catalog.experimentalCount))
+  .replace('{key}', String(catalog.authKeyCount));
+
+const INITIAL_VISIBLE_BRANDS = 18;
+const hiddenTailCount = Math.max(
+  0,
+  sortedBrands.length - INITIAL_VISIBLE_BRANDS
+);
+const showAllBrandsLabel = copy.showAllBrands
+  .replace('{total}', String(sortedBrands.length))
+  .replace('{more}', String(hiddenTailCount));
+const showTopBrandsLabel = copy.showTopBrands.replace(
+  '{top}',
+  String(INITIAL_VISIBLE_BRANDS)
+);
+---
+
+<div class="shell detail-stack devices-page">
+  <nav class="jump-pills" aria-label={copy.title}>
+    <a class="jump-pill" href="#device-directory">
+      {copy.jumpDirectory}
+    </a>
+    <a class="jump-pill" href="#scale-matrix">
+      {copy.jumpScales}
+    </a>
+    <a class="jump-pill" href="#pairing-key">
+      {copy.jumpPairingKey}
+    </a>
+    <a class="jump-pill" href="#os-matrix">
+      {copy.jumpOs}
+    </a>
+  </nav>
+
+  <section
+    id="device-directory"
+    class="card directory-panel"
+    aria-labelledby="dir-heading"
+  >
+    <div class="directory-header">
+      <div>
+        <h2 id="dir-heading">{copy.jumpDirectory}</h2>
+        <p
+          class="directory-summary"
+          data-dir-summary
+          data-default-summary={summaryText}
+        >
+          {summaryText}
+        </p>
+      </div>
+      <div class="directory-bulk-actions">
+        <button
+          type="button"
+          class="button secondary compact-btn"
+          data-dir-expand
+        >
+          {copy.expandAll}
+        </button>
+        <button
+          type="button"
+          class="button secondary compact-btn"
+          data-dir-collapse
+        >
+          {copy.collapseAll}
+        </button>
+      </div>
+    </div>
+
+    <div class="directory-search-row">
+      <input
+        type="search"
+        class="directory-search"
+        placeholder={copy.searchPlaceholder}
+        aria-label={copy.searchPlaceholder}
+        data-dir-search
+      />
+      <button
+        type="button"
+        class="button secondary compact-btn"
+        data-dir-reset
+        hidden
+      >
+        {copy.resetFilters}
+      </button>
+    </div>
+
+    <div class="filter-strip" role="group" aria-label={copy.categories.all}>
+      {categoryOrder.map(cat => {
+        const count =
+          cat === 'all'
+            ? catalog.totalDevices
+            : ((catalog.categoryCounts as Record<string, number>)[cat] ?? 0);
+        return (
+          <button
+            type="button"
+            class="filter-chip"
+            data-cat-chip={cat}
+            aria-pressed={cat === 'all' ? 'true' : 'false'}
+          >
+            <span>{copy.categories[cat]}</span>
+            <span class="numbers chip-count">{count}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="attr-strip">
+      <button
+        type="button"
+        class="attr-chip"
+        data-attr-chip="direct"
+        aria-pressed="false"
+      >
+        {copy.quickToggles.directOnly}
+      </button>
+      <button
+        type="button"
+        class="attr-chip"
+        data-attr-chip="authkey"
+        aria-pressed="false"
+      >
+        {copy.quickToggles.authKeyOnly}
+      </button>
+      <button
+        type="button"
+        class="attr-chip"
+        data-attr-chip="calibrated"
+        aria-pressed="false"
+      >
+        {copy.quickToggles.calibratedScale}
+      </button>
+      <button
+        type="button"
+        class="attr-chip"
+        data-attr-chip="stable"
+        aria-pressed="false"
+      >
+        {copy.quickToggles.stableOnly}
+      </button>
+    </div>
+
+    <p class="empty-state" data-dir-empty hidden>
+      {copy.emptySearch}
+    </p>
+
+    <div class="brand-groups" data-dir-groups data-collapsed-tail="true">
+      {sortedBrands.map(({ brand, label, aliases, items }, idx) => (
+        <details
+          class="brand-group"
+          data-brand-group={brand}
+          data-longtail={idx >= INITIAL_VISIBLE_BRANDS ? '1' : '0'}
+        >
+          <summary class="brand-group-header">
+            <div class="brand-title-wrap">
+              <strong>{label}</strong>
+              <span class="numbers brand-count" data-brand-visible-count>
+                {items.length} {copy.badges.modelsSuffix}
+              </span>
+            </div>
+            <Icon name="chevronDown" />
+          </summary>
+          <ul class="device-mini-grid">
+            {items.map(item => {
+              const displayModel = isZh ? item.modelZh : item.model;
+              const catLabel =
+                copy.categories[item.category as CategoryKey] ?? item.category;
+              const searchBlob =
+                `${brand} ${label} ${aliases} ${item.model} ${item.modelZh} ${catLabel}`.toLowerCase();
+              return (
+                <li
+                  class="device-mini-card"
+                  data-device-item
+                  data-cat={item.category}
+                  data-exp={item.experimental ? '1' : '0'}
+                  data-key={item.authKey ? '1' : '0'}
+                  data-cal={item.impedanceCalibration ? '1' : '0'}
+                  data-search={searchBlob}
+                >
+                  <div class="device-mini-title">{displayModel}</div>
+                  <div class="device-mini-meta">
+                    <span class="device-cat-label">{catLabel}</span>
+                    <span class="device-badges">
+                      {item.impedanceCalibration && (
+                        <span class="badge badge-good">
+                          {copy.badges.impedance}
+                        </span>
+                      )}
+                      {item.authKey ? (
+                        <a href="#pairing-key" class="badge badge-info">
+                          {copy.badges.authKey}
+                        </a>
+                      ) : (
+                        <span class="badge badge-neutral">
+                          {copy.badges.direct}
+                        </span>
+                      )}
+                      {item.experimental && (
+                        <span class="badge badge-warn">
+                          {copy.badges.experimental}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ))}
+    </div>
+
+    {hiddenTailCount > 0 && (
+      <div class="brand-tail-toggle-wrap" data-tail-toggle-wrap>
+        <button
+          type="button"
+          class="button secondary compact-btn"
+          data-dir-toggle-tail
+          data-label-show-all={showAllBrandsLabel}
+          data-label-show-top={showTopBrandsLabel}
+        >
+          {showAllBrandsLabel}
+        </button>
+      </div>
+    )}
+  </section>
+
+  <section
+    id="scale-matrix"
+    class="card info-panel"
+    aria-labelledby="scale-heading"
+  >
+    <h2 id="scale-heading">{copy.scaleTitle}</h2>
+    <p>{copy.scaleLead}</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            {copy.scaleHeaders.map(h => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {copy.scaleRows.map(row => (
+            <tr>
+              <td>
+                <strong>{row.model}</strong>
+              </td>
+              <td>{row.metrics}</td>
+              <td>{row.pairing}</td>
+              <td>{row.wake}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section
+    id="pairing-key"
+    class="card info-panel"
+    aria-labelledby="key-heading"
+  >
+    <h2 id="key-heading">{copy.keyTitle}</h2>
+    <p>{copy.keyLead}</p>
+    <ol class="guide-steps-grid">
+      {copy.keySteps.map(step => (
+        <li class="guide-step-box">
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="release-links">
+      <a class="text-link" href={path('/docs/pairing-key/')}>
+        {copy.keyFaqLink}
+        <Icon name="arrowRight" />
+      </a>
+      <a class="text-link" href={path('/docs/compatibility/')}>
+        {copy.compatFaqLink}
+        <Icon name="arrowRight" />
+      </a>
+    </div>
+  </section>
+
+  <section id="os-matrix" class="card info-panel" aria-labelledby="os-heading">
+    <h2 id="os-heading">{copy.osTitle}</h2>
+    <div class="os-list">
+      {copy.osRows.map(row => (
+        <div class="os-row">
+          <div class="os-row-head">
+            <strong>{row.os}</strong>
+            <span class={`badge badge-${row.tone}`}>{row.status}</span>
+          </div>
+          <p>{row.note}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script
+  define:vars={{
+    filterShowingTpl: copy.filterShowing,
+    modelsSuffix: copy.badges.modelsSuffix,
+  }}
+>
+  const searchInput = document.querySelector('[data-dir-search]');
+  const resetBtn = document.querySelector('[data-dir-reset]');
+  const expandBtn = document.querySelector('[data-dir-expand]');
+  const collapseBtn = document.querySelector('[data-dir-collapse]');
+  const summaryEl = document.querySelector('[data-dir-summary]');
+  const emptyEl = document.querySelector('[data-dir-empty]');
+  const catChips = Array.from(document.querySelectorAll('[data-cat-chip]'));
+  const attrChips = Array.from(document.querySelectorAll('[data-attr-chip]'));
+  const groupsWrap = document.querySelector('[data-dir-groups]');
+  const tailWrap = document.querySelector('[data-tail-toggle-wrap]');
+  const tailToggleBtn = document.querySelector('[data-dir-toggle-tail]');
+  const brandGroups = Array.from(
+    document.querySelectorAll('[data-brand-group]')
+  );
+
+  let activeCat = 'all';
+  let showAllTail = false;
+  const activeAttrs = new Set();
+
+  function syncTailState(isFiltering) {
+    if (!groupsWrap) return;
+    const collapseTail = !isFiltering && !showAllTail;
+    groupsWrap.dataset.collapsedTail = collapseTail ? 'true' : 'false';
+    if (tailWrap) tailWrap.hidden = isFiltering;
+    if (tailToggleBtn) {
+      tailToggleBtn.textContent = showAllTail
+        ? (tailToggleBtn.dataset.labelShowTop ?? '')
+        : (tailToggleBtn.dataset.labelShowAll ?? '');
+    }
+  }
+
+  function applyFilters() {
+    const q = (searchInput?.value ?? '').trim().toLowerCase();
+    const isFiltering =
+      q.length > 0 || activeCat !== 'all' || activeAttrs.size > 0;
+    if (resetBtn) resetBtn.hidden = !isFiltering;
+    syncTailState(isFiltering);
+
+    let totalVisible = 0;
+    let visibleBrands = 0;
+    const matchedGroups = [];
+
+    for (const group of brandGroups) {
+      const items = Array.from(group.querySelectorAll('[data-device-item]'));
+      let groupVisible = 0;
+      for (const item of items) {
+        const catOk = activeCat === 'all' || item.dataset.cat === activeCat;
+        const qOk = !q || (item.dataset.search ?? '').includes(q);
+        const directOk = !activeAttrs.has('direct') || item.dataset.key === '0';
+        const authOk = !activeAttrs.has('authkey') || item.dataset.key === '1';
+        const calOk =
+          !activeAttrs.has('calibrated') || item.dataset.cal === '1';
+        const stableOk = !activeAttrs.has('stable') || item.dataset.exp === '0';
+        const show = catOk && qOk && directOk && authOk && calOk && stableOk;
+        item.hidden = !show;
+        if (show) groupVisible += 1;
+      }
+      group.hidden = groupVisible === 0;
+      if (groupVisible > 0) {
+        visibleBrands += 1;
+        totalVisible += groupVisible;
+        matchedGroups.push(group);
+        const countBadge = group.querySelector('[data-brand-visible-count]');
+        if (countBadge)
+          countBadge.textContent = `${groupVisible} ${modelsSuffix}`;
+      }
+    }
+
+    if (
+      q.length > 0 ||
+      activeAttrs.has('calibrated') ||
+      activeCat === 'scale' ||
+      (isFiltering && matchedGroups.length <= 10)
+    ) {
+      for (const g of matchedGroups) g.open = true;
+    }
+
+    if (emptyEl) emptyEl.hidden = totalVisible > 0;
+    if (summaryEl) {
+      summaryEl.textContent = isFiltering
+        ? filterShowingTpl
+            .replace('{shown}', String(totalVisible))
+            .replace('{brands}', String(visibleBrands))
+        : (summaryEl.dataset.defaultSummary ?? '');
+    }
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  for (const chip of catChips) {
+    chip.addEventListener('click', () => {
+      activeCat = chip.dataset.catChip ?? 'all';
+      for (const c of catChips) {
+        c.setAttribute('aria-pressed', String(c === chip));
+      }
+      applyFilters();
+    });
+  }
+
+  for (const chip of attrChips) {
+    chip.addEventListener('click', () => {
+      const key = chip.dataset.attrChip;
+      if (!key) return;
+      if (activeAttrs.has(key)) {
+        activeAttrs.delete(key);
+      } else {
+        if (key === 'direct') activeAttrs.delete('authkey');
+        if (key === 'authkey') activeAttrs.delete('direct');
+        activeAttrs.add(key);
+      }
+      for (const c of attrChips) {
+        c.setAttribute(
+          'aria-pressed',
+          String(activeAttrs.has(c.dataset.attrChip ?? ''))
+        );
+      }
+      applyFilters();
+    });
+  }
+
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    activeCat = 'all';
+    activeAttrs.clear();
+    for (const c of catChips)
+      c.setAttribute('aria-pressed', String(c.dataset.catChip === 'all'));
+    for (const c of attrChips) c.setAttribute('aria-pressed', 'false');
+    for (const g of brandGroups) g.open = false;
+    applyFilters();
+  });
+
+  tailToggleBtn?.addEventListener('click', () => {
+    showAllTail = !showAllTail;
+    syncTailState(false);
+  });
+
+  expandBtn?.addEventListener('click', () => {
+    showAllTail = true;
+    syncTailState(
+      (searchInput?.value ?? '').trim().length > 0 ||
+        activeCat !== 'all' ||
+        activeAttrs.size > 0
+    );
+    for (const g of brandGroups) if (!g.hidden) g.open = true;
+  });
+
+  collapseBtn?.addEventListener('click', () => {
+    for (const g of brandGroups) g.open = false;
+  });
+</script>

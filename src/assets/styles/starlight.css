@@ -44,6 +44,7 @@
 
 :root .pagination-links a {
   border-color: var(--control-line);
+  border-radius: 12px;
 }
 
 :root[data-theme='dark'] #starlight__sidebar a[aria-current='page'],
@@ -70,4 +71,28 @@
 
 :root p {
   text-wrap: pretty;
+}
+
+:root .sl-markdown-content :not(pre) > code {
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 0.12rem 0.36rem;
+}
+
+:root .sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+:root .sl-markdown-content th {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+:root .sl-markdown-content th,
+:root .sl-markdown-content td {
+  border-color: var(--line);
+  padding: 0.65rem 0.85rem;
 }

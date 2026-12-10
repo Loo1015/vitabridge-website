@@ -11,7 +11,6 @@ import Icon from '@components/ui/icons/Icon.astro';
 import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
 import { localePath } from '@utils/locale';
 import { getRelease } from '@utils/release';
-import { github } from '@utils/project';
 import { headingText } from '@/copy/headings';
 
 const { locale, copy } = Astro.locals;
@@ -41,10 +40,16 @@ const path = (url: string) => localePath(locale, url);
       </span>
       <Heading as="h2" id="ai-title" text={copy.ai.title} />
       <p>{copy.ai.body}</p>
-      <a class="text-link" href={path('/ai/')}>
-        {copy.ai.more}
-        <Icon name="arrowRight" />
-      </a>
+      <div class="release-links">
+        <a class="text-link" href={path('/dashboard/')}>
+          {copy.ai.dashboardCta}
+          <Icon name="arrowRight" />
+        </a>
+        <a class="text-link" href={path('/ai/')}>
+          {copy.ai.more}
+          <Icon name="arrowRight" />
+        </a>
+      </div>
     </div>
     <AiSetup />
   </section>
@@ -66,14 +71,18 @@ const path = (url: string) => localePath(locale, url);
   <section class="shell section" aria-labelledby="quick-title">
     <h2 id="quick-title">{copy.quick.title}</h2>
     <ol class="steps">
-      {copy.quick.steps.map(({ title, body }, index) => (
+      {copy.quick.steps.map((step, index) => (
         <li>
           <span class="numbers" aria-hidden="true">
             {index + 1}
           </span>
           <div>
-            <h3>{title}</h3>
-            <p>{body}</p>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <a class="text-link step-link" href={path(step.href)}>
+              {step.cta}
+              <Icon name="arrowRight" />
+            </a>
           </div>
         </li>
       ))}
@@ -88,7 +97,7 @@ const path = (url: string) => localePath(locale, url);
           {copy.download.button} <span class="numbers">{release.tag}</span>
         </a>
         <GithubBtn />
-        <a class="text-link" href={`${github}#contributing`}>
+        <a class="text-link" href={path('/docs/')}>
           {copy.close.contribute}
           <Icon name="arrowRight" />
         </a>

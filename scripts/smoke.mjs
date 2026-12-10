@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  apkSigningCertSha256,
   starDisplayThreshold,
   visibleStarCount,
 } from '../src/utils/project.ts';
@@ -36,9 +37,11 @@ const pages = [
   '/features/',
   '/devices/',
   '/ai/',
+  '/dashboard/',
   '/download/',
   '/download/thanks/',
   '/docs/',
+  '/docs/pairing-key/',
   '/docs/compatibility/',
   '/docs/mcp-rest/',
   '/docs/background/',
@@ -100,10 +103,26 @@ const checks = ['', '/en'].flatMap(prefix => {
         if (prefix) content.push('hreflang="zh-CN"', 'Star on GitHub');
         else content.push('hreflang="en"', '在 GitHub 上 Star');
       }
+      if (page === '/devices/')
+        content.push(
+          'data-dir-search',
+          'data-device-item',
+          'Honor Band 10',
+          'S400',
+          '#pairing-key'
+        );
+      if (page === '/dashboard/')
+        content.push(
+          'data-vb-dashboard',
+          'data-overview-chart',
+          'data-pins-grid',
+          '/v1/dashboard/snapshot'
+        );
       if (page === '/download/')
         content.push(
           'SHA-256',
           release.sha256,
+          apkSigningCertSha256,
           release.github_url,
           release.notes_url,
           'nodomain.freeyourgadget.vitabridge'
@@ -114,7 +133,10 @@ const checks = ['', '/en'].flatMap(prefix => {
           `${github}/issues`
         );
       if (page === '/docs/mcp-rest/')
-        content.push('https://api.vitabridge.org/v1/health/guide');
+        content.push(
+          'https://api.vitabridge.org/v1/health/guide',
+          '/v1/dashboard/pins'
+        );
       if (page.startsWith('/legal/') && page !== '/legal/') content.push(draft);
 
       const versionLabels = page === '/' ? 2 : page === '/download/' ? 1 : 0;

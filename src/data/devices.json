@@ -1,0 +1,6167 @@
+{
+  "generatedFrom": "VitaBridge Android DeviceType & Coordinators",
+  "totalBrands": 125,
+  "totalDevices": 670,
+  "experimentalCount": 180,
+  "authKeyCount": 107,
+  "categoryCounts": {
+    "watch": 364,
+    "band": 80,
+    "peripheral": 183,
+    "ring_strap": 24,
+    "scale": 11,
+    "medical": 8
+  },
+  "zhPriorityBrands": [
+    "Huawei",
+    "Honor",
+    "Xiaomi",
+    "Huami / Amazfit",
+    "Garmin",
+    "Samsung",
+    "Realme",
+    "Shokz",
+    "Casio",
+    "Sony",
+    "Lenovo",
+    "Haylou",
+    "iGPSPORT",
+    "Coospo",
+    "Colmi",
+    "Zeblaze",
+    "Kieslect",
+    "LeFu",
+    "Chipsea",
+    "Yunmai",
+    "PICOOC",
+    "Viatom",
+    "DJI",
+    "1MORE",
+    "Moondrop",
+    "Pebble",
+    "Fossil",
+    "Withings",
+    "Polar",
+    "Nothing",
+    "Beurer"
+  ],
+  "zhDisplayLabels": {
+    "Huawei": "华为 · Huawei",
+    "Honor": "荣耀 · Honor",
+    "Xiaomi": "小米 / Redmi · Xiaomi",
+    "Huami / Amazfit": "华米 · Amazfit",
+    "Garmin": "佳明 · Garmin",
+    "Samsung": "三星 · Samsung",
+    "Realme": "真我 · Realme",
+    "Shokz": "韶音 · Shokz",
+    "Casio": "卡西欧 · Casio",
+    "Sony": "索尼 · Sony",
+    "Lenovo": "联想 · Lenovo",
+    "LeFu": "乐福 / 1byone · LeFu",
+    "Chipsea": "芯海 / 轻牛 · Chipsea",
+    "DJI": "大疆 · DJI",
+    "1MORE": "万魔 · 1MORE",
+    "Moondrop": "水月雨 · Moondrop",
+    "Yunmai": "云麦 · Yunmai",
+    "PICOOC": "有品 · PICOOC",
+    "Nothing": "Nothing / CMF",
+    "Generic": "通用蓝牙标准 · Generic BLE",
+    "Other": "其他品牌 · Other Brands"
+  },
+  "zhSearchAliases": {
+    "Huawei": ["华为", "watch gt", "watch fit", "talkband"],
+    "Honor": ["荣耀", "magicwatch"],
+    "Xiaomi": [
+      "小米",
+      "红米",
+      "米家",
+      "redmi",
+      "miband",
+      "s400",
+      "s800",
+      "s200"
+    ],
+    "Huami / Amazfit": [
+      "华米",
+      "跃我",
+      "zepp",
+      "bip",
+      "gtr",
+      "gts",
+      "t-rex",
+      "trex",
+      "balance",
+      "cheetah",
+      "helio"
+    ],
+    "Garmin": [
+      "佳明",
+      "forerunner",
+      "fenix",
+      "venu",
+      "instinct",
+      "vivoactive",
+      "edge"
+    ],
+    "LeFu": ["乐福", "onebyone", "1byone"],
+    "Chipsea": ["芯海", "轻牛", "yolanda", "qn-scale", "okok"],
+    "Yunmai": ["云麦", "好轻"],
+    "PICOOC": ["有品", "picooc"],
+    "Viatom": ["乐普", "wellue"],
+    "iGPSPORT": ["迹驰"],
+    "Coospo": ["酷思"],
+    "Haylou": ["嘿喽"],
+    "Beurer": ["博雅"],
+    "Withings": ["诺基亚", "scanwatch", "steel hr"],
+    "Polar": ["博能"],
+    "Shokz": ["韶音"],
+    "Casio": ["卡西欧", "g-shock"],
+    "Sony": ["索尼"],
+    "Samsung": ["三星", "galaxy buds", "gear fit"],
+    "Realme": ["真我"],
+    "1MORE": ["万魔"],
+    "Moondrop": ["水月雨"],
+    "Nothing": ["cmf", "nothing"]
+  },
+  "devices": [
+    {
+      "id": "pebble",
+      "brand": "Pebble",
+      "model": "Pebble",
+      "modelZh": "Pebble",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "miband",
+      "brand": "Xiaomi",
+      "model": "Mi Band",
+      "modelZh": "Mi Band",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "miband2",
+      "brand": "Xiaomi",
+      "model": "Mi Band 2",
+      "modelZh": "Mi Band 2",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "miband2_hrx",
+      "brand": "Xiaomi",
+      "model": "Mi Band HRX",
+      "modelZh": "Mi Band HRX",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "amazfitbip",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip",
+      "modelZh": "Amazfit Bip",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "amazfitcor",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Cor",
+      "modelZh": "Amazfit Cor",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "miband3",
+      "brand": "Xiaomi",
+      "model": "Mi Band 3",
+      "modelZh": "Mi Band 3",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "amazfitcor2",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Cor 2",
+      "modelZh": "Amazfit Cor 2",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "miband4",
+      "brand": "Xiaomi",
+      "model": "Mi Band 4",
+      "modelZh": "Mi Band 4",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband4c",
+      "brand": "Xiaomi",
+      "model": "Mi Band 4C",
+      "modelZh": "Mi Band 4C",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbip_lite",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip Lite",
+      "modelZh": "Amazfit Bip Lite",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtr",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR",
+      "modelZh": "Amazfit GTR",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS",
+      "modelZh": "Amazfit GTS",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbips",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip S",
+      "modelZh": "Amazfit Bip S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtr_lite",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR Lite",
+      "modelZh": "Amazfit GTR Lite",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrex",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex",
+      "modelZh": "Amazfit T-Rex",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband5",
+      "brand": "Xiaomi",
+      "model": "Mi Band 5",
+      "modelZh": "Mi Band 5",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitband5",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Band 5",
+      "modelZh": "Amazfit Band 5",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbips_lite",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip S Lite",
+      "modelZh": "Amazfit Bip S Lite",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtr2",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR 2",
+      "modelZh": "Amazfit GTR 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts2",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS 2",
+      "modelZh": "Amazfit GTS 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbipu",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip U",
+      "modelZh": "Amazfit Bip U",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitvergel",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Verge Lite",
+      "modelZh": "Amazfit Verge Lite",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbipupro",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip U Pro",
+      "modelZh": "Amazfit Bip U Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitneo",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Neo",
+      "modelZh": "Amazfit Neo",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts2_mini",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS 2 Mini",
+      "modelZh": "Amazfit GTS 2 Mini",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "zepp_e",
+      "brand": "Huami / Amazfit",
+      "model": "Zepp E",
+      "modelZh": "Zepp E",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtr2e",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR 2e",
+      "modelZh": "Amazfit GTR 2e",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts2e",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS 2e",
+      "modelZh": "Amazfit GTS 2e",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitx",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit X",
+      "modelZh": "Amazfit X",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband6",
+      "brand": "Xiaomi",
+      "model": "Mi Band 6",
+      "modelZh": "Mi Band 6",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrexpro",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex Pro",
+      "modelZh": "Amazfit T-Rex Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitpop",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Pop",
+      "modelZh": "Amazfit Pop",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitpoppro",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Pop Pro",
+      "modelZh": "Amazfit Pop Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband7",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 7",
+      "modelZh": "Xiaomi Smart Band 7",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband7pro",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 7 Pro",
+      "modelZh": "Xiaomi Smart Band 7 Pro",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miband8",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 8",
+      "modelZh": "Xiaomi Smart Band 8",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband8active",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 8 Active",
+      "modelZh": "Xiaomi Smart Band 8 Active",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miband8pro",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 8 Pro",
+      "modelZh": "Xiaomi Smart Band 8 Pro",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miband9",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 9",
+      "modelZh": "Xiaomi Smart Band 9",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband9active",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 9 Active",
+      "modelZh": "Xiaomi Smart Band 9 Active",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miband9pro",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 9 Pro",
+      "modelZh": "Xiaomi Smart Band 9 Pro",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miband10",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 10",
+      "modelZh": "Xiaomi Smart Band 10",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "miband10pro",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 10 Pro",
+      "modelZh": "Xiaomi Smart Band 10 Pro",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miband11",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 11",
+      "modelZh": "Xiaomi Smart Band 11",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miband11active",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Smart Band 11 Active",
+      "modelZh": "Xiaomi Smart Band 11 Active",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miwatchlite",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch Lite",
+      "modelZh": "Xiaomi Watch Lite",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "miwatchcolorsport",
+      "brand": "Xiaomi",
+      "model": "Mi Watch Color Sport",
+      "modelZh": "Mi Watch Color Sport",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmibuds3pro",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 3 Pro",
+      "modelZh": "Redmi Buds 3 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmibuds4active",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 4 Active",
+      "modelZh": "Redmi Buds 4 Active",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmibuds5pro",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 5 Pro",
+      "modelZh": "Redmi Buds 5 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmibuds6",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 6",
+      "modelZh": "Redmi Buds 6",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmibuds6active",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 6 Active",
+      "modelZh": "Redmi Buds 6 Active",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmibuds6lite",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 6 Lite",
+      "modelZh": "Redmi Buds 6 Lite",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmibuds6pro",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 6 Pro",
+      "modelZh": "Redmi Buds 6 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmibuds8active",
+      "brand": "Xiaomi",
+      "model": "Redmi Buds 8 Active",
+      "modelZh": "Redmi Buds 8 Active",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "redmiwatch3active",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 3 Active",
+      "modelZh": "Redmi Watch 3 Active",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch3",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 3",
+      "modelZh": "Redmi Watch 3",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmismartband2",
+      "brand": "Xiaomi",
+      "model": "Redmi Smart Band 2",
+      "modelZh": "Redmi Smart Band 2",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmismartband3",
+      "brand": "Xiaomi",
+      "model": "Redmi Smart Band 3",
+      "modelZh": "Redmi Smart Band 3",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch2",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 2",
+      "modelZh": "Redmi Watch 2",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch2lite",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 2 Lite",
+      "modelZh": "Redmi Watch 2 Lite",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmismartbandpro",
+      "brand": "Xiaomi",
+      "model": "Redmi Smart Band Pro",
+      "modelZh": "Redmi Smart Band Pro",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch4",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 4",
+      "modelZh": "Redmi Watch 4",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch5",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 5",
+      "modelZh": "Redmi Watch 5",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch5active",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 5 Active",
+      "modelZh": "Redmi Watch 5 Active",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch5lite",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 5 Lite",
+      "modelZh": "Redmi Watch 5 Lite",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatch6",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch 6",
+      "modelZh": "Redmi Watch 6",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "redmiwatchmove",
+      "brand": "Xiaomi",
+      "model": "Redmi Watch Move",
+      "modelZh": "Redmi Watch Move",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "xiaomi_watch_s1_active",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch S1 Active",
+      "modelZh": "Xiaomi Watch S1 Active",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "xiaomi_watch_s1_pro",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch S1 Pro",
+      "modelZh": "Xiaomi Watch S1 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "xiaomi_watch_s1",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch S1",
+      "modelZh": "Xiaomi Watch S1",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "xiaomi_watch_s3",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch S3",
+      "modelZh": "Xiaomi Watch S3",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "xiaomi_watch_s4",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch S4",
+      "modelZh": "Xiaomi Watch S4",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "xiaomi_watch_s5",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch S5",
+      "modelZh": "Xiaomi Watch S5",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "xiaomi_watch_5",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch 5",
+      "modelZh": "Xiaomi Watch 5",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts3",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS 3",
+      "modelZh": "Amazfit GTS 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtr3",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR 3",
+      "modelZh": "Amazfit GTR 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtr4",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR 4",
+      "modelZh": "Amazfit GTR 4",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitband7",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Band 7",
+      "modelZh": "Amazfit Band 7",
+      "category": "band",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts4",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS 4",
+      "modelZh": "Amazfit GTS 4",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts4mini",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS 4 Mini",
+      "modelZh": "Amazfit GTS 4 Mini",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgts4mininew",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTS 4 Mini New",
+      "modelZh": "Amazfit GTS 4 Mini New",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrex2",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex 2",
+      "modelZh": "Amazfit T-Rex 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrex3",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex 3",
+      "modelZh": "Amazfit T-Rex 3",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrex3pro44mm",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex 3 Pro (44mm)",
+      "modelZh": "Amazfit T-Rex 3 Pro (44mm)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrex3pro48mm",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex 3 Pro (48mm)",
+      "modelZh": "Amazfit T-Rex 3 Pro (48mm)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtr3pro",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR 3 Pro",
+      "modelZh": "Amazfit GTR 3 Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbip3",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip 3",
+      "modelZh": "Amazfit Bip 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbip3pro",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip 3 Pro",
+      "modelZh": "Amazfit Bip 3 Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitcheetahpro",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Cheetah Pro",
+      "modelZh": "Amazfit Cheetah Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitcheetah2pro",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Cheetah 2 Pro",
+      "modelZh": "Amazfit Cheetah 2 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitcheetah2ultra",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Cheetah 2 Ultra",
+      "modelZh": "Amazfit Cheetah 2 Ultra",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitcheetahsquare",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Cheetah (Square)",
+      "modelZh": "Amazfit Cheetah (Square)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitcheetahround",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Cheetah (Round)",
+      "modelZh": "Amazfit Cheetah (Round)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbip5",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip 5",
+      "modelZh": "Amazfit Bip 5",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbip5unity",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip 5 Unity",
+      "modelZh": "Amazfit Bip 5 Unity",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbip6",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip 6",
+      "modelZh": "Amazfit Bip 6",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbipmax",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Bip Max",
+      "modelZh": "Amazfit Bip Max",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrexultra",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex Ultra",
+      "modelZh": "Amazfit T-Rex Ultra",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfittrexultra2",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit T-Rex Ultra 2",
+      "modelZh": "Amazfit T-Rex Ultra 2",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitgtrmini",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit GTR Mini",
+      "modelZh": "Amazfit GTR Mini",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitfalcon",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Falcon",
+      "modelZh": "Amazfit Falcon",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbalance",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Balance",
+      "modelZh": "Amazfit Balance",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbalance2",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Balance 2",
+      "modelZh": "Amazfit Balance 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbalance2xt",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Balance 2 XT",
+      "modelZh": "Amazfit Balance 2 XT",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbalance3",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Balance 3",
+      "modelZh": "Amazfit Balance 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitbalanceultra",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Balance Ultra",
+      "modelZh": "Amazfit Balance Ultra",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitactive",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Active",
+      "modelZh": "Amazfit Active",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitactive2",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Active 2 (Round)",
+      "modelZh": "Amazfit Active 2 (Round)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitactive2nfc",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Active 2 NFC",
+      "modelZh": "Amazfit Active 2 NFC",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitactive2square",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Active 2 (Square)",
+      "modelZh": "Amazfit Active 2 (Square)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitactive3premium",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Active 3 Premium",
+      "modelZh": "Amazfit Active 3 Premium",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "amazfitactiveedge",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Active Edge",
+      "modelZh": "Amazfit Active Edge",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitactivemax",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Active Max",
+      "modelZh": "Amazfit Active Max",
+      "category": "watch",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfithelioring",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Helio Ring",
+      "modelZh": "Amazfit Helio Ring",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "amazfitheliostrap",
+      "brand": "Huami / Amazfit",
+      "model": "Amazfit Helio Strap",
+      "modelZh": "Amazfit Helio Strap",
+      "category": "band",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "hplus",
+      "brand": "Zeblaze",
+      "model": "HPlus",
+      "modelZh": "HPlus",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "makibesf68",
+      "brand": "Makibes",
+      "model": "Makibes F68",
+      "modelZh": "Makibes F68",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "exrizuk8",
+      "brand": "Exrizu",
+      "model": "Exrizu K8",
+      "modelZh": "Exrizu K8",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "q8",
+      "brand": "Makibes",
+      "model": "Q8",
+      "modelZh": "Q8",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sg2",
+      "brand": "Lemfo",
+      "model": "Lemfo SG2",
+      "modelZh": "Lemfo SG2",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "no1f1",
+      "brand": "No.1",
+      "model": "No.1 F1",
+      "modelZh": "No.1 F1",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "p22b1",
+      "brand": "Mo Young / Da Fit",
+      "model": "P22B1",
+      "modelZh": "P22B1",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "teclasth30",
+      "brand": "Teclast",
+      "model": "Teclast H30",
+      "modelZh": "Teclast H30",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "y5",
+      "brand": "Y5",
+      "model": "Y5",
+      "modelZh": "Y5",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "xwatch",
+      "brand": "Other",
+      "model": "XWatch",
+      "modelZh": "XWatch",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "zetime",
+      "brand": "MyKronoz",
+      "model": "MyKronoz ZeTime",
+      "modelZh": "MyKronoz ZeTime",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "id115",
+      "brand": "VeryFit",
+      "model": "ID115",
+      "modelZh": "ID115",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "watch9",
+      "brand": "Lenovo",
+      "model": "Watch 9",
+      "modelZh": "Watch 9",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "watchxplus",
+      "brand": "Lenovo",
+      "model": "Watch X Plus",
+      "modelZh": "Watch X Plus",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "roidmi",
+      "brand": "Roidmi",
+      "model": "Roidmi",
+      "modelZh": "Roidmi",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "roidmi3",
+      "brand": "Roidmi",
+      "model": "Roidmi 3",
+      "modelZh": "Roidmi 3",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "roidmi_f8",
+      "brand": "Roidmi",
+      "model": "Roidmi F8 Cordless Vacuum Cleaner",
+      "modelZh": "Roidmi F8 Cordless Vacuum Cleaner",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "casioecbs100",
+      "brand": "Casio",
+      "model": "Casio ECB-S100",
+      "modelZh": "Casio ECB-S100",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "casiogb6900",
+      "brand": "Casio",
+      "model": "Casio GB-6900",
+      "modelZh": "Casio GB-6900",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "casiogbx100",
+      "brand": "Casio",
+      "model": "Casio GBX-100",
+      "modelZh": "Casio GBX-100",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "casiogbd200",
+      "brand": "Casio",
+      "model": "Casio GBD-200",
+      "modelZh": "Casio GBD-200",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "casiogwb5600",
+      "brand": "Casio",
+      "model": "Casio GW-B5600",
+      "modelZh": "Casio GW-B5600",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "casiogmwb5000",
+      "brand": "Casio",
+      "model": "Casio GMW-B5000",
+      "modelZh": "Casio GMW-B5000",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "casioggb100",
+      "brand": "Casio",
+      "model": "Casio GG-B100",
+      "modelZh": "Casio GG-B100",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "mismartscale",
+      "brand": "Xiaomi",
+      "model": "Mi Smart Scale 2",
+      "modelZh": "Mi Smart Scale 2",
+      "category": "scale",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "micompositionscale",
+      "brand": "Xiaomi",
+      "model": "Mi Body Composition Scale 2",
+      "modelZh": "Mi Body Composition Scale 2",
+      "category": "scale",
+      "experimental": false,
+      "authKey": false,
+      "impedanceCalibration": true
+    },
+    {
+      "id": "onebyone_scale",
+      "brand": "LeFu",
+      "model": "1byone Health Scale",
+      "modelZh": "1byone Health Scale",
+      "category": "scale",
+      "experimental": false,
+      "authKey": false,
+      "impedanceCalibration": true
+    },
+    {
+      "id": "bfh16",
+      "brand": "Denver",
+      "model": "BFH-16",
+      "modelZh": "BFH-16",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "makibeshr3",
+      "brand": "Makibes",
+      "model": "Makibes HR3",
+      "modelZh": "Makibes HR3",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ovtouch26",
+      "brand": "Overmax",
+      "model": "Overmax Touch 2.6",
+      "modelZh": "Overmax Touch 2.6",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "banglejs",
+      "brand": "Espruino",
+      "model": "Bangle.js",
+      "modelZh": "Bangle.js",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "fossilqhybrid",
+      "brand": "Fossil",
+      "model": "Fossil Q Hybrid",
+      "modelZh": "Fossil Q Hybrid",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "tlw64",
+      "brand": "Toleda",
+      "model": "TLW64",
+      "modelZh": "TLW64",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "pinetime_jf",
+      "brand": "Pine64",
+      "model": "PineTime (JF Firmware)",
+      "modelZh": "PineTime (JF Firmware)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "polarh9",
+      "brand": "Polar",
+      "model": "Polar H9",
+      "modelZh": "Polar H9",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "polarh10",
+      "brand": "Polar",
+      "model": "Polar H10",
+      "modelZh": "Polar H10",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "mijia_lywsd02",
+      "brand": "Xiaomi",
+      "model": "Mijia Smart Clock",
+      "modelZh": "Mijia Smart Clock",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "mijia_lywsd03",
+      "brand": "Xiaomi",
+      "model": "Mijia Temperature and Humidity Sensor 2",
+      "modelZh": "Mijia Temperature and Humidity Sensor 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "mijia_xmwsdj04",
+      "brand": "Xiaomi",
+      "model": "Mijia Temperature and Humidity Sensor 2 (E-ink)",
+      "modelZh": "Mijia Temperature and Humidity Sensor 2 (E-ink)",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "mijia_mho_c303",
+      "brand": "Xiaomi",
+      "model": "Mijia MHO-C303",
+      "modelZh": "Mijia MHO-C303",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "magic_touch_jj02",
+      "brand": "Xiaomi",
+      "model": "Mijia Smart Neck and Shoulder Massager",
+      "modelZh": "Mijia Smart Neck and Shoulder Massager",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "lefun",
+      "brand": "Other",
+      "model": "Lefun",
+      "modelZh": "Lefun",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "vivitar_hr_bp_monitor_activity_tracker",
+      "brand": "Other",
+      "model": "Vivitar HR & BP Monitor Activity Tracker",
+      "modelZh": "Vivitar HR & BP Monitor Activity Tracker",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "bohemic_smart_bracelet",
+      "brand": "Other",
+      "model": "Bohemic Smart Bracelet",
+      "modelZh": "Bohemic Smart Bracelet",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "smaq2oss",
+      "brand": "SMA",
+      "model": "SMA-Q2 OSS",
+      "modelZh": "SMA-Q2 OSS",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "fitpro",
+      "brand": "FitPro",
+      "model": "FitPro",
+      "modelZh": "FitPro",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colacao21",
+      "brand": "FitPro",
+      "model": "ColaCao 2021",
+      "modelZh": "ColaCao 2021",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colacao23",
+      "brand": "FitPro",
+      "model": "ColaCao 2023",
+      "modelZh": "ColaCao 2023",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ak102",
+      "brand": "TopStep",
+      "model": "AK102",
+      "modelZh": "AK102",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ak75_pro",
+      "brand": "TopStep",
+      "model": "AK75 PRO",
+      "modelZh": "AK75 PRO",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ak86",
+      "brand": "TopStep",
+      "model": "AK86",
+      "modelZh": "AK86",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "laxasfit_q11",
+      "brand": "LaxasFit",
+      "model": "LaxasFit",
+      "modelZh": "LaxasFit",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "itag",
+      "brand": "Other",
+      "model": "iTag",
+      "modelZh": "iTag",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ikea_idasen",
+      "brand": "IKEA",
+      "model": "IKEA Idasen Desk",
+      "modelZh": "IKEA Idasen Desk",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nutmini",
+      "brand": "Nut",
+      "model": "Nut mini",
+      "modelZh": "Nut mini",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nx_wear_b8",
+      "brand": "Nx Wear",
+      "model": "Nx Wear B8",
+      "modelZh": "Nx Wear B8",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "vivomove_hr",
+      "brand": "Garmin",
+      "model": "Garmin Vívomove HR",
+      "modelZh": "Garmin Vívomove HR",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_hrm_pro_plus",
+      "brand": "Garmin",
+      "model": "Garmin HRM-Pro Plus",
+      "modelZh": "Garmin HRM-Pro Plus",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_hrm_200",
+      "brand": "Garmin",
+      "model": "Garmin HRM 200",
+      "modelZh": "Garmin HRM 200",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_hrm_600",
+      "brand": "Garmin",
+      "model": "Garmin HRM 600",
+      "modelZh": "Garmin HRM 600",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_25",
+      "brand": "Garmin",
+      "model": "Garmin Edge 25",
+      "modelZh": "Garmin Edge 25",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_130",
+      "brand": "Garmin",
+      "model": "Garmin Edge 130",
+      "modelZh": "Garmin Edge 130",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_130_plus",
+      "brand": "Garmin",
+      "model": "Garmin Edge 130 Plus",
+      "modelZh": "Garmin Edge 130 Plus",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_510",
+      "brand": "Garmin",
+      "model": "Garmin Edge 510",
+      "modelZh": "Garmin Edge 510",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_520",
+      "brand": "Garmin",
+      "model": "Garmin Edge 520",
+      "modelZh": "Garmin Edge 520",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_520_plus",
+      "brand": "Garmin",
+      "model": "Garmin Edge 520 Plus",
+      "modelZh": "Garmin Edge 520 Plus",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_530",
+      "brand": "Garmin",
+      "model": "Garmin Edge 530",
+      "modelZh": "Garmin Edge 530",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_540",
+      "brand": "Garmin",
+      "model": "Garmin Edge 540",
+      "modelZh": "Garmin Edge 540",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_550",
+      "brand": "Garmin",
+      "model": "Garmin Edge 550",
+      "modelZh": "Garmin Edge 550",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_810",
+      "brand": "Garmin",
+      "model": "Garmin Edge 810",
+      "modelZh": "Garmin Edge 810",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_820",
+      "brand": "Garmin",
+      "model": "Garmin Edge 820",
+      "modelZh": "Garmin Edge 820",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_830",
+      "brand": "Garmin",
+      "model": "Garmin Edge 830",
+      "modelZh": "Garmin Edge 830",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_840",
+      "brand": "Garmin",
+      "model": "Garmin Edge 840",
+      "modelZh": "Garmin Edge 840",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_850",
+      "brand": "Garmin",
+      "model": "Garmin Edge 850",
+      "modelZh": "Garmin Edge 850",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_1000",
+      "brand": "Garmin",
+      "model": "Garmin Edge 1000",
+      "modelZh": "Garmin Edge 1000",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_1030",
+      "brand": "Garmin",
+      "model": "Garmin Edge 1030",
+      "modelZh": "Garmin Edge 1030",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_1030_plus",
+      "brand": "Garmin",
+      "model": "Garmin Edge 1030 Plus",
+      "modelZh": "Garmin Edge 1030 Plus",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_1040",
+      "brand": "Garmin",
+      "model": "Garmin Edge 1040",
+      "modelZh": "Garmin Edge 1040",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_1050",
+      "brand": "Garmin",
+      "model": "Garmin Edge 1050",
+      "modelZh": "Garmin Edge 1050",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_explore",
+      "brand": "Garmin",
+      "model": "Garmin Edge Explore",
+      "modelZh": "Garmin Edge Explore",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_explore_2",
+      "brand": "Garmin",
+      "model": "Garmin Edge Explore 2",
+      "modelZh": "Garmin Edge Explore 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_explore_820",
+      "brand": "Garmin",
+      "model": "Garmin Edge Explore 820",
+      "modelZh": "Garmin Edge Explore 820",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_explore_1000",
+      "brand": "Garmin",
+      "model": "Garmin Edge Explore 1000",
+      "modelZh": "Garmin Edge Explore 1000",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_edge_mtb",
+      "brand": "Garmin",
+      "model": "Garmin Edge MTB",
+      "modelZh": "Garmin Edge MTB",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_gpsmap_66i",
+      "brand": "Garmin",
+      "model": "Garmin GPSMAP 66i",
+      "modelZh": "Garmin GPSMAP 66i",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_gpsmap_66s",
+      "brand": "Garmin",
+      "model": "Garmin GPSMAP 66s",
+      "modelZh": "Garmin GPSMAP 66s",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_gpsmap_66sr",
+      "brand": "Garmin",
+      "model": "Garmin GPSMAP 66sr",
+      "modelZh": "Garmin GPSMAP 66sr",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_gpsmap_h1",
+      "brand": "Garmin",
+      "model": "Garmin GPSMAP H1",
+      "modelZh": "Garmin GPSMAP H1",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_etrex_se",
+      "brand": "Garmin",
+      "model": "Garmin eTrex SE",
+      "modelZh": "Garmin eTrex SE",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_montana_700",
+      "brand": "Garmin",
+      "model": "Garmin Montana 700",
+      "modelZh": "Garmin Montana 700",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_enduro",
+      "brand": "Garmin",
+      "model": "Garmin Enduro",
+      "modelZh": "Garmin Enduro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_enduro_2",
+      "brand": "Garmin",
+      "model": "Garmin Enduro 2",
+      "modelZh": "Garmin Enduro 2",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_enduro_3",
+      "brand": "Garmin",
+      "model": "Garmin Enduro 3",
+      "modelZh": "Garmin Enduro 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_enduro_4",
+      "brand": "Garmin",
+      "model": "Garmin Enduro 4",
+      "modelZh": "Garmin Enduro 4",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_epix",
+      "brand": "Garmin",
+      "model": "Garmin Epix",
+      "modelZh": "Garmin Epix",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_epix_gen2",
+      "brand": "Garmin",
+      "model": "Garmin Epix (Gen 2)",
+      "modelZh": "Garmin Epix (Gen 2)",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_epix_pro",
+      "brand": "Garmin",
+      "model": "Garmin Epix Pro",
+      "modelZh": "Garmin Epix Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_descent_mk3",
+      "brand": "Garmin",
+      "model": "Garmin Descent Mk3",
+      "modelZh": "Garmin Descent Mk3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_descent_mk3i",
+      "brand": "Garmin",
+      "model": "Garmin Descent Mk3i",
+      "modelZh": "Garmin Descent Mk3i",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_descent_g1",
+      "brand": "Garmin",
+      "model": "Garmin Descent G1",
+      "modelZh": "Garmin Descent G1",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_descent_g2",
+      "brand": "Garmin",
+      "model": "Garmin Descent G2",
+      "modelZh": "Garmin Descent G2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_2",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 2",
+      "modelZh": "Garmin Fenix 2",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_3",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 3",
+      "modelZh": "Garmin Fenix 3",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_3_chronos",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 3 Chronos",
+      "modelZh": "Garmin Fenix 3 Chronos",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_3_hr",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 3 HR",
+      "modelZh": "Garmin Fenix 3 HR",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_5",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 5",
+      "modelZh": "Garmin Fenix 5",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_5s",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 5S",
+      "modelZh": "Garmin Fenix 5S",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_5s_plus",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 5S Plus",
+      "modelZh": "Garmin Fenix 5S Plus",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_5_plus",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 5 Plus",
+      "modelZh": "Garmin Fenix 5 Plus",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_5x",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 5X",
+      "modelZh": "Garmin Fenix 5X",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_5x_plus",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 5X Plus",
+      "modelZh": "Garmin Fenix 5X Plus",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6",
+      "modelZh": "Garmin Fenix 6",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6_sport",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6 Sport",
+      "modelZh": "Garmin Fenix 6 Sport",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6 Pro",
+      "modelZh": "Garmin Fenix 6 Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6_sapphire",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6 Sapphire",
+      "modelZh": "Garmin Fenix 6 Sapphire",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6s_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6S Pro",
+      "modelZh": "Garmin Fenix 6S Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6s",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6S",
+      "modelZh": "Garmin Fenix 6S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6s_sport",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6S Sport",
+      "modelZh": "Garmin Fenix 6S Sport",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6s_pro_solar",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6S Pro Solar",
+      "modelZh": "Garmin Fenix 6S Pro Solar",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6s_sapphire",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6S Sapphire",
+      "modelZh": "Garmin Fenix 6S Sapphire",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6x",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6X",
+      "modelZh": "Garmin Fenix 6X",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6x_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6X Pro",
+      "modelZh": "Garmin Fenix 6X Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6x_pro_solar",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6X Pro Solar",
+      "modelZh": "Garmin Fenix 6X Pro Solar",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_6x_sapphire",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 6X Sapphire",
+      "modelZh": "Garmin Fenix 6X Sapphire",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7",
+      "modelZh": "Garmin Fenix 7",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7s",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7S",
+      "modelZh": "Garmin Fenix 7S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7s_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7S Pro",
+      "modelZh": "Garmin Fenix 7S Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7s_pro_solar",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7S Pro Solar",
+      "modelZh": "Garmin Fenix 7S Pro Solar",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7x",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7X",
+      "modelZh": "Garmin Fenix 7X",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7 Pro",
+      "modelZh": "Garmin Fenix 7 Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7_pro_solar",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7 Pro Solar",
+      "modelZh": "Garmin Fenix 7 Pro Solar",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7x_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7X Pro",
+      "modelZh": "Garmin Fenix 7X Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_7x_pro_solar",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 7X Pro Solar",
+      "modelZh": "Garmin Fenix 7X Pro Solar",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_8",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 8",
+      "modelZh": "Garmin Fenix 8",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_8_solar",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 8 Solar",
+      "modelZh": "Garmin Fenix 8 Solar",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_8_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 8 Pro",
+      "modelZh": "Garmin Fenix 8 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_9",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 9",
+      "modelZh": "Garmin Fenix 9",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_9_pro",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 9 Pro",
+      "modelZh": "Garmin Fenix 9 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_9_pro_solar",
+      "brand": "Garmin",
+      "model": "Garmin Fenix 9 Pro Solar",
+      "modelZh": "Garmin Fenix 9 Pro Solar",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_fenix_e",
+      "brand": "Garmin",
+      "model": "Garmin Fenix E",
+      "modelZh": "Garmin Fenix E",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_25",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 25",
+      "modelZh": "Garmin Forerunner 25",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_30",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 30",
+      "modelZh": "Garmin Forerunner 30",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_35",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 35",
+      "modelZh": "Garmin Forerunner 35",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_45",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 45",
+      "modelZh": "Garmin Forerunner 45",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_45_plus",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 45 Plus",
+      "modelZh": "Garmin Forerunner 45 Plus",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_55",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 55",
+      "modelZh": "Garmin Forerunner 55",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_165",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 165",
+      "modelZh": "Garmin Forerunner 165",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_165_music",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 165 Music",
+      "modelZh": "Garmin Forerunner 165 Music",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_170",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 170",
+      "modelZh": "Garmin Forerunner 170",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_170_music",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 170 Music",
+      "modelZh": "Garmin Forerunner 170 Music",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_220",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 220",
+      "modelZh": "Garmin Forerunner 220",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_225",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 225",
+      "modelZh": "Garmin Forerunner 225",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_230",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 230",
+      "modelZh": "Garmin Forerunner 230",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_235",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 235",
+      "modelZh": "Garmin Forerunner 235",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_245",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 245",
+      "modelZh": "Garmin Forerunner 245",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_245_music",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 245 Music",
+      "modelZh": "Garmin Forerunner 245 Music",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_255",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 255",
+      "modelZh": "Garmin Forerunner 255",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_255_music",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 255 Music",
+      "modelZh": "Garmin Forerunner 255 Music",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_255s",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 255S",
+      "modelZh": "Garmin Forerunner 255S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_255s_music",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 255S Music",
+      "modelZh": "Garmin Forerunner 255S Music",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_265",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 265",
+      "modelZh": "Garmin Forerunner 265",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_265s",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 265S",
+      "modelZh": "Garmin Forerunner 265S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_570",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 570",
+      "modelZh": "Garmin Forerunner 570",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_620",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 620",
+      "modelZh": "Garmin Forerunner 620",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_630",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 630",
+      "modelZh": "Garmin Forerunner 630",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_645",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 645",
+      "modelZh": "Garmin Forerunner 645",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_645_music",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 645 Music",
+      "modelZh": "Garmin Forerunner 645 Music",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_70",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 70",
+      "modelZh": "Garmin Forerunner 70",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_735xt",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 735XT",
+      "modelZh": "Garmin Forerunner 735XT",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_745",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 745",
+      "modelZh": "Garmin Forerunner 745",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_920",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 920",
+      "modelZh": "Garmin Forerunner 920",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_920xt",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 920XT",
+      "modelZh": "Garmin Forerunner 920XT",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_935",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 935",
+      "modelZh": "Garmin Forerunner 935",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_945",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 945",
+      "modelZh": "Garmin Forerunner 945",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_945_lte",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 945 LTE",
+      "modelZh": "Garmin Forerunner 945 LTE",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_955",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 955",
+      "modelZh": "Garmin Forerunner 955",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_965",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 965",
+      "modelZh": "Garmin Forerunner 965",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_forerunner_970",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner 970",
+      "modelZh": "Garmin Forerunner 970",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_quatix_6",
+      "brand": "Garmin",
+      "model": "Garmin Quatix 6",
+      "modelZh": "Garmin Quatix 6",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_quatix_6x",
+      "brand": "Garmin",
+      "model": "Garmin Quatix 6X",
+      "modelZh": "Garmin Quatix 6X",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_quatix_7",
+      "brand": "Garmin",
+      "model": "Garmin Quatix 7",
+      "modelZh": "Garmin Quatix 7",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_quatix_7x",
+      "brand": "Garmin",
+      "model": "Garmin Quatix 7X",
+      "modelZh": "Garmin Quatix 7X",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_quatix_8",
+      "brand": "Garmin",
+      "model": "Garmin Quatix 8",
+      "modelZh": "Garmin Quatix 8",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_tactix_7",
+      "brand": "Garmin",
+      "model": "Garmin Tactix 7",
+      "modelZh": "Garmin Tactix 7",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_tactix_8",
+      "brand": "Garmin",
+      "model": "Garmin Tactix 8",
+      "modelZh": "Garmin Tactix 8",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_tactix_8_solar",
+      "brand": "Garmin",
+      "model": "Garmin Tactix 8 Solar",
+      "modelZh": "Garmin Tactix 8 Solar",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_swim_2",
+      "brand": "Garmin",
+      "model": "Garmin Swim 2",
+      "modelZh": "Garmin Swim 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_inreach_mini_2",
+      "brand": "Garmin",
+      "model": "Garmin inReach Mini 2",
+      "modelZh": "Garmin inReach Mini 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct",
+      "brand": "Garmin",
+      "model": "Garmin Instinct",
+      "modelZh": "Garmin Instinct",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_solar",
+      "brand": "Garmin",
+      "model": "Garmin Instinct Solar",
+      "modelZh": "Garmin Instinct Solar",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_tactical",
+      "brand": "Garmin",
+      "model": "Garmin Instinct Tactical",
+      "modelZh": "Garmin Instinct Tactical",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_solar_tactical",
+      "brand": "Garmin",
+      "model": "Garmin Instinct Solar Tactical",
+      "modelZh": "Garmin Instinct Solar Tactical",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2",
+      "modelZh": "Garmin Instinct 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2s",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2S",
+      "modelZh": "Garmin Instinct 2S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2s_solar",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2S Solar",
+      "modelZh": "Garmin Instinct 2S Solar",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2s_surf",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2S Surf",
+      "modelZh": "Garmin Instinct 2S Surf",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2x",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2X",
+      "modelZh": "Garmin Instinct 2X",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2x_solar",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2X Solar",
+      "modelZh": "Garmin Instinct 2X Solar",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2x_tactical",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2X Tactical",
+      "modelZh": "Garmin Instinct 2X Tactical",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2_solar",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2 Solar",
+      "modelZh": "Garmin Instinct 2 Solar",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_2_soltac",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 2 SolTac",
+      "modelZh": "Garmin Instinct 2 SolTac",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_crossover",
+      "brand": "Garmin",
+      "model": "Garmin Instinct Crossover",
+      "modelZh": "Garmin Instinct Crossover",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_e",
+      "brand": "Garmin",
+      "model": "Garmin Instinct E",
+      "modelZh": "Garmin Instinct E",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_3",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 3",
+      "modelZh": "Garmin Instinct 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_3_solar",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 3 Solar",
+      "modelZh": "Garmin Instinct 3 Solar",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_3_solar_tactical",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 3 Solar Tactical",
+      "modelZh": "Garmin Instinct 3 Solar Tactical",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_instinct_3_tactical",
+      "brand": "Garmin",
+      "model": "Garmin Instinct 3 Tactical",
+      "modelZh": "Garmin Instinct 3 Tactical",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_lily",
+      "brand": "Garmin",
+      "model": "Garmin Lily",
+      "modelZh": "Garmin Lily",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_lily_2",
+      "brand": "Garmin",
+      "model": "Garmin Lily 2",
+      "modelZh": "Garmin Lily 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_lily_2_active",
+      "brand": "Garmin",
+      "model": "Garmin Lily 2 Active",
+      "modelZh": "Garmin Lily 2 Active",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivomove",
+      "brand": "Garmin",
+      "model": "Garmin Vívomove",
+      "modelZh": "Garmin Vívomove",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivomove_sport",
+      "brand": "Garmin",
+      "model": "Garmin Vívomove Sport",
+      "modelZh": "Garmin Vívomove Sport",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivomove_style",
+      "brand": "Garmin",
+      "model": "Garmin Vívomove Style",
+      "modelZh": "Garmin Vívomove Style",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivomove_trend",
+      "brand": "Garmin",
+      "model": "Garmin Vívomove Trend",
+      "modelZh": "Garmin Vívomove Trend",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu",
+      "brand": "Garmin",
+      "model": "Garmin Venu",
+      "modelZh": "Garmin Venu",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_sq",
+      "brand": "Garmin",
+      "model": "Garmin Venu Sq",
+      "modelZh": "Garmin Venu Sq",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_sq_music",
+      "brand": "Garmin",
+      "model": "Garmin Venu Sq Music",
+      "modelZh": "Garmin Venu Sq Music",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_sq_2",
+      "brand": "Garmin",
+      "model": "Garmin Venu Sq 2",
+      "modelZh": "Garmin Venu Sq 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_sq_2_music",
+      "brand": "Garmin",
+      "model": "Garmin Venu Sq 2 Music",
+      "modelZh": "Garmin Venu Sq 2 Music",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_2",
+      "brand": "Garmin",
+      "model": "Garmin Venu 2",
+      "modelZh": "Garmin Venu 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_2s",
+      "brand": "Garmin",
+      "model": "Garmin Venu 2S",
+      "modelZh": "Garmin Venu 2S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_2_plus",
+      "brand": "Garmin",
+      "model": "Garmin Venu 2 Plus",
+      "modelZh": "Garmin Venu 2 Plus",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_3",
+      "brand": "Garmin",
+      "model": "Garmin Venu 3",
+      "modelZh": "Garmin Venu 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_3s",
+      "brand": "Garmin",
+      "model": "Garmin Venu 3S",
+      "modelZh": "Garmin Venu 3S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_4",
+      "brand": "Garmin",
+      "model": "Garmin Venu 4",
+      "modelZh": "Garmin Venu 4",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_venu_x1",
+      "brand": "Garmin",
+      "model": "Garmin Venu X1",
+      "modelZh": "Garmin Venu X1",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive",
+      "modelZh": "Garmin Vívoactive",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_3",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive 3",
+      "modelZh": "Garmin Vívoactive 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_3_music",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive 3 Music",
+      "modelZh": "Garmin Vívoactive 3 Music",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_3t",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive 3T",
+      "modelZh": "Garmin Vívoactive 3T",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_4",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive 4",
+      "modelZh": "Garmin Vívoactive 4",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_4s",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive 4S",
+      "modelZh": "Garmin Vívoactive 4S",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_5",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive 5",
+      "modelZh": "Garmin Vívoactive 5",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_6",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive 6",
+      "modelZh": "Garmin Vívoactive 6",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivoactive_hr",
+      "brand": "Garmin",
+      "model": "Garmin Vívoactive HR",
+      "modelZh": "Garmin Vívoactive HR",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivosmart",
+      "brand": "Garmin",
+      "model": "Garmin Vívosmart",
+      "modelZh": "Garmin Vívosmart",
+      "category": "band",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivosmart_hr",
+      "brand": "Garmin",
+      "model": "Garmin Vívosmart HR",
+      "modelZh": "Garmin Vívosmart HR",
+      "category": "band",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivosmart_hr_plus",
+      "brand": "Garmin",
+      "model": "Garmin Vívosmart HR+",
+      "modelZh": "Garmin Vívosmart HR+",
+      "category": "band",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivosmart_3",
+      "brand": "Garmin",
+      "model": "Garmin Vívosmart 3",
+      "modelZh": "Garmin Vívosmart 3",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivosmart_4",
+      "brand": "Garmin",
+      "model": "Garmin Vívosmart 4",
+      "modelZh": "Garmin Vívosmart 4",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivosmart_5",
+      "brand": "Garmin",
+      "model": "Garmin Vívosmart 5",
+      "modelZh": "Garmin Vívosmart 5",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_vivosport",
+      "brand": "Garmin",
+      "model": "Garmin Vívosport",
+      "modelZh": "Garmin Vívosport",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garmin_cirqa",
+      "brand": "Garmin",
+      "model": "Garmin CIRQA",
+      "modelZh": "Garmin CIRQA",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_d2_air",
+      "brand": "Garmin",
+      "model": "Garmin D2 Air",
+      "modelZh": "Garmin D2 Air",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_d2_air_x10",
+      "brand": "Garmin",
+      "model": "Garmin D2 Air X10",
+      "modelZh": "Garmin D2 Air X10",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_d2_air_x15",
+      "brand": "Garmin",
+      "model": "Garmin D2 Air X15",
+      "modelZh": "Garmin D2 Air X15",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_d2_mach_1",
+      "brand": "Garmin",
+      "model": "Garmin D2 Mach 1",
+      "modelZh": "Garmin D2 Mach 1",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_d2_mach_1_pro",
+      "brand": "Garmin",
+      "model": "Garmin D2 Mach 1 Pro",
+      "modelZh": "Garmin D2 Mach 1 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_d2_mach_2",
+      "brand": "Garmin",
+      "model": "Garmin D2 Mach 2",
+      "modelZh": "Garmin D2 Mach 2",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "garmin_d2_mach_2_pro",
+      "brand": "Garmin",
+      "model": "Garmin D2 Mach 2 Pro",
+      "modelZh": "Garmin D2 Mach 2 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "gree_ac",
+      "brand": "Gree",
+      "model": "Gree Air Conditioner",
+      "modelZh": "Gree Air Conditioner",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "aawireless",
+      "brand": "AAWireless",
+      "model": "AAWireless",
+      "modelZh": "AAWireless",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_swr12",
+      "brand": "Sony",
+      "model": "Sony SWR12",
+      "modelZh": "Sony SWR12",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "samsung_gear_fit",
+      "brand": "Samsung",
+      "model": "Samsung Gear Fit",
+      "modelZh": "Samsung Gear Fit",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "liveview",
+      "brand": "Sony Ericsson",
+      "model": "LiveView",
+      "modelZh": "LiveView",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "waspos",
+      "brand": "MicroPython",
+      "model": "Wasp-OS",
+      "modelZh": "Wasp-OS",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "um25",
+      "brand": "Ruideng",
+      "model": "UM-25",
+      "modelZh": "UM-25",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "domyos_t540",
+      "brand": "Domyos",
+      "model": "Domyos T540",
+      "modelZh": "Domyos T540",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "concept2_pm5",
+      "brand": "Concept2",
+      "model": "Concept2 PM5",
+      "modelZh": "Concept2 PM5",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "even_realities_g_1",
+      "brand": "Even Realities",
+      "model": "Even Realities G1",
+      "modelZh": "Even Realities G1",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_ear1",
+      "brand": "Nothing",
+      "model": "Nothing Ear (1)",
+      "modelZh": "Nothing Ear (1)",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_ear2",
+      "brand": "Nothing",
+      "model": "Nothing Ear (2)",
+      "modelZh": "Nothing Ear (2)",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_ear_a",
+      "brand": "Nothing",
+      "model": "Nothing Ear (a)",
+      "modelZh": "Nothing Ear (a)",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_ear_stick",
+      "brand": "Nothing",
+      "model": "Nothing Ear (Stick)",
+      "modelZh": "Nothing Ear (Stick)",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_cmf_buds_2",
+      "brand": "Nothing",
+      "model": "CMF Buds 2",
+      "modelZh": "CMF Buds 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_cmf_buds_2a",
+      "brand": "Nothing",
+      "model": "CMF Buds 2a",
+      "modelZh": "CMF Buds 2a",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "nothing_cmf_buds_pro_2",
+      "brand": "Nothing",
+      "model": "CMF Buds Pro 2",
+      "modelZh": "CMF Buds Pro 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_cmf_buds_2_plus",
+      "brand": "Nothing",
+      "model": "CMF Buds 2 Plus",
+      "modelZh": "CMF Buds 2 Plus",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_cmf_watch_pro",
+      "brand": "Nothing",
+      "model": "CMF Watch Pro",
+      "modelZh": "CMF Watch Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": true
+    },
+    {
+      "id": "nothing_cmf_watch_pro_2",
+      "brand": "Nothing",
+      "model": "CMF Watch Pro 2",
+      "modelZh": "CMF Watch Pro 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "nothing_cmf_watch_pro_3",
+      "brand": "Nothing",
+      "model": "CMF Watch Pro 3",
+      "modelZh": "CMF Watch Pro 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "galaxy_buds_pro",
+      "brand": "Samsung",
+      "model": "Galaxy Buds Pro",
+      "modelZh": "Galaxy Buds Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "galaxy_buds_live",
+      "brand": "Samsung",
+      "model": "Galaxy Buds Live",
+      "modelZh": "Galaxy Buds Live",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "galaxy_buds",
+      "brand": "Samsung",
+      "model": "Galaxy Buds",
+      "modelZh": "Galaxy Buds",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "galaxy_buds2",
+      "brand": "Samsung",
+      "model": "Galaxy Buds2",
+      "modelZh": "Galaxy Buds2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "galaxy_buds2_pro",
+      "brand": "Samsung",
+      "model": "Galaxy Buds2 Pro",
+      "modelZh": "Galaxy Buds2 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "galaxy_buds3_pro",
+      "brand": "Samsung",
+      "model": "Galaxy Buds3 Pro",
+      "modelZh": "Galaxy Buds3 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wh_1000xm3",
+      "brand": "Sony",
+      "model": "Sony WH-1000XM3",
+      "modelZh": "Sony WH-1000XM3",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_sp800n",
+      "brand": "Sony",
+      "model": "Sony WF-SP800N",
+      "modelZh": "Sony WF-SP800N",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wi_c100",
+      "brand": "Sony",
+      "model": "Sony WI-C100",
+      "modelZh": "Sony WI-C100",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wi_sp600n",
+      "brand": "Sony",
+      "model": "Sony WI-SP600N",
+      "modelZh": "Sony WI-SP600N",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wh_1000xm4",
+      "brand": "Sony",
+      "model": "Sony WH-1000XM4",
+      "modelZh": "Sony WH-1000XM4",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_1000xm3",
+      "brand": "Sony",
+      "model": "Sony WF-1000XM3",
+      "modelZh": "Sony WF-1000XM3",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wh_1000xm2",
+      "brand": "Sony",
+      "model": "Sony WH-1000XM2",
+      "modelZh": "Sony WH-1000XM2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_1000xm4",
+      "brand": "Sony",
+      "model": "Sony WF-1000XM4",
+      "modelZh": "Sony WF-1000XM4",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_linkbuds",
+      "brand": "Sony",
+      "model": "Sony LinkBuds",
+      "modelZh": "Sony LinkBuds",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_linkbuds_s",
+      "brand": "Sony",
+      "model": "Sony LinkBuds S",
+      "modelZh": "Sony LinkBuds S",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wh_1000xm5",
+      "brand": "Sony",
+      "model": "Sony WH-1000XM5",
+      "modelZh": "Sony WH-1000XM5",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wh_1000xm6",
+      "brand": "Sony",
+      "model": "Sony WH-1000XM6",
+      "modelZh": "Sony WH-1000XM6",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "sony_wh_ult900n",
+      "brand": "Sony",
+      "model": "Sony WH-ULT900N",
+      "modelZh": "Sony WH-ULT900N",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_1000xm5",
+      "brand": "Sony",
+      "model": "Sony WF-1000XM5",
+      "modelZh": "Sony WF-1000XM5",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_c500",
+      "brand": "Sony",
+      "model": "Sony WF-C500",
+      "modelZh": "Sony WF-C500",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_c510",
+      "brand": "Sony",
+      "model": "Sony WF-C510",
+      "modelZh": "Sony WF-C510",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_c700n",
+      "brand": "Sony",
+      "model": "Sony WF-C700N",
+      "modelZh": "Sony WF-C700N",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wf_c710n",
+      "brand": "Sony",
+      "model": "Sony WF-C710N",
+      "modelZh": "Sony WF-C710N",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wh_ch720n",
+      "brand": "Sony",
+      "model": "Sony WH-CH720N",
+      "modelZh": "Sony WH-CH720N",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_reon_pocket_pro",
+      "brand": "Sony",
+      "model": "Sony Reon Pocket Pro",
+      "modelZh": "Sony Reon Pocket Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "pixel_buds_a",
+      "brand": "Google",
+      "model": "Pixel Buds A-Series",
+      "modelZh": "Pixel Buds A-Series",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "shokz_openswim_pro",
+      "brand": "Shokz",
+      "model": "Shokz OpenSwim Pro",
+      "modelZh": "Shokz OpenSwim Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "shokz_openrun_pro_2",
+      "brand": "Shokz",
+      "model": "Shokz OpenRun Pro 2",
+      "modelZh": "Shokz OpenRun Pro 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "shokz_openfit_pro",
+      "brand": "Shokz",
+      "model": "Shokz OpenFit Pro",
+      "modelZh": "Shokz OpenFit Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "bm2_battery_monitor",
+      "brand": "Matson",
+      "model": "Battery Monitor",
+      "modelZh": "Battery Monitor",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "bm6_battery_monitor",
+      "brand": "BM6",
+      "model": "Battery Monitor",
+      "modelZh": "Battery Monitor",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "victron_smartshunt",
+      "brand": "Victron",
+      "model": "Victron SmartShunt",
+      "modelZh": "Victron SmartShunt",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "dji_osmo_action_4",
+      "brand": "DJI",
+      "model": "DJI Osmo Action 4",
+      "modelZh": "DJI Osmo Action 4",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sinilink",
+      "brand": "Xinyi Electronics",
+      "model": "Sinilink",
+      "modelZh": "Sinilink",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "onetouch",
+      "brand": "LifeScan",
+      "model": "OneTouch Glucose Meter",
+      "modelZh": "OneTouch Glucose Meter",
+      "category": "medical",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundbrenner_core",
+      "brand": "Soundbrenner",
+      "model": "Soundbrenner Core",
+      "modelZh": "Soundbrenner Core",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_liberty3_pro",
+      "brand": "Anker",
+      "model": "Soundcore Liberty 3 Pro",
+      "modelZh": "Soundcore Liberty 3 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_liberty4_nc",
+      "brand": "Anker",
+      "model": "Soundcore Liberty 4 NC",
+      "modelZh": "Soundcore Liberty 4 NC",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_motion300",
+      "brand": "Anker",
+      "model": "Soundcore Motion 300",
+      "modelZh": "Soundcore Motion 300",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_motion_plus",
+      "brand": "Anker",
+      "model": "Soundcore Motion+",
+      "modelZh": "Soundcore Motion+",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_q30",
+      "brand": "Anker",
+      "model": "Soundcore Q30",
+      "modelZh": "Soundcore Q30",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_space_one",
+      "brand": "Anker",
+      "model": "Soundcore Space One",
+      "modelZh": "Soundcore Space One",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_life_tune",
+      "brand": "Anker",
+      "model": "Soundcore Life Tune",
+      "modelZh": "Soundcore Life Tune",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_life_tune_xr",
+      "brand": "Anker",
+      "model": "Soundcore Life Tune XR",
+      "modelZh": "Soundcore Life Tune XR",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_aerofit2",
+      "brand": "Anker",
+      "model": "Soundcore AeroFit 2",
+      "modelZh": "Soundcore AeroFit 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_sport_x20",
+      "brand": "Anker",
+      "model": "Soundcore Sport X20",
+      "modelZh": "Soundcore Sport X20",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_r50i_nc",
+      "brand": "Anker",
+      "model": "Soundcore R50i NC",
+      "modelZh": "Soundcore R50i NC",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_a1",
+      "brand": "Anker",
+      "model": "Soundcore A1",
+      "modelZh": "Soundcore A1",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_a2_nc",
+      "brand": "Anker",
+      "model": "Soundcore A2 NC",
+      "modelZh": "Soundcore A2 NC",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_a3i",
+      "brand": "Anker",
+      "model": "Soundcore A3i",
+      "modelZh": "Soundcore A3i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_a30i",
+      "brand": "Anker",
+      "model": "Soundcore A30i",
+      "modelZh": "Soundcore A30i",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_k20i",
+      "brand": "Anker",
+      "model": "Soundcore K20i",
+      "modelZh": "Soundcore K20i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p2",
+      "brand": "Anker",
+      "model": "Soundcore P2",
+      "modelZh": "Soundcore P2",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p2i",
+      "brand": "Anker",
+      "model": "Soundcore P2i",
+      "modelZh": "Soundcore P2i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p2_mini",
+      "brand": "Anker",
+      "model": "Soundcore P2 Mini",
+      "modelZh": "Soundcore P2 Mini",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p3",
+      "brand": "Anker",
+      "model": "Soundcore P3",
+      "modelZh": "Soundcore P3",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p3i",
+      "brand": "Anker",
+      "model": "Soundcore P3i",
+      "modelZh": "Soundcore P3i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p20i",
+      "brand": "Anker",
+      "model": "Soundcore P20i",
+      "modelZh": "Soundcore P20i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p30i",
+      "brand": "Anker",
+      "model": "Soundcore P30i",
+      "modelZh": "Soundcore P30i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p31i",
+      "brand": "Anker",
+      "model": "Soundcore P31i",
+      "modelZh": "Soundcore P31i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p40i",
+      "brand": "Anker",
+      "model": "Soundcore P40i",
+      "modelZh": "Soundcore P40i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p41i",
+      "brand": "Anker",
+      "model": "Soundcore P41i",
+      "modelZh": "Soundcore P41i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_p42i",
+      "brand": "Anker",
+      "model": "Soundcore P42i",
+      "modelZh": "Soundcore P42i",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "soundcore_v20i",
+      "brand": "Anker",
+      "model": "Soundcore V20i",
+      "modelZh": "Soundcore V20i",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soundpeats_q3_pro",
+      "brand": "Soundpeats",
+      "model": "SOUNDPEATS Q3 Pro",
+      "modelZh": "SOUNDPEATS Q3 Pro",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "baseus_bowie_mc1",
+      "brand": "Baseus",
+      "model": "Baseus Bowie MC1",
+      "modelZh": "Baseus Bowie MC1",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "haylou_s35_anc",
+      "brand": "Haylou",
+      "model": "Haylou S35 ANC",
+      "modelZh": "Haylou S35 ANC",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "moondrop_space_travel",
+      "brand": "Moondrop",
+      "model": "Moondrop Space Travel",
+      "modelZh": "Moondrop Space Travel",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "moondrop_space_travel_2",
+      "brand": "Moondrop",
+      "model": "Moondrop Space Travel 2",
+      "modelZh": "Moondrop Space Travel 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "moondrop_space_travel_2_ultra",
+      "brand": "Moondrop",
+      "model": "Moondrop Space Travel 2 Ultra",
+      "modelZh": "Moondrop Space Travel 2 Ultra",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "bose_qc35",
+      "brand": "Bose",
+      "model": "Bose QC35",
+      "modelZh": "Bose QC35",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "bose_nc700",
+      "brand": "Bose",
+      "model": "Bose NC 700",
+      "modelZh": "Bose NC 700",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "jabra_evolve_65",
+      "brand": "Jabra",
+      "model": "Jabra Evolve 65",
+      "modelZh": "Jabra Evolve 65",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "jabra_evolve2_55",
+      "brand": "Jabra",
+      "model": "Jabra Evolve2 55",
+      "modelZh": "Jabra Evolve2 55",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "jabra_evolve2_65",
+      "brand": "Jabra",
+      "model": "Jabra Evolve2 65",
+      "modelZh": "Jabra Evolve2 65",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "onemore_sonoflow",
+      "brand": "1MORE",
+      "model": "1MORE SonoFlow",
+      "modelZh": "1MORE SonoFlow",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "onemore_sonoflow_se",
+      "brand": "1MORE",
+      "model": "1MORE SonoFlow SE",
+      "modelZh": "1MORE SonoFlow SE",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ugreen_hitune_max_5c",
+      "brand": "UGREEN",
+      "model": "UGREEN HiTune Max 5c",
+      "modelZh": "UGREEN HiTune Max 5c",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorband3",
+      "brand": "Honor",
+      "model": "Honor Band 3",
+      "modelZh": "Honor Band 3",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorband4",
+      "brand": "Honor",
+      "model": "Honor Band 4",
+      "modelZh": "Honor Band 4",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorband5",
+      "brand": "Honor",
+      "model": "Honor Band 5",
+      "modelZh": "Honor Band 5",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweibandaw70",
+      "brand": "Huawei",
+      "model": "Huawei Band (AW70)",
+      "modelZh": "Huawei Band (AW70)",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweibanda2",
+      "brand": "Huawei",
+      "model": "Huawei Band A2",
+      "modelZh": "Huawei Band A2",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband6",
+      "brand": "Huawei",
+      "model": "Huawei Band 6",
+      "modelZh": "Huawei Band 6",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT",
+      "modelZh": "Huawei Watch GT",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband2pro",
+      "brand": "Huawei",
+      "model": "Huawei Band 2 (Pro)",
+      "modelZh": "Huawei Band 2 (Pro)",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband3pro",
+      "brand": "Huawei",
+      "model": "Huawei Band 3 (Pro)",
+      "modelZh": "Huawei Band 3 (Pro)",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband4pro",
+      "brand": "Huawei",
+      "model": "Huawei Band 4 (Pro)",
+      "modelZh": "Huawei Band 4 (Pro)",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt2",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 2 (Pro)",
+      "modelZh": "Huawei Watch GT 2 (Pro)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt2e",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 2e",
+      "modelZh": "Huawei Watch GT 2e",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweitalkbandb6",
+      "brand": "Huawei",
+      "model": "Huawei Talk Band B6",
+      "modelZh": "Huawei Talk Band B6",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweitalkbandb7",
+      "brand": "Huawei",
+      "model": "Huawei Talk Band B7",
+      "modelZh": "Huawei Talk Band B7",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband7",
+      "brand": "Huawei",
+      "model": "Huawei Band 7",
+      "modelZh": "Huawei Band 7",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorband6",
+      "brand": "Honor",
+      "model": "Honor Band 6",
+      "modelZh": "Honor Band 6",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorband7",
+      "brand": "Honor",
+      "model": "Honor Band 7",
+      "modelZh": "Honor Band 7",
+      "category": "band",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "honorband9",
+      "brand": "Honor",
+      "model": "Honor Band 9",
+      "modelZh": "Honor Band 9",
+      "category": "band",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "honorband10",
+      "brand": "Honor",
+      "model": "Honor Band 10",
+      "modelZh": "Honor Band 10",
+      "category": "band",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "honorwatch4",
+      "brand": "Honor",
+      "model": "Honor Watch 4 (Pro)",
+      "modelZh": "Honor Watch 4 (Pro)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorwatch5",
+      "brand": "Honor",
+      "model": "Honor Watch 5",
+      "modelZh": "Honor Watch 5",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false,
+      "pakeAuth": true
+    },
+    {
+      "id": "honorwatch5pro",
+      "brand": "Honor",
+      "model": "Honor Watch 5 Pro",
+      "modelZh": "Honor Watch 5 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false,
+      "pakeAuth": true
+    },
+    {
+      "id": "honorwatch6",
+      "brand": "Honor",
+      "model": "Honor Watch 6",
+      "modelZh": "Honor Watch 6",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false,
+      "pakeAuth": true
+    },
+    {
+      "id": "honormagicwatch",
+      "brand": "Honor",
+      "model": "Honor Magic Watch",
+      "modelZh": "Honor Magic Watch",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honormagicwatch2",
+      "brand": "Honor",
+      "model": "Honor MagicWatch 2",
+      "modelZh": "Honor MagicWatch 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorwatchgs3",
+      "brand": "Honor",
+      "model": "Honor Watch GS 3",
+      "modelZh": "Honor Watch GS 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "honorwatchgspro",
+      "brand": "Honor",
+      "model": "Honor Watch GS Pro",
+      "modelZh": "Honor Watch GS Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchd2",
+      "brand": "Huawei",
+      "model": "Huawei Watch D2",
+      "modelZh": "Huawei Watch D2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchd3",
+      "brand": "Huawei",
+      "model": "Huawei Watch D3",
+      "modelZh": "Huawei Watch D3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt3",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 3 (Pro)",
+      "modelZh": "Huawei Watch GT 3 (Pro)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt4",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 4",
+      "modelZh": "Huawei Watch GT 4",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt5",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 5 (Pro)",
+      "modelZh": "Huawei Watch GT 5 (Pro)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt6",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 6 (Pro)",
+      "modelZh": "Huawei Watch GT 6 (Pro)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt7",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 7",
+      "modelZh": "Huawei Watch GT 7",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgt7pro",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT 7 Pro",
+      "modelZh": "Huawei Watch GT 7 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgtrunner",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT Runner",
+      "modelZh": "Huawei Watch GT Runner",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgtrunner2",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT Runner 2",
+      "modelZh": "Huawei Watch GT Runner 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchgtcyber",
+      "brand": "Huawei",
+      "model": "Huawei Watch GT Cyber",
+      "modelZh": "Huawei Watch GT Cyber",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband8",
+      "brand": "Huawei",
+      "model": "Huawei Band 8",
+      "modelZh": "Huawei Band 8",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband9",
+      "brand": "Huawei",
+      "model": "Huawei Band 9",
+      "modelZh": "Huawei Band 9",
+      "category": "band",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband10",
+      "brand": "Huawei",
+      "model": "Huawei Band 10",
+      "modelZh": "Huawei Band 10",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband11",
+      "brand": "Huawei",
+      "model": "Huawei Band 11",
+      "modelZh": "Huawei Band 11",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiband11pro",
+      "brand": "Huawei",
+      "model": "Huawei Band 11 Pro",
+      "modelZh": "Huawei Band 11 Pro",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchfit",
+      "brand": "Huawei",
+      "model": "Huawei Watch Fit",
+      "modelZh": "Huawei Watch Fit",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchfit2",
+      "brand": "Huawei",
+      "model": "Huawei Watch Fit 2",
+      "modelZh": "Huawei Watch Fit 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchfit3",
+      "brand": "Huawei",
+      "model": "Huawei Watch Fit 3",
+      "modelZh": "Huawei Watch Fit 3",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchfit4pro",
+      "brand": "Huawei",
+      "model": "Huawei Watch Fit 4 (Pro)",
+      "modelZh": "Huawei Watch Fit 4 (Pro)",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchfit5",
+      "brand": "Huawei",
+      "model": "Huawei Watch Fit 5",
+      "modelZh": "Huawei Watch Fit 5",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchfit5pro",
+      "brand": "Huawei",
+      "model": "Huawei Watch Fit 5 Pro",
+      "modelZh": "Huawei Watch Fit 5 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchultimate",
+      "brand": "Huawei",
+      "model": "Huawei Watch Ultimate",
+      "modelZh": "Huawei Watch Ultimate",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatchultimate2",
+      "brand": "Huawei",
+      "model": "Huawei Watch Ultimate 2",
+      "modelZh": "Huawei Watch Ultimate 2",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatch3",
+      "brand": "Huawei",
+      "model": "Huawei Watch 3 (Pro)",
+      "modelZh": "Huawei Watch 3 (Pro)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatch4pro",
+      "brand": "Huawei",
+      "model": "Huawei Watch 4 (Pro)",
+      "modelZh": "Huawei Watch 4 (Pro)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatch5",
+      "brand": "Huawei",
+      "model": "Huawei Watch 5",
+      "modelZh": "Huawei Watch 5",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatch6",
+      "brand": "Huawei",
+      "model": "Huawei Watch 6",
+      "modelZh": "Huawei Watch 6",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huaweiwatch6pro",
+      "brand": "Huawei",
+      "model": "Huawei Watch 6 Pro",
+      "modelZh": "Huawei Watch 6 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "huawei_freearc",
+      "brand": "Huawei",
+      "model": "Huawei FreeArc",
+      "modelZh": "Huawei FreeArc",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huawei_freeclip2",
+      "brand": "Huawei",
+      "model": "Huawei FreeClip 2",
+      "modelZh": "Huawei FreeClip 2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huawei_freebuds5i",
+      "brand": "Huawei",
+      "model": "Huawei FreeBuds 5i",
+      "modelZh": "Huawei FreeBuds 5i",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huawei_freebuds_pro",
+      "brand": "Huawei",
+      "model": "Huawei FreeBuds Pro",
+      "modelZh": "Huawei FreeBuds Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "huawei_freebuds6",
+      "brand": "Huawei",
+      "model": "Huawei FreeBuds 6",
+      "modelZh": "Huawei FreeBuds 6",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "vesc",
+      "brand": "Benjamin Vedder",
+      "model": "VESC",
+      "modelZh": "VESC",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "flipper_zero",
+      "brand": "Flipper Devices",
+      "model": "Flipper Zero",
+      "modelZh": "Flipper Zero",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "super_cars",
+      "brand": "Brand Base",
+      "model": "Shell Racing",
+      "modelZh": "Shell Racing",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "asteroidos",
+      "brand": "AsteroidOS",
+      "model": "AsteroidOS",
+      "modelZh": "AsteroidOS",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "oppo_enco_air",
+      "brand": "Oppo",
+      "model": "Oppo Enco Air",
+      "modelZh": "Oppo Enco Air",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "oppo_enco_air2",
+      "brand": "Oppo",
+      "model": "Oppo Enco Air2",
+      "modelZh": "Oppo Enco Air2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "oppo_enco_buds2",
+      "brand": "Oppo",
+      "model": "Oppo Enco Buds2",
+      "modelZh": "Oppo Enco Buds2",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "oukitel_bt103",
+      "brand": "Oukitel",
+      "model": "Oukitel BT103",
+      "modelZh": "Oukitel BT103",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "gloryfit_swiss_peak",
+      "brand": "GloryFit",
+      "model": "Swiss Peak",
+      "modelZh": "Swiss Peak",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "blackview_r3max",
+      "brand": "Blackview",
+      "model": "Blackview R3Max",
+      "modelZh": "Blackview R3Max",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "dotn_p66d",
+      "brand": "Dotn",
+      "model": "Dotn P66D",
+      "modelZh": "Dotn P66D",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "qecnato_s10",
+      "brand": "Qecnato",
+      "model": "Qecnato S10",
+      "modelZh": "Qecnato S10",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "r1",
+      "brand": "GloryFit",
+      "model": "R1",
+      "modelZh": "R1",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "grv_fc1",
+      "brand": "GRV",
+      "model": "GRV FC1",
+      "modelZh": "GRV FC1",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "imiki_frame_2",
+      "brand": "IMIKI",
+      "model": "IMIKI Frame 2",
+      "modelZh": "IMIKI Frame 2",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "kieslect_calling_smartwatch_kr_pro",
+      "brand": "Kieslect",
+      "model": "Kieslect Calling Smartwatch Kr Pro",
+      "modelZh": "Kieslect Calling Smartwatch Kr Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "haylou_watch_2_pro",
+      "brand": "Haylou",
+      "model": "Haylou Watch 2 Pro",
+      "modelZh": "Haylou Watch 2 Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "s52",
+      "brand": "GloryFit",
+      "model": "S52",
+      "modelZh": "S52",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "hifuture_zone2",
+      "brand": "HiFuture",
+      "model": "HiFuture Zone 2",
+      "modelZh": "HiFuture Zone 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "d3",
+      "brand": "GloryFit",
+      "model": "D3",
+      "modelZh": "D3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "y6",
+      "brand": "GloryFit",
+      "model": "Y6",
+      "modelZh": "Y6",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "y66",
+      "brand": "GloryFit",
+      "model": "Y66",
+      "modelZh": "Y66",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "t70",
+      "brand": "GloryFit",
+      "model": "T70",
+      "modelZh": "T70",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "dm58",
+      "brand": "GloryFitPro",
+      "model": "DM58",
+      "modelZh": "DM58",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "realme_buds_t110",
+      "brand": "Realme",
+      "model": "Realme Buds T110",
+      "modelZh": "Realme Buds T110",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "realme_buds_t100",
+      "brand": "Realme",
+      "model": "Realme Buds T100",
+      "modelZh": "Realme Buds T100",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "realme_buds_t200",
+      "brand": "Realme",
+      "model": "Realme Buds T200",
+      "modelZh": "Realme Buds T200",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "realme_buds_t300",
+      "brand": "Realme",
+      "model": "Realme Buds T300",
+      "modelZh": "Realme Buds T300",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "realme_buds_air_5_pro",
+      "brand": "Realme",
+      "model": "Realme Buds Air 5 Pro",
+      "modelZh": "Realme Buds Air 5 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "realme_buds_air_6_pro",
+      "brand": "Realme",
+      "model": "Realme Buds Air 6 Pro",
+      "modelZh": "Realme Buds Air 6 Pro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "soflow_so6",
+      "brand": "SoFlow",
+      "model": "SoFlow SO6",
+      "modelZh": "SoFlow SO6",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "xiaomi_scooter_5_max",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Scooter 5 Max",
+      "modelZh": "Xiaomi Scooter 5 Max",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "ninebot_kickscooter",
+      "brand": "Segway-Ninebot",
+      "model": "Ninebot KickScooter",
+      "modelZh": "Ninebot KickScooter",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "xiaomi_hipee_p1",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Hipee Smart Posture Corrector P1",
+      "modelZh": "Xiaomi Hipee Smart Posture Corrector P1",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "withings_steel_hr",
+      "brand": "Withings",
+      "model": "Withings Steel HR",
+      "modelZh": "Withings Steel HR",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "withings_scanwatch",
+      "brand": "Withings",
+      "model": "Withings ScanWatch",
+      "modelZh": "Withings ScanWatch",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "withings_scanwatch_2",
+      "brand": "Withings",
+      "model": "Withings ScanWatch 2",
+      "modelZh": "Withings ScanWatch 2",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "withings_scanwatch_light",
+      "brand": "Withings",
+      "model": "Withings ScanWatch Light",
+      "modelZh": "Withings ScanWatch Light",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sony_wena_3",
+      "brand": "Sony",
+      "model": "Sony Wena 3",
+      "modelZh": "Sony Wena 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "femometer_vinca2",
+      "brand": "Femometer",
+      "model": "Femometer Vinca II",
+      "modelZh": "Femometer Vinca II",
+      "category": "medical",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "pixoo",
+      "brand": "Divoom",
+      "model": "Pixoo",
+      "modelZh": "Pixoo",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "wearfit_hk8_pro",
+      "brand": "WearFit",
+      "model": "Wearfit HK (Generic)",
+      "modelZh": "Wearfit HK (常规)",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "wearfit_x9_ultra",
+      "brand": "WearFit",
+      "model": "Wearfit X9 Ultra",
+      "modelZh": "Wearfit X9 Ultra",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "hama_fit6900",
+      "brand": "Hama",
+      "model": "Hama Fit6900",
+      "modelZh": "Hama Fit6900",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "xplora_xmove",
+      "brand": "Xplora",
+      "model": "Xplora XMOVE",
+      "modelZh": "Xplora XMOVE",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "yawell_r05",
+      "brand": "Colmi",
+      "model": "Yawell R05",
+      "modelZh": "Yawell R05",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "yawell_r10",
+      "brand": "Yawell",
+      "model": "Yawell R10",
+      "modelZh": "Yawell R10",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "yawell_r11",
+      "brand": "Yawell",
+      "model": "Yawell R11",
+      "modelZh": "Yawell R11",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "yawell_y27",
+      "brand": "Yawell",
+      "model": "Yawell Y27 AI Health WatchPad",
+      "modelZh": "Yawell Y27 AI Health WatchPad",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_r02",
+      "brand": "Colmi",
+      "model": "Colmi R02",
+      "modelZh": "Colmi R02",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_r03",
+      "brand": "Colmi",
+      "model": "Colmi R03",
+      "modelZh": "Colmi R03",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_r06",
+      "brand": "Colmi",
+      "model": "Colmi R06",
+      "modelZh": "Colmi R06",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_r07",
+      "brand": "Colmi",
+      "model": "Colmi R07",
+      "modelZh": "Colmi R07",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_r09",
+      "brand": "Colmi",
+      "model": "Colmi R09",
+      "modelZh": "Colmi R09",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_r10",
+      "brand": "Colmi",
+      "model": "Colmi R10",
+      "modelZh": "Colmi R10",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_r12",
+      "brand": "Colmi",
+      "model": "Colmi R12",
+      "modelZh": "Colmi R12",
+      "category": "ring_strap",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "h59",
+      "brand": "Other",
+      "model": "H59",
+      "modelZh": "H59",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_i28_ultra",
+      "brand": "Colmi",
+      "model": "Colmi i28 Ultra",
+      "modelZh": "Colmi i28 Ultra",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_i31",
+      "brand": "Colmi",
+      "model": "Colmi i31",
+      "modelZh": "Colmi i31",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_p10",
+      "brand": "Colmi",
+      "model": "Colmi P10",
+      "modelZh": "Colmi P10",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_p76",
+      "brand": "Colmi",
+      "model": "Colmi P76",
+      "modelZh": "Colmi P76",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_p80",
+      "brand": "Colmi",
+      "model": "Colmi P80",
+      "modelZh": "Colmi P80",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_p81",
+      "brand": "Colmi",
+      "model": "Colmi P81",
+      "modelZh": "Colmi P81",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_v72",
+      "brand": "Colmi",
+      "model": "Colmi V72",
+      "modelZh": "Colmi V72",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_v73",
+      "brand": "Colmi",
+      "model": "Colmi V73",
+      "modelZh": "Colmi V73",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_v76",
+      "brand": "Colmi",
+      "model": "Colmi V76",
+      "modelZh": "Colmi V76",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "colmi_v89",
+      "brand": "Colmi",
+      "model": "Colmi V89",
+      "modelZh": "Colmi V89",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "alt_vibe",
+      "brand": "Mo Young / Da Fit",
+      "model": "Alt Vibe",
+      "modelZh": "Alt Vibe",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "blackview_r60",
+      "brand": "Blackview",
+      "model": "Blackview R60",
+      "modelZh": "Blackview R60",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "misirun_c17",
+      "brand": "Misirun",
+      "model": "Misirun C17",
+      "modelZh": "Misirun C17",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "c20",
+      "brand": "Mo Young / Da Fit",
+      "model": "C20",
+      "modelZh": "C20",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "c20pro",
+      "brand": "Mo Young / Da Fit",
+      "model": "C20_Pro",
+      "modelZh": "C20_Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "l70",
+      "brand": "Mo Young / Da Fit",
+      "model": "L 70",
+      "modelZh": "L 70",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "hc96",
+      "brand": "Mo Young / Da Fit",
+      "model": "HC96",
+      "modelZh": "HC96",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "kw19_b",
+      "brand": "Mo Young / Da Fit",
+      "model": "KW19-B",
+      "modelZh": "KW19-B",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "kt80",
+      "brand": "Mo Young / Da Fit",
+      "model": "KT80",
+      "modelZh": "KT80",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "itech_active_3",
+      "brand": "iTech",
+      "model": "iTECH Active 3",
+      "modelZh": "iTECH Active 3",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ksix_venture",
+      "brand": "KSIX",
+      "model": "KSIX Venture",
+      "modelZh": "KSIX Venture",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "fireboltt_069",
+      "brand": "Fire-Boltt",
+      "model": "Fire-Boltt 069",
+      "modelZh": "Fire-Boltt 069",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "fireboltt_talk",
+      "brand": "Fire-Boltt",
+      "model": "Fire-Boltt Talk",
+      "modelZh": "Fire-Boltt Talk",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "fireboltt_ninja_phantom",
+      "brand": "Fire-Boltt",
+      "model": "Fire-Boltt Ninja Phantom",
+      "modelZh": "Fire-Boltt Ninja Phantom",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "viran_c29",
+      "brand": "Viran",
+      "model": "Viran C29",
+      "modelZh": "Viran C29",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "zl02d",
+      "brand": "Mo Young / Da Fit",
+      "model": "ZL02D",
+      "modelZh": "ZL02D",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "r50pro",
+      "brand": "Mo Young / Da Fit",
+      "model": "R50Pro",
+      "modelZh": "R50Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "rainbuvvy_t97",
+      "brand": "Rainbuvvy",
+      "model": "Rainbuvvy T97",
+      "modelZh": "Rainbuvvy T97",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "mt55",
+      "brand": "Mo Young / Da Fit",
+      "model": "MT55",
+      "modelZh": "MT55",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "garett_eva",
+      "brand": "Garett",
+      "model": "Garret Eva",
+      "modelZh": "Garret Eva",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "advan_watch_se1_ai",
+      "brand": "Advan",
+      "model": "Advan Watch SE1 AI",
+      "modelZh": "Advan Watch SE1 AI",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "bettdow_fb051",
+      "brand": "Bettdow",
+      "model": "Bettdow FB051",
+      "modelZh": "Bettdow FB051",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "b_and_w_p_series",
+      "brand": "Bowers and Wilkins",
+      "model": "Bowers and Wilkins P series",
+      "modelZh": "Bowers and Wilkins P series",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "earfun_air_s",
+      "brand": "EarFun",
+      "model": "EarFun Air S",
+      "modelZh": "EarFun Air S",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "earfun_air_pro_4",
+      "brand": "EarFun",
+      "model": "EarFun Air Pro 4",
+      "modelZh": "EarFun Air Pro 4",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "earfun_free_pro_3",
+      "brand": "EarFun",
+      "model": "EarFun Free Pro 3",
+      "modelZh": "EarFun Free Pro 3",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sennheiser_momentum_in_ear_wireless",
+      "brand": "Sennheiser",
+      "model": "Sennheiser MOMENTUM In-Ear Wireless",
+      "modelZh": "Sennheiser MOMENTUM In-Ear Wireless",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "sennheiser_momentum_3_wireless",
+      "brand": "Sennheiser",
+      "model": "Sennheiser MOMENTUM 3 Wireless",
+      "modelZh": "Sennheiser MOMENTUM 3 Wireless",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "cycling_sensor",
+      "brand": "Generic",
+      "model": "Cycling speed sensor",
+      "modelZh": "骑行速度传感器",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "marstek_b2500",
+      "brand": "Marstek",
+      "model": "Marstek B2500",
+      "modelZh": "Marstek B2500",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "generic_headphones",
+      "brand": "Generic",
+      "model": "Headphones",
+      "modelZh": "耳机",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "generic_thermal_printer",
+      "brand": "Other",
+      "model": "Thermal Printer",
+      "modelZh": "热敏打印机",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "generic_heart_rate",
+      "brand": "Generic",
+      "model": "Heart Rate Sensor",
+      "modelZh": "心率传感器",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "ultrahuman_ring_air",
+      "brand": "Ultrahuman",
+      "model": "Ultrahuman Ring AIR",
+      "modelZh": "Ultrahuman Ring AIR",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "atc_ble_oepl",
+      "brand": "atc1441",
+      "model": "ATC_BLE_OEPL",
+      "modelZh": "ATC_BLE_OEPL",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "coospo_h6",
+      "brand": "Coospo",
+      "model": "Coospo H6",
+      "modelZh": "Coospo H6",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "coospo_hw9",
+      "brand": "Coospo",
+      "model": "Coospo HW9",
+      "modelZh": "Coospo HW9",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "coospo_hw807",
+      "brand": "Coospo",
+      "model": "Coospo HW807",
+      "modelZh": "Coospo HW807",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "coospo_h9z",
+      "brand": "Coospo",
+      "model": "Coospo H9Z",
+      "modelZh": "Coospo H9Z",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "coospo_h808s",
+      "brand": "Coospo",
+      "model": "Coospo H808S",
+      "modelZh": "Coospo H808S",
+      "category": "ring_strap",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "keephealth_c60",
+      "brand": "Brandless",
+      "model": "C60",
+      "modelZh": "C60",
+      "category": "band",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "generic_weight_scale",
+      "brand": "Generic",
+      "model": "Weight Scale",
+      "modelZh": "体重秤",
+      "category": "scale",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "solarflow",
+      "brand": "Zendure",
+      "model": "SolarFlow",
+      "modelZh": "SolarFlow",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "sanitas_sbm_67",
+      "brand": "Sanitas",
+      "model": "Sanitas SBM67",
+      "modelZh": "Sanitas SBM67",
+      "category": "medical",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "silvercrest_sbm_67",
+      "brand": "SilverCrest",
+      "model": "SilverCrest SBM67",
+      "modelZh": "SilverCrest SBM67",
+      "category": "medical",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "beurer_bm_59",
+      "brand": "Beurer",
+      "model": "Beurer BM59",
+      "modelZh": "Beurer BM59",
+      "category": "medical",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "beurer_bm_69",
+      "brand": "Beurer",
+      "model": "Beurer BM69",
+      "modelZh": "Beurer BM69",
+      "category": "medical",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "braun_bpw4500",
+      "brand": "Braun",
+      "model": "Braun iCheck 7 BPW4500",
+      "modelZh": "Braun iCheck 7 BPW4500",
+      "category": "medical",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "teufel_mynd",
+      "brand": "Teufel",
+      "model": "Teufel Mynd",
+      "modelZh": "Teufel Mynd",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_bsc100max",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BSC100 Max",
+      "modelZh": "iGPSPORT BSC100 Max",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_bsc200",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BSC200",
+      "modelZh": "iGPSPORT BSC200",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_bsc200s",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BSC200S",
+      "modelZh": "iGPSPORT BSC200S",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_bsc300",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BSC300",
+      "modelZh": "iGPSPORT BSC300",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_bsc300t",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BSC300T",
+      "modelZh": "iGPSPORT BSC300T",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_bsc500",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BSC500",
+      "modelZh": "iGPSPORT BSC500",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_igs630",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT iGS630",
+      "modelZh": "iGPSPORT iGS630",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_igs630s",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT iGS630S",
+      "modelZh": "iGPSPORT iGS630S",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_igs800",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT iGS800",
+      "modelZh": "iGPSPORT iGS800",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_binavi_air",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BiNavi Air",
+      "modelZh": "iGPSPORT BiNavi Air",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "igpsport_binavi",
+      "brand": "iGPSPORT",
+      "model": "iGPSPORT BiNavi",
+      "modelZh": "iGPSPORT BiNavi",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "ollee_watch_one",
+      "brand": "Ollee",
+      "model": "Ollee Watch One",
+      "modelZh": "Ollee Watch One",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "una_watch",
+      "brand": "UNA",
+      "model": "UNA Watch",
+      "modelZh": "UNA Watch",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "coros_pace_3",
+      "brand": "COROS",
+      "model": "COROS PACE 3",
+      "modelZh": "COROS PACE 3",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "zeblaze_beyond_3_pro",
+      "brand": "Zeblaze",
+      "model": "Zeblaze Beyond 3 Pro",
+      "modelZh": "Zeblaze Beyond 3 Pro",
+      "category": "watch",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "zeblaze_stratos_4_pro",
+      "brand": "Zeblaze",
+      "model": "Zeblaze Stratos 4 Pro",
+      "modelZh": "Zeblaze Stratos 4 Pro",
+      "category": "watch",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "qn_scale",
+      "brand": "Chipsea",
+      "model": "QN-Scale (Chipsea CS20)",
+      "modelZh": "QN-Scale (Chipsea CS20)",
+      "category": "scale",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "cardo_ls24x",
+      "brand": "Cardo",
+      "model": "LS2-4X",
+      "modelZh": "LS2-4X",
+      "category": "peripheral",
+      "experimental": true,
+      "authKey": false
+    },
+    {
+      "id": "f8scale",
+      "brand": "Viatom",
+      "model": "F8",
+      "modelZh": "F8",
+      "category": "scale",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "eightbitdo_micro",
+      "brand": "8BitDo",
+      "model": "8BitDo Micro",
+      "modelZh": "8BitDo Micro",
+      "category": "peripheral",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "innovo_ip900bp_b",
+      "brand": "Innovo",
+      "model": "Innovo iP900BP-B",
+      "modelZh": "Innovo iP900BP-B",
+      "category": "medical",
+      "experimental": false,
+      "authKey": false
+    },
+    {
+      "id": "xiaomi_scale_s400",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Body Composition Scale S400",
+      "modelZh": "小米体脂秤 S400",
+      "category": "scale",
+      "experimental": true,
+      "authKey": true,
+      "impedanceCalibration": true
+    },
+    {
+      "id": "xiaomi_scale_s800",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Scale S800 / S200",
+      "modelZh": "小米体脂秤 S800 / 体重秤 S200",
+      "category": "scale",
+      "experimental": true,
+      "authKey": true
+    },
+    {
+      "id": "okok_scale",
+      "brand": "Chipsea",
+      "model": "OKOK / Chipsea Smart Scale",
+      "modelZh": "OKOK / 芯海公版体脂秤",
+      "category": "scale",
+      "experimental": true,
+      "authKey": false,
+      "impedanceCalibration": true
+    },
+    {
+      "id": "yunmai_scale",
+      "brand": "Yunmai",
+      "model": "Yunmai Smart Scale (SE / Mini / Scale 3)",
+      "modelZh": "云麦好轻体脂秤（SE / Mini / 3 代）",
+      "category": "scale",
+      "experimental": true,
+      "authKey": false,
+      "impedanceCalibration": true
+    },
+    {
+      "id": "picooc_scale",
+      "brand": "PICOOC",
+      "model": "PICOOC Mini Lite",
+      "modelZh": "有品 PICOOC Mini Lite",
+      "category": "scale",
+      "experimental": true,
+      "authKey": false,
+      "impedanceCalibration": true
+    }
+  ]
+}

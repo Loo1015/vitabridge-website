@@ -1,20 +1,119 @@
 ---
-title: 'MCP 与 REST 接入'
-description: '用可撤销的只读密钥配置个人 AI 助理或脚本。'
+title: 'MCP、REST、可控看板与自建节点'
+description: '用细粒度密钥连接个人 AI 助理、操控网页看板、校验 Webhook 签名或用 Docker 自托管服务端。'
 ---
 
-## 在手机上准备
+## 「按需拉取」与「主动推送 / 看板联动」怎么选？
 
-1. 打开「设置 → 导出与推送」或「设备 → 数据出口」，选择一键 AI 接入。
-2. 在公共节点注册或登录并启用同步。接入时可同步最近 30 天的记录。按需发起更长历史补传。
-3. 点按「复制一行配置」并交给支持远程 MCP 的客户端，也可在高级选项里复制 MCP JSON 或 REST 配置。为每个助理创建一把独立的只读密钥。
+| 模式                            | 通道                                           | 适用场景                                                                            | 部署门槛                                                                                 |
+| ------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **按需拉取（Pull · 主力）**     | 远程 MCP (`/mcp`) / 只读 REST (`/v1/health/*`) | 在 Claude Code、Cursor、OpenClaw、Hermes 等对话中随时追问睡眠、体脂、训练与多周趋势 | **零门槛首选**：免内网穿透，手机开启云同步后复制一句话或贴入 MCP JSON 即用               |
+| **可编程网页看板（Web + API）** | `/dashboard/` + `/v1/dashboard/*`              | 在浏览器查看图表、签发密钥，或授权 Agent 向看板推送每日恢复置顶卡片与目标线         | **纯前端直连**：官网仅托管静态资源，浏览器通过 HTTPS + CORS 直连 API 节点                |
+| **主动推送（Push · 进阶）**     | HTTPS Webhook 或 `/v1/health/events` 游标轮询  | 清晨上秤或睡醒同步后立即触发早安简报自动化工作流                                    | 直推 Webhook 需自备公网 HTTPS 端点或 Tailscale；无公网入站时推荐用 `events` 游标定时轮询 |
 
-## 连接地址
+## 在手机或网页看板准备密钥
 
-- 远程 MCP（Streamable HTTP）：`https://api.vitabridge.org/mcp`
-- 只读 REST 基础路径：`https://api.vitabridge.org/v1/health`
-- [实时 REST 说明、参数和示例](https://api.vitabridge.org/v1/health/guide)
+1. 打开 VitaBridge **「设置 → 导出与推送 → 一键接入 AI 助理」**，用邮箱验证码注册登录公共节点 `https://api.vitabridge.org`（首次登录自动同步最近 30 天记录，可按需触发 90 天 / 1 年 / 全量历史临时补传）。
+2. 点按 **「复制一句话接入指令」** 直接发给你的 Agent；也可登录站内 **[数据看板与 API 控制台](/dashboard/)** 为不同工具签发独立标签的 `vb_mcp_xxx` 密钥（单账号最多 10 把，可随时单独撤销）。
+3. **细粒度看板写权限（可选）**：所有 `vb_mcp_xxx` 密钥对健康记录**永远只读**（手机本地数据库为唯一真源）；若勾选「允许通过 API 控制看板 (`can_write_dashboard`)」，该密钥可额外调用 `/v1/dashboard/pins` 与 `/v1/dashboard/state` 为你置顶 AI 洞察卡片或调整看板焦点指标。
 
-REST 和 MCP 客户端使用自己的只读密钥作为 HTTP Bearer 凭据。如果客户端无法发送自定义请求头，请使用支持远程 MCP 认证的客户端，或者用能发送请求头的脚本。请勿把真实密钥贴到公共聊天或 Issues。
+## 标准连接地址与配置示例
 
-按需查询总结、睡眠、体重与运动记录使用 MCP 或 REST。如果需要接收自动通知，可以配置自己的 HTTPS Webhook，或轮询 REST 事件接口。你还可以[自建节点](https://github.com/Loo1015/vitabridge-server)，并在应用「高级」中填写相应服务地址。
+- 远程 MCP（无状态 Streamable HTTP）：`https://api.vitabridge.org/mcp`
+- 只读健康 REST 基础路径：`https://api.vitabridge.org/v1/health`
+- 可编程看板控制基础路径：`https://api.vitabridge.org/v1/dashboard`
+- 服务端实时自描述说明：[实时 REST 说明、参数和示例](https://api.vitabridge.org/v1/health/guide)
+
+### MCP 客户端 JSON 配置（Claude Desktop / Cursor / Claude Code）
+
+```json
+{
+  "mcpServers": {
+    "vitabridge": {
+      "type": "http",
+      "url": "https://api.vitabridge.org/mcp",
+      "headers": {
+        "Authorization": "Bearer vb_mcp_替换为你的密钥"
+      }
+    }
+  }
+}
+```
+
+### REST 快速连通性与 Agent 置顶看板卡片示例
+
+```bash
+# 1. 查询最近 7 天健康总览（自动按天聚合）
+curl -sS -H "Authorization: Bearer $VITABRIDGE_MCP_TOKEN" \
+  "https://api.vitabridge.org/v1/health/overview?days=7"
+
+# 2. 由 AI 助理向网页看板推送/幂等更新一张晨起恢复卡片（需开启密钥的 can_write_dashboard）
+curl -sS -X POST "https://api.vitabridge.org/v1/dashboard/pins" \
+  -H "Authorization: Bearer $VITABRIDGE_MCP_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": "morning-brief",
+    "title": "HRV 64 ms · 恢复良好，适合按计划推日训练",
+    "body": "昨晚主睡眠 7h15m（深睡 1h42m），静息心率较 7 日基线下降 2 bpm。",
+    "tone": "good",
+    "metric": "hrv",
+    "value_label": "64 ms",
+    "source_label": "Hermes Agent",
+    "ttl_hours": 18
+  }'
+```
+
+## 9 大只读健康查询端点（REST 与 MCP 一一对应）
+
+当 `granularity=auto` 时，服务端按查询跨度自动降采样：`1–90 天 → day`、`91–365 天 → week`、`>365 天 → month`。解析结果前请先检查 `meta.truncated`、`meta.available_from` 与 `meta.hint`。
+
+| REST 路径                                     | 对应 MCP 工具名        | 核心参数与返回内容                                                                                                                           |
+| --------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /v1/health/overview`                     | `get_health_overview`  | `days=7`, `start_date`, `end_date`, `granularity` — 步数、热量、静息/平均心率、HRV、血氧、压力、主睡眠、最新体重/体脂及训练次数汇总          |
+| `GET /v1/health/sleep`                        | `get_sleep_analysis`   | `days=14`, `include_naps=true`, `include_stages=false` — 深/浅/REM/清醒时长、清醒次数、睡眠心率、小睡及可选逐段分期时间轴                    |
+| `GET /v1/health/body-composition`             | `get_body_composition` | `days=30`, `start_date`, `end_date` — 每次称重的体重、BMI、校准后稳定体脂率、去脂体重、肌肉量、基础代谢及区间差值                            |
+| `GET /v1/health/workouts`                     | `get_workouts`         | `days=14`, `category`, `limit=50` — 运动时长、千卡、Z1–Z5 心率区间、无坐标配速分段 `km_splits`、Open Gym 力量动作组数                        |
+| `GET /v1/health/workouts/{record_key}/series` | `get_workout_series`   | `max_points=360`（最高 `3600`）— 30 天热缓存内单次训练的高频 `t_sec`、`hr`、`pace_sec_per_km`、`altitude_m`、`cadence_spm` 曲线              |
+| `GET /v1/health/intraday`                     | `get_intraday_series`  | `date=YYYY-MM-DD`, `metric=hr\|steps\|stress\|spo2`, `resolution=1h\|15m\|5m\|1m` — 单日分钟级桶聚合或 1m 紧凑 `[minute_offset, value]` 曲线 |
+| `GET /v1/health/vitals`                       | `get_vitals`           | `metric`（必填：如 `resting_hr`, `hrv`, `spo2`, `stress`, `blood_pressure`, `vo2_max` 等 17 项）, `days=30` — 单项体征趋势                   |
+| `GET /v1/health/events`                       | `get_recent_events`    | `cursor`, `types=scale_weighed,morning_wakeup`, `limit=20` — 增量事件流（无游标或游标过期时仅返回近 24 小时，保存 `next_cursor` 静默轮询）   |
+| `GET /v1/health/devices`                      | `get_devices_status`   | 无参数 — 已配对穿戴与体脂秤的最新电量、连接状态与截断地址哈希（绝不存储真实蓝牙 MAC）                                                        |
+
+## 可编程看板控制端点（`/v1/dashboard/*`）
+
+| 方法与路径                                       | 所需权限                                    | 用途说明                                                                                              |
+| ------------------------------------------------ | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `GET /v1/dashboard/snapshot`                     | 账号 JWT 或任意 `vb_mcp_*`                  | 单次请求聚合返回配额摘要、看板布局状态、置顶卡片、总览、睡眠、体成分、运动、日内曲线、设备与事件      |
+| `GET /v1/dashboard/intraday`                     | 账号 JWT 或任意 `vb_mcp_*`                  | 轻量拉取单日高精度日内曲线（支持切换 `date` / `metric` / `resolution`，无需重载整份快照）             |
+| `GET /v1/dashboard/workouts/{record_key}/series` | 账号 JWT 或任意 `vb_mcp_*`                  | 轻量拉取单次训练的高频心率/配速/海拔曲线（供网页看板账号会话与密钥会话共用）                          |
+| `GET /v1/dashboard/state`                        | 账号 JWT 或任意 `vb_mcp_*`                  | 读取当前看板标题、默认天数、焦点指标、模块显隐顺序、目标线与有效置顶卡片                              |
+| `PATCH /v1/dashboard/state`                      | 账号 JWT 或 `can_write_dashboard=true` 密钥 | 编程更新 `default_days`、`focus_metric`、`visible_widgets`、`widget_order`、`targets` 或顶部 `banner` |
+| `POST /v1/dashboard/pins`                        | 账号 JWT 或 `can_write_dashboard=true` 密钥 | 新增或按 `id` 幂等覆盖一张 AI 置顶洞察卡片（支持 `ttl_hours` 自动过期，真·1A 加密落盘）               |
+| `DELETE /v1/dashboard/pins/{pin_id}`             | 账号 JWT 或 `can_write_dashboard=true` 密钥 | 移除指定置顶卡片（不带 `pin_id` 调用 `DELETE /v1/dashboard/pins` 可清空全部卡片）                     |
+
+## Webhook HMAC-SHA256 签名校验规范
+
+在应用内配置自定义 HTTPS Webhook 与 HMAC Secret 后，每次推送均携带幂等头 `X-VitaBridge-Delivery`、秒级时间戳 `X-VitaBridge-Timestamp`、事件类型 `X-VitaBridge-Kind: sync | event`（及 `X-VitaBridge-Event`）与签名头 `X-VitaBridge-Signature: sha256=<hex>`。消费端用 `HMAC-SHA256(secret, "<timestamp>.<rawBody>")` 常量时间比对即可：
+
+```python
+import hashlib, hmac
+
+def verify_vitabridge_webhook(secret: str, timestamp: str, raw_body: bytes, sig_header: str) -> bool:
+    msg = timestamp.encode("utf-8") + b"." + raw_body
+    expected = "sha256=" + hmac.new(secret.encode("utf-8"), msg, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, sig_header.strip())
+```
+
+## Docker 快速自建节点（可选）
+
+如果你希望将热缓存运行在自己的 Linux 服务器上，直接用 Docker Compose 启动开源服务端，并在环境变量 `CORS_ALLOW_ORIGINS` 中保留 `https://vitabridge.org`，即可继续用官网的[数据看板](/dashboard/)直连你的私有节点：
+
+```bash
+# 生成高熵 JWT 密钥与 32 字节 AES-256-GCM 静态加密密钥写入 .env
+python3 -c 'import secrets; print("JWT_SECRET=" + secrets.token_urlsafe(48)); print("DATA_ENCRYPTION_KEY=" + secrets.token_hex(32))' >> .env
+echo "PUBLIC_BASE_URL=https://api.yourdomain.com" >> .env
+echo "CORS_ALLOW_ORIGINS=https://vitabridge.org" >> .env
+
+# 启动只读非 root 容器（默认监听 localhost:8000，配合 Nginx TLS 反代对外提供 HTTPS）
+docker compose up -d --build
+```

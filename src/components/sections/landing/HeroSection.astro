@@ -31,6 +31,16 @@ const poster = `${demo}.webp`;
       </a>
       <GithubBtn />
     </div>
+    <div class="hero-sublinks">
+      <a class="text-link" href={localePath(locale, '/dashboard/')}>
+        {copy.previewButton}
+        <Icon name="arrowRight" />
+      </a>
+      <a class="text-link" href={localePath(locale, '/devices/')}>
+        {copy.deviceCheckButton}
+        <Icon name="arrowRight" />
+      </a>
+    </div>
   </div>
   <figure class="hero-media" data-demo>
     <div class="hero-media-art">
@@ -131,7 +141,6 @@ const poster = `${demo}.webp`;
     let attempt = 0;
     let resumeExpanded = false;
 
-    // Deferring the sources keeps the poster still before the motion check.
     const loadSources = (player: HTMLVideoElement) => {
       if (player.querySelector('source')) return;
       player.append(sources.content.cloneNode(true));

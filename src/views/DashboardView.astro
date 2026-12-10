@@ -1,0 +1,2517 @@
+---
+import Layout from '@/layouts/MainLayout.astro';
+import Heading from '@components/Heading.astro';
+import Icon from '@components/ui/icons/Icon.astro';
+import { buildDemoDataset } from '@/data/demo-snapshot';
+import { headingText } from '@/copy/headings';
+import { apiBase } from '@utils/project';
+import { localePath } from '@utils/locale';
+
+const {
+  copy: { dashboard: copy },
+  locale,
+} = Astro.locals;
+const isZh = locale === 'zh';
+const demoBundle = buildDemoDataset(locale);
+const path = (url: string) => localePath(locale, url);
+
+const widgetLabels: Record<string, string> = isZh
+  ? {
+      overview: '核心总览',
+      intraday: '日内曲线',
+      sleep: '睡眠分期',
+      body: '体成分趋势',
+      workouts: '运动记录',
+      devices: '硬件快照',
+      events: '实时事件',
+    }
+  : {
+      overview: 'Overview',
+      intraday: 'Intraday',
+      sleep: 'Sleep',
+      body: 'Body',
+      workouts: 'Workouts',
+      devices: 'Devices',
+      events: 'Events',
+    };
+
+const intradayLabels: Record<string, string> = isZh
+  ? { hr: '心率', steps: '步数', stress: '压力', spo2: '血氧' }
+  : { hr: 'HR', steps: 'Steps', stress: 'Stress', spo2: 'SpO2' };
+
+const uiStrings = {
+  isZh,
+  defaultApiBase: apiBase,
+  demoNotice: copy.conn.demoBanner,
+  readOnlyNotice: copy.conn.connectedReadOnly,
+  editableNotice: copy.conn.connectedEditable,
+  pinsEmpty: copy.sections.pinsEmpty,
+  goalPrefix: copy.kpis.goalPrefix,
+  metrics: copy.metrics,
+  intradayLabels,
+  labels: {
+    noData: isZh
+      ? '当前窗口暂无已缓存记录'
+      : 'No cached records in this window',
+    deep: isZh ? '深睡' : 'Deep',
+    light: isZh ? '浅睡' : 'Light',
+    rem: 'REM',
+    awake: isZh ? '清醒' : 'Awake',
+    score: isZh ? '睡眠分' : 'Score',
+    sleepHr: isZh ? '睡眠心率' : 'Sleep HR',
+    weight: isZh ? '体重' : 'Weight',
+    bodyFat: isZh ? '校准体脂' : 'Calibrated fat',
+    leanMass: isZh ? '去脂体重' : 'Lean mass',
+    waistCal: isZh ? '腰围校准' : 'Waist anchor',
+    battery: isZh ? '电量' : 'Battery',
+    passiveBle: isZh ? '被动广播监听' : 'Passive BLE broadcast',
+    connected: isZh ? '已连接' : 'Connected',
+    cursor: isZh ? '游标' : 'Cursor',
+    readOnlyBadge: isZh ? '只读健康' : 'Health read-only',
+    dashWriteBadge: isZh ? '可控制看板' : 'Dashboard control',
+    revoke: isZh ? '撤销' : 'Revoke',
+    enableDashWrite: isZh ? '开启看板写权限' : 'Allow dashboard write',
+    disableDashWrite: isZh ? '关闭看板写权限' : 'Revoke dashboard write',
+    copied: isZh ? '已复制' : 'Copied',
+    copyCurl: isZh ? '复制 cURL' : 'Copy cURL',
+    removePin: isZh ? '移除卡片' : 'Unpin',
+    savedToast: isZh ? '看板状态已同步更新' : 'Dashboard state updated',
+    authError: isZh ? '连接或鉴权失败：' : 'Connection or auth failed: ',
+    workoutSeriesLoading: isZh ? '加载高频曲线…' : 'Loading high-res curve…',
+    workoutNoSeries: isZh
+      ? '该训练暂无高频秒级曲线缓存'
+      : 'No high-res workout curve cached',
+    rhrHrv: isZh ? '静息心率 / HRV' : 'RHR / HRV',
+    rmssdAvgPrefix: isZh ? 'RMSSD 均值' : 'RMSSD avg',
+    spo2Stress: isZh ? '血氧 / 压力' : 'SpO2 / Stress',
+    activeKcalDay: isZh ? '日均活动' : 'Active kcal/d',
+    kcalUnit: isZh ? '千卡' : 'kcal',
+    minUnit: isZh ? '分钟' : 'min',
+    totalPrefix: isZh ? '累计' : 'Total',
+    avgLabel: isZh ? '均值' : 'Avg',
+    minLabel: isZh ? '最低' : 'Min',
+    maxLabel: isZh ? '最高' : 'Max',
+    peakLabel: isZh ? '峰值' : 'Max',
+    sessionsUnit: isZh ? '次训练' : 'sessions',
+    setsUnit: isZh ? '组' : 'sets',
+    quotaRecords: isZh ? '已缓存记录' : 'Records',
+    quotaStorage: isZh ? '加密存储占用' : 'Encrypted payload storage',
+    quotaRetention: isZh ? '保留策略' : 'Retention',
+    quotaLive: isZh ? '天热缓存' : 'd live',
+    quotaBackfill: isZh ? '天补传' : 'd backfill',
+    healthScopeHint: isZh
+      ? '提示：/v1/health/* 仅接受 vb_mcp_* API 密钥；当前为账号登录态，请先在「API 密钥与云缓存管理」签发一把密钥并切到「API 密钥直连」调试，或改用 /v1/dashboard/* 端点。'
+      : 'Note: /v1/health/* strictly requires a vb_mcp_* API key. Under Account Sign-in, test /v1/dashboard/* endpoints here or switch to API Key Direct mode.',
+  },
+};
+---
+
+<Layout
+  title={`${headingText(copy.title)} · VitaBridge`}
+  description={copy.lead}
+>
+  <div class="shell page-intro dashboard-intro">
+    <span class="arch-pill">
+      <Icon name="verified" />
+      <span>{copy.archBadge}</span>
+    </span>
+    <Heading as="h1" text={copy.title} />
+    <p class="lead">{copy.lead}</p>
+  </div>
+
+  <div class="shell detail-stack dashboard-shell" data-vb-dashboard>
+    <!-- Connection Mode Switcher -->
+    <section class="card dash-conn-card" aria-label="Connection mode">
+      <div class="dash-mode-tabs" role="tablist">
+        <button
+          type="button"
+          class="dash-mode-tab"
+          role="tab"
+          data-mode-tab="demo"
+          aria-selected="true"
+        >
+          {copy.modes.demo}
+        </button>
+        <button
+          type="button"
+          class="dash-mode-tab"
+          role="tab"
+          data-mode-tab="apikey"
+          aria-selected="false"
+        >
+          {copy.modes.apikey}
+        </button>
+        <button
+          type="button"
+          class="dash-mode-tab"
+          role="tab"
+          data-mode-tab="account"
+          aria-selected="false"
+        >
+          {copy.modes.account}
+        </button>
+      </div>
+
+      <!-- API Key Direct Form -->
+      <form class="dash-conn-form" data-conn-panel="apikey" hidden>
+        <div class="dash-form-grid">
+          <label class="dash-field">
+            <span>{copy.conn.serverLabel}</span>
+            <input
+              type="url"
+              name="server"
+              value={apiBase}
+              placeholder={copy.conn.serverPlaceholder}
+              required
+            />
+          </label>
+          <label class="dash-field wide-field">
+            <span>{copy.conn.tokenLabel}</span>
+            <input
+              type="password"
+              name="token"
+              autocomplete="off"
+              placeholder={copy.conn.tokenPlaceholder}
+              required
+            />
+          </label>
+        </div>
+        <div class="dash-form-actions">
+          <button type="submit" class="button primary">
+            {copy.conn.connectBtn}
+          </button>
+          <span class="dash-session-note">{copy.conn.rememberSession}</span>
+        </div>
+      </form>
+
+      <!-- Cloud Account Login Form -->
+      <form class="dash-conn-form" data-conn-panel="account" hidden>
+        <div class="dash-form-grid">
+          <label class="dash-field">
+            <span>{copy.conn.serverLabel}</span>
+            <input
+              type="url"
+              name="server"
+              value={apiBase}
+              placeholder={copy.conn.serverPlaceholder}
+              required
+            />
+          </label>
+          <label class="dash-field" data-email-fields>
+            <span>{copy.conn.emailLabel}</span>
+            <input
+              type="email"
+              name="email"
+              autocomplete="username"
+              placeholder={copy.conn.emailPlaceholder}
+            />
+          </label>
+          <label class="dash-field" data-email-fields>
+            <span>{copy.conn.passwordLabel}</span>
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder={copy.conn.passwordPlaceholder}
+            />
+          </label>
+          <label class="dash-field" data-anon-fields hidden>
+            <span>{copy.conn.accountIdLabel}</span>
+            <input
+              type="text"
+              name="accountId"
+              placeholder="vb_..."
+              autocomplete="off"
+            />
+          </label>
+          <label class="dash-field" data-anon-fields hidden>
+            <span>{copy.conn.recoveryLabel}</span>
+            <input
+              type="password"
+              name="recoveryCode"
+              placeholder="vbr_..."
+              autocomplete="off"
+            />
+          </label>
+        </div>
+        <div class="dash-form-actions">
+          <button type="submit" class="button primary">
+            {copy.conn.loginBtn}
+          </button>
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-toggle-anon
+            data-label-anon={copy.conn.anonToggle}
+            data-label-email={copy.conn.emailToggle}
+          >
+            {copy.conn.anonToggle}
+          </button>
+          <span class="dash-session-note">{copy.conn.rememberSession}</span>
+        </div>
+      </form>
+
+      <!-- Active Connection Status Bar -->
+      <div class="dash-status-bar" data-dash-status-bar>
+        <p class="dash-status-text" data-dash-status-text>
+          {copy.conn.demoBanner}
+        </p>
+        <div class="dash-status-actions">
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-dash-refresh
+            hidden
+          >
+            {copy.conn.refreshBtn}
+          </button>
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-dash-disconnect
+            hidden
+          >
+            {copy.conn.disconnectBtn}
+          </button>
+        </div>
+      </div>
+      <p class="dash-toast" data-dash-toast hidden></p>
+    </section>
+
+    <!-- Top Programmable Title, Banner & Quick Toolbar -->
+    <section class="card dash-toolbar-card">
+      <div class="dash-toolbar-top">
+        <div>
+          <div class="dash-account-chips" data-account-chips></div>
+          <h2 class="dash-live-title" data-dash-title>
+            {demoBundle.snapshot.state.title}
+          </h2>
+        </div>
+        <div class="dash-toolbar-buttons">
+          <div
+            class="segmented-group"
+            role="group"
+            aria-label={copy.controls.rangeLabel}
+          >
+            <button type="button" class="seg-btn" data-range-days="7">
+              {copy.controls.days7}
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              data-range-days="14"
+              aria-pressed="true"
+            >
+              {copy.controls.days14}
+            </button>
+            <button type="button" class="seg-btn" data-range-days="30">
+              {copy.controls.days30}
+            </button>
+            <button type="button" class="seg-btn" data-range-days="90">
+              {copy.controls.days90}
+            </button>
+          </div>
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-toggle-drawer="layout"
+          >
+            {copy.controls.customizeBtn}
+          </button>
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-toggle-drawer="playground"
+          >
+            {copy.controls.apiControlBtn}
+          </button>
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-toggle-drawer="keys"
+          >
+            {copy.controls.keyManagerBtn}
+          </button>
+        </div>
+      </div>
+
+      <!-- Programmable Banner (/v1/dashboard/state -> banner) -->
+      <div class="dash-prog-banner" data-prog-banner hidden></div>
+    </section>
+
+    <!-- Drawer 1: Programmable Layout & Targets (/v1/dashboard/state) -->
+    <section class="card dash-drawer" data-drawer="layout" hidden>
+      <div class="drawer-head">
+        <h3>{copy.sections.layoutTitle}</h3>
+        <button
+          type="button"
+          class="button secondary compact-btn"
+          data-copy-state-curl
+        >
+          {uiStrings.labels.copyCurl}
+        </button>
+      </div>
+      <form class="dash-layout-form" data-layout-form>
+        <div class="dash-form-grid">
+          <label class="dash-field">
+            <span>{isZh ? '看板标题' : 'Dashboard title'}</span>
+            <input type="text" name="title" maxlength="80" />
+          </label>
+          <label class="dash-field">
+            <span>{isZh ? '每日步数目标' : 'Daily steps goal'}</span>
+            <input
+              type="number"
+              name="daily_steps"
+              min="1000"
+              max="50000"
+              step="500"
+            />
+          </label>
+          <label class="dash-field">
+            <span>{isZh ? '主睡眠目标（分钟）' : 'Sleep goal (minutes)'}</span>
+            <input
+              type="number"
+              name="sleep_minutes"
+              min="180"
+              max="720"
+              step="15"
+            />
+          </label>
+          <label class="dash-field">
+            <span>{isZh ? '目标体重 (kg)' : 'Target weight (kg)'}</span>
+            <input
+              type="number"
+              name="weight_kg"
+              min="30"
+              max="250"
+              step="0.1"
+            />
+          </label>
+          <label class="dash-field wide-field">
+            <span>
+              {isZh
+                ? '顶部横幅标题（留空则隐藏）'
+                : 'Top banner headline (leave empty to hide)'}
+            </span>
+            <input type="text" name="banner_title" maxlength="120" />
+          </label>
+          <label class="dash-field wide-field">
+            <span>{isZh ? '顶部横幅正文' : 'Top banner message'}</span>
+            <input type="text" name="banner_body" maxlength="300" />
+          </label>
+        </div>
+        <div class="widget-toggles-wrap">
+          <span class="field-caption">
+            {isZh ? '显示模块：' : 'Visible widgets:'}
+          </span>
+          <div class="attr-strip" data-widget-toggles>
+            {[
+              'overview',
+              'intraday',
+              'sleep',
+              'body',
+              'workouts',
+              'devices',
+              'events',
+            ].map(w => (
+              <label class="checkbox-pill">
+                <input type="checkbox" name="widget" value={w} checked />
+                <span>{widgetLabels[w] ?? w}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div class="dash-form-actions">
+          <button type="submit" class="button primary">
+            {isZh ? '保存并应用' : 'Save & apply'}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Drawer 2: API Key Issuance, Scope Toggle & Cloud Hot-Cache Console -->
+    <section class="card dash-drawer" data-drawer="keys" hidden>
+      <div class="drawer-head">
+        <h3>{copy.sections.keysTitle}</h3>
+        <a class="text-link" href={path('/docs/mcp-rest/')}>
+          {isZh ? '查看完整接口文档' : 'Full API docs'}
+          <Icon name="arrowRight" />
+        </a>
+      </div>
+      <div class="quota-bar-box" data-quota-box></div>
+      <form class="key-create-form" data-key-create-form>
+        <input
+          type="text"
+          name="label"
+          maxlength="80"
+          placeholder={
+            isZh
+              ? '新密钥标签（如 Hermes 看板助理 / Cursor）'
+              : 'New key label (e.g. Hermes Agent / Cursor)'
+          }
+          required
+        />
+        <label class="checkbox-pill">
+          <input type="checkbox" name="can_write_dashboard" />
+          <span>
+            {isZh
+              ? '允许通过 API 控制看板 (can_write_dashboard)'
+              : 'Allow API dashboard control (can_write_dashboard)'}
+          </span>
+        </label>
+        <button type="submit" class="button primary compact-btn">
+          {isZh ? '签发新密钥' : 'Create API key'}
+        </button>
+      </form>
+      <div class="new-key-reveal" data-new-key-reveal hidden></div>
+      <div class="tokens-list" data-tokens-list></div>
+      <div class="danger-zone">
+        <div>
+          <strong>
+            {isZh ? '清空云端 30 天滚动热缓存' : 'Clear 30-day cloud hot cache'}
+          </strong>
+          <p>
+            {isZh
+              ? '物理删除云端暂存的健康记录、事件与看板置顶卡片，不影响手机本地完整历史。'
+              : 'Physically deletes cached cloud records, events, and pins without affecting your phone’s local history.'}
+          </p>
+        </div>
+        <div class="danger-actions">
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-clear-cache-arm
+          >
+            {isZh ? '清空云缓存' : 'Clear cloud cache'}
+          </button>
+          <button
+            type="button"
+            class="button primary compact-btn"
+            data-clear-cache-confirm
+            hidden
+          >
+            {isZh ? '确认立即清空' : 'Confirm wipe now'}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drawer 3: Interactive REST & Dashboard Control API Playground -->
+    <section class="card dash-drawer" data-drawer="playground" hidden>
+      <div class="drawer-head">
+        <h3>{copy.sections.playgroundTitle}</h3>
+        <button
+          type="button"
+          class="button secondary compact-btn"
+          data-pg-copy-curl
+        >
+          {uiStrings.labels.copyCurl}
+        </button>
+      </div>
+      <form class="pg-form" data-pg-form>
+        <div class="pg-row">
+          <select name="preset" class="pg-select" data-pg-preset>
+            <option value="GET|/v1/dashboard/snapshot?days=14">
+              GET /v1/dashboard/snapshot?days=14
+            </option>
+            <option value="GET|/v1/dashboard/intraday?date=2026-12-09&metric=hr&resolution=15m">
+              GET /v1/dashboard/intraday?metric=hr&amp;resolution=15m
+            </option>
+            <option value="POST|/v1/dashboard/pins">
+              POST /v1/dashboard/pins (Pin AI Insight Card)
+            </option>
+            <option value="PATCH|/v1/dashboard/state">
+              PATCH /v1/dashboard/state (Focus, Order &amp; Targets)
+            </option>
+            <option value="GET|/v1/health/overview?days=7">
+              GET /v1/health/overview?days=7 (vb_mcp_*)
+            </option>
+            <option value="GET|/v1/health/intraday?date=2026-12-09&metric=hr&resolution=15m">
+              GET /v1/health/intraday?metric=hr&amp;resolution=15m (vb_mcp_*)
+            </option>
+            <option value="GET|/v1/health/sleep?days=14&include_stages=true">
+              GET /v1/health/sleep?days=14&amp;include_stages=true (vb_mcp_*)
+            </option>
+            <option value="GET|/v1/health/body-composition?days=30">
+              GET /v1/health/body-composition?days=30 (vb_mcp_*)
+            </option>
+            <option value="GET|/v1/health/workouts?days=14">
+              GET /v1/health/workouts?days=14 (vb_mcp_*)
+            </option>
+            <option value="GET|/v1/health/devices">
+              GET /v1/health/devices (vb_mcp_*)
+            </option>
+            <option value="GET|/v1/health/events?limit=10">
+              GET /v1/health/events?limit=10 (vb_mcp_*)
+            </option>
+          </select>
+          <input
+            type="text"
+            name="path"
+            class="pg-path-input"
+            value="/v1/dashboard/snapshot?days=14"
+            data-pg-path
+          />
+          <button type="submit" class="button primary compact-btn">
+            {isZh ? '发送请求' : 'Send request'}
+          </button>
+        </div>
+        <label class="dash-field" data-pg-body-wrap hidden>
+          <span>JSON Request Body</span>
+          <textarea
+            name="body"
+            rows="5"
+            class="pg-textarea"
+            data-pg-body
+          ></textarea>
+        </label>
+      </form>
+      <div class="pg-output-meta" data-pg-meta></div>
+      <pre class="pg-output" data-pg-output></pre>
+    </section>
+
+    <!-- AI / API Pinned Insights Section -->
+    <section class="card dash-pins-section" aria-labelledby="pins-heading">
+      <div class="section-bar">
+        <h3 id="pins-heading">{copy.sections.pinsTitle}</h3>
+        <div class="section-bar-actions">
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-simulate-pin
+          >
+            {copy.sections.addPinDemo}
+          </button>
+          <button
+            type="button"
+            class="button secondary compact-btn"
+            data-copy-pin-curl
+          >
+            {uiStrings.labels.copyCurl}
+          </button>
+        </div>
+      </div>
+      <div class="pins-grid" data-pins-grid></div>
+    </section>
+
+    <!-- Dynamic Widgets Container (ordered & toggled via state.widget_order & state.visible_widgets) -->
+    <div class="dash-widgets-stack" data-widgets-container>
+      <!-- 1. Overview KPIs + Main Trend SVG -->
+      <section class="card dash-widget" data-widget-id="overview">
+        <div class="section-bar">
+          <h3>{copy.sections.overviewTitle}</h3>
+          <div class="metric-pills" data-focus-pills>
+            {(
+              [
+                'steps',
+                'resting_hr',
+                'hrv',
+                'sleep',
+                'weight',
+                'body_fat',
+                'active_kcal',
+              ] as const
+            ).map(m => (
+              <button
+                type="button"
+                class="attr-chip"
+                data-focus-metric={m}
+                aria-pressed={m === 'steps' ? 'true' : 'false'}
+              >
+                {copy.metrics[m]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="kpi-grid" data-kpi-grid></div>
+        <div class="svg-chart-wrap" data-overview-chart></div>
+      </section>
+
+      <!-- 2. High-Resolution Intraday Waveform -->
+      <section class="card dash-widget" data-widget-id="intraday">
+        <div class="section-bar">
+          <h3>{copy.sections.intradayTitle}</h3>
+          <div class="intraday-controls">
+            <input
+              type="date"
+              class="compact-input"
+              data-intraday-date
+              value="2026-12-09"
+            />
+            <div class="segmented-group">
+              {(['hr', 'steps', 'stress', 'spo2'] as const).map(m => (
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-intr-metric={m}
+                  aria-pressed={m === 'hr' ? 'true' : 'false'}
+                >
+                  {intradayLabels[m]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="svg-chart-wrap" data-intraday-chart></div>
+      </section>
+
+      <!-- 3. Sleep Architecture & Per-Night Hypnogram -->
+      <section class="card dash-widget" data-widget-id="sleep">
+        <div class="section-bar">
+          <h3>{copy.sections.sleepTitle}</h3>
+          <div class="sleep-legend">
+            <span>
+              <i class="dot dot-deep"></i>
+              {uiStrings.labels.deep}
+            </span>
+            <span>
+              <i class="dot dot-light"></i>
+              {uiStrings.labels.light}
+            </span>
+            <span>
+              <i class="dot dot-rem"></i>REM
+            </span>
+            <span>
+              <i class="dot dot-awake"></i>
+              {uiStrings.labels.awake}
+            </span>
+          </div>
+        </div>
+        <div class="svg-chart-wrap" data-sleep-chart></div>
+        <div class="hypnogram-box" data-sleep-detail></div>
+      </section>
+
+      <!-- 4. Body Composition & Calibrated Body Fat -->
+      <section class="card dash-widget" data-widget-id="body">
+        <div class="section-bar">
+          <h3>{copy.sections.bodyTitle}</h3>
+          <span class="badge badge-good" data-body-summary-badge></span>
+        </div>
+        <div class="svg-chart-wrap" data-body-chart></div>
+      </section>
+
+      <!-- 5. Multi-Source Workouts & High-Frequency Curve -->
+      <section class="card dash-widget" data-widget-id="workouts">
+        <div class="section-bar">
+          <h3>{copy.sections.workoutsTitle}</h3>
+          <span class="numbers muted-meta" data-workouts-summary></span>
+        </div>
+        <div class="workouts-split">
+          <div class="workouts-list" data-workouts-list></div>
+          <div class="workout-detail-box" data-workout-detail></div>
+        </div>
+      </section>
+
+      <!-- 6 & 7. Paired Devices & Live Event Feed (direct children for widget_order reordering) -->
+      <section
+        class="card dash-widget dash-widget-half"
+        data-widget-id="devices"
+      >
+        <h3>{copy.sections.devicesTitle}</h3>
+        <div class="devices-snap-list" data-devices-list></div>
+      </section>
+
+      <section
+        class="card dash-widget dash-widget-half"
+        data-widget-id="events"
+      >
+        <div class="section-bar">
+          <h3>{copy.sections.eventsTitle}</h3>
+          <span class="numbers badge badge-neutral" data-events-cursor></span>
+        </div>
+        <div class="events-feed-list" data-events-list></div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<script define:vars={{ demoBundle, uiStrings }}>
+  const root = document.querySelector('[data-vb-dashboard]');
+  if (root) {
+    const STORAGE_KEY = 'vb_web_dashboard_session_v1';
+
+    let mode = 'demo'; // 'demo' | 'apikey' | 'account'
+    let serverUrl = uiStrings.defaultApiBase;
+    let bearerToken = '';
+    let refreshToken = '';
+    let snapshot = structuredClone(demoBundle.snapshot);
+    let tokens = structuredClone(demoBundle.demoTokens);
+    let selectedSleepIdx = -1;
+    let selectedWorkoutKey = '';
+    let anonLoginMode = false;
+
+    const $ = sel => root.querySelector(sel);
+    const $$ = sel => Array.from(root.querySelectorAll(sel));
+
+    function esc(val) {
+      return String(val ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function shSingleQuote(val) {
+      return String(val ?? '').replaceAll("'", "'\\''");
+    }
+
+    function fmtMin(mins) {
+      if (mins == null || Number.isNaN(Number(mins))) return '—';
+      const total = Math.round(Number(mins));
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      return uiStrings.isZh ? `${h}h ${m}m` : `${h}h ${m}m`;
+    }
+
+    function fmtPace(secPerKm) {
+      if (!secPerKm) return '—';
+      const s = Math.round(Number(secPerKm));
+      return `${Math.floor(s / 60)}'${String(s % 60).padStart(2, '0')}"/km`;
+    }
+
+    function showToast(msg, isError = false) {
+      const el = $('[data-dash-toast]');
+      if (!el) return;
+      el.textContent = msg;
+      el.dataset.tone = isError ? 'error' : 'ok';
+      el.hidden = false;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.hidden = true;
+      }, 4200);
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = uiStrings.labels.copied;
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1600);
+      }
+    }
+
+    function saveSession() {
+      try {
+        if (mode === 'demo') {
+          sessionStorage.removeItem(STORAGE_KEY);
+        } else {
+          sessionStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ mode, serverUrl, bearerToken, refreshToken })
+          );
+        }
+      } catch {}
+    }
+
+    async function apiFetch(path, options = {}, retried = false) {
+      const cleanServer = serverUrl.trim().replace(/\/+$/, '');
+      const headers = {
+        Accept: 'application/json',
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(bearerToken ? { Authorization: `Bearer ${bearerToken}` } : {}),
+        ...(options.headers ?? {}),
+      };
+      const res = await fetch(`${cleanServer}${path}`, {
+        method: options.method ?? 'GET',
+        headers,
+        body: options.body,
+      });
+      if (
+        res.status === 401 &&
+        mode === 'account' &&
+        refreshToken &&
+        !retried
+      ) {
+        const refRes = await fetch(`${cleanServer}/v1/auth/refresh`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({ refresh_token: refreshToken }),
+        });
+        if (refRes.ok) {
+          const refJson = await refRes.json();
+          bearerToken = refJson.access_token;
+          refreshToken = refJson.refresh_token;
+          saveSession();
+          return apiFetch(path, options, true);
+        }
+        mode = 'demo';
+        bearerToken = '';
+        refreshToken = '';
+        saveSession();
+        setModeTabUI('demo');
+      }
+      const text = await res.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = { raw: text };
+      }
+      if (!res.ok) {
+        const detail = data?.detail || data?.code || `HTTP ${res.status}`;
+        const err = new Error(
+          typeof detail === 'string' ? detail : JSON.stringify(detail)
+        );
+        err.status = res.status;
+        err.payload = data;
+        throw err;
+      }
+      return { status: res.status, data };
+    }
+
+    async function loadLiveSnapshot(daysOverride) {
+      const d = daysOverride ?? snapshot?.state?.default_days ?? 14;
+      const q = new URLSearchParams({
+        days: String(d),
+        include_sleep_stages: 'true',
+      });
+      const { data } = await apiFetch(`/v1/dashboard/snapshot?${q.toString()}`);
+      snapshot = data;
+      if (mode === 'account') {
+        try {
+          const tokRes = await apiFetch('/v1/mcp/tokens');
+          tokens = tokRes.data.tokens ?? [];
+        } catch {}
+      }
+      selectedSleepIdx = -1;
+      selectedWorkoutKey = '';
+      renderAll();
+    }
+
+    function setModeTabUI(activeTab) {
+      for (const btn of $$('[data-mode-tab]')) {
+        btn.setAttribute(
+          'aria-selected',
+          String(btn.dataset.modeTab === activeTab)
+        );
+      }
+      const apiPanel = $('[data-conn-panel="apikey"]');
+      const accPanel = $('[data-conn-panel="account"]');
+      if (apiPanel)
+        apiPanel.hidden = activeTab !== 'apikey' || mode === 'apikey';
+      if (accPanel)
+        accPanel.hidden = activeTab !== 'account' || mode === 'account';
+    }
+
+    function disconnectToDemo() {
+      if (mode === 'account' && refreshToken) {
+        const cleanServer = serverUrl.trim().replace(/\/+$/, '');
+        fetch(`${cleanServer}/v1/auth/logout`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({ refresh_token: refreshToken }),
+        }).catch(() => {});
+      }
+      mode = 'demo';
+      bearerToken = '';
+      refreshToken = '';
+      saveSession();
+      snapshot = structuredClone(demoBundle.snapshot);
+      tokens = structuredClone(demoBundle.demoTokens);
+      setModeTabUI('demo');
+      renderAll();
+    }
+
+    for (const btn of $$('[data-mode-tab]')) {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.modeTab;
+        if (target === 'demo') {
+          disconnectToDemo();
+        } else {
+          setModeTabUI(target);
+          const panel = $(`[data-conn-panel="${target}"]`);
+          if (panel) panel.hidden = false;
+        }
+      });
+    }
+
+    $('[data-toggle-anon]')?.addEventListener('click', e => {
+      anonLoginMode = !anonLoginMode;
+      const btn = e.currentTarget;
+      btn.textContent = anonLoginMode
+        ? btn.dataset.labelEmail
+        : btn.dataset.labelAnon;
+      for (const el of $$('[data-email-fields]')) el.hidden = anonLoginMode;
+      for (const el of $$('[data-anon-fields]')) el.hidden = !anonLoginMode;
+    });
+
+    $('[data-conn-panel="apikey"]')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      serverUrl = String(fd.get('server') || uiStrings.defaultApiBase)
+        .trim()
+        .replace(/\/+$/, '');
+      bearerToken = String(fd.get('token') || '').trim();
+      refreshToken = '';
+      try {
+        mode = 'apikey';
+        await loadLiveSnapshot();
+        saveSession();
+        e.currentTarget.hidden = true;
+        showToast(
+          uiStrings.isZh
+            ? '已连接实时服务端节点'
+            : 'Connected to live server node'
+        );
+      } catch (err) {
+        mode = 'demo';
+        bearerToken = '';
+        showToast(`${uiStrings.labels.authError}${err.message}`, true);
+      }
+    });
+
+    $('[data-conn-panel="account"]')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      serverUrl = String(fd.get('server') || uiStrings.defaultApiBase)
+        .trim()
+        .replace(/\/+$/, '');
+      try {
+        const endpoint = anonLoginMode
+          ? '/v1/auth/login'
+          : '/v1/auth/email/login';
+        const payload = anonLoginMode
+          ? {
+              account_id: String(fd.get('accountId') || '').trim(),
+              recovery_code: String(fd.get('recoveryCode') || '').trim(),
+              device_label: 'VitaBridge Web Console',
+            }
+          : {
+              email: String(fd.get('email') || '').trim(),
+              password: String(fd.get('password') || ''),
+              device_label: 'VitaBridge Web Console',
+            };
+        const res = await fetch(`${serverUrl}${endpoint}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(body?.detail || body?.code || `HTTP ${res.status}`);
+        }
+        mode = 'account';
+        bearerToken = body.access_token;
+        refreshToken = body.refresh_token || '';
+        await loadLiveSnapshot();
+        saveSession();
+        e.currentTarget.hidden = true;
+        showToast(
+          uiStrings.isZh
+            ? '已登录云账号控制台'
+            : 'Signed in to cloud account console'
+        );
+      } catch (err) {
+        mode = 'demo';
+        bearerToken = '';
+        refreshToken = '';
+        showToast(`${uiStrings.labels.authError}${err.message}`, true);
+      }
+    });
+
+    $('[data-dash-disconnect]')?.addEventListener('click', disconnectToDemo);
+
+    $('[data-dash-refresh]')?.addEventListener('click', async () => {
+      if (mode === 'demo') return;
+      try {
+        await loadLiveSnapshot();
+        showToast(uiStrings.isZh ? '数据快照已刷新' : 'Snapshot refreshed');
+      } catch (err) {
+        showToast(`${uiStrings.labels.authError}${err.message}`, true);
+      }
+    });
+
+    for (const btn of $$('[data-toggle-drawer]')) {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.toggleDrawer;
+        for (const dr of $$('[data-drawer]')) {
+          dr.hidden = dr.dataset.drawer === name ? !dr.hidden : true;
+        }
+      });
+    }
+
+    for (const btn of $$('[data-range-days]')) {
+      btn.addEventListener('click', async () => {
+        const days = Number(btn.dataset.rangeDays);
+        for (const b of $$('[data-range-days]')) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        }
+        snapshot.state.default_days = days;
+        if (mode === 'demo') {
+          renderAll();
+        } else {
+          try {
+            await loadLiveSnapshot(days);
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        }
+      });
+    }
+
+    for (const chip of $$('[data-focus-metric]')) {
+      chip.addEventListener('click', () => {
+        snapshot.state.focus_metric = chip.dataset.focusMetric;
+        for (const c of $$('[data-focus-metric]')) {
+          c.setAttribute('aria-pressed', String(c === chip));
+        }
+        renderOverview();
+      });
+    }
+
+    // Intraday controls
+    async function refreshIntraday() {
+      const metric =
+        root.querySelector('[data-intr-metric][aria-pressed="true"]')?.dataset
+          .intrMetric || 'hr';
+      const dateVal =
+        $('[data-intraday-date]')?.value || snapshot.account.available_to;
+      if (mode === 'demo') {
+        snapshot.intraday = structuredClone(
+          demoBundle.intradayByMetric[metric] ?? demoBundle.intradayByMetric.hr
+        );
+        snapshot.intraday.date = dateVal || '2026-12-09';
+        renderIntraday();
+        return;
+      }
+      try {
+        const path = `/v1/dashboard/intraday?date=${encodeURIComponent(dateVal)}&metric=${metric}&resolution=15m`;
+        const { data } = await apiFetch(path);
+        snapshot.intraday = data;
+        renderIntraday();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    for (const b of $$('[data-intr-metric]')) {
+      b.addEventListener('click', () => {
+        for (const x of $$('[data-intr-metric]')) {
+          x.setAttribute('aria-pressed', String(x === b));
+        }
+        refreshIntraday();
+      });
+    }
+    $('[data-intraday-date]')?.addEventListener('change', refreshIntraday);
+
+    // Layout & Targets form (PATCH /v1/dashboard/state)
+    $('[data-layout-form]')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const checkedWidgets = fd.getAll('widget').map(String);
+      if (checkedWidgets.length === 0) {
+        showToast(
+          uiStrings.isZh
+            ? '请至少保留一个可见模块'
+            : 'Keep at least one widget visible',
+          true
+        );
+        return;
+      }
+      const bTitle = String(fd.get('banner_title') || '').trim();
+      const bBody = String(fd.get('banner_body') || '').trim();
+      const patch = {
+        title: String(fd.get('title') || '').trim() || 'VitaBridge Console',
+        visible_widgets: checkedWidgets,
+        targets: {
+          daily_steps: Number(fd.get('daily_steps') || 8000),
+          sleep_minutes: Number(fd.get('sleep_minutes') || 450),
+          weight_kg: fd.get('weight_kg') ? Number(fd.get('weight_kg')) : null,
+          body_fat_percent: snapshot.state.targets?.body_fat_percent ?? null,
+          resting_hr_max: snapshot.state.targets?.resting_hr_max ?? null,
+        },
+        ...(bTitle || bBody
+          ? {
+              banner: {
+                title: bTitle,
+                body: bBody,
+                tone: 'info',
+                updated_by: mode === 'demo' ? 'Web Preview' : 'Web Console',
+              },
+            }
+          : { clear_banner: true }),
+      };
+
+      if (mode === 'demo') {
+        snapshot.state.title = patch.title;
+        snapshot.state.visible_widgets = patch.visible_widgets;
+        snapshot.state.targets = patch.targets;
+        snapshot.state.banner = patch.clear_banner ? null : patch.banner;
+        renderAll();
+        showToast(uiStrings.labels.savedToast);
+        return;
+      }
+
+      try {
+        const { data } = await apiFetch('/v1/dashboard/state', {
+          method: 'PATCH',
+          body: JSON.stringify(patch),
+        });
+        snapshot.state = data;
+        renderAll();
+        showToast(uiStrings.labels.savedToast);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    $('[data-copy-state-curl]')?.addEventListener('click', e => {
+      const jsonBody = JSON.stringify(
+        {
+          default_days: snapshot.state.default_days,
+          focus_metric: snapshot.state.focus_metric,
+          visible_widgets: snapshot.state.visible_widgets,
+          widget_order: snapshot.state.widget_order,
+          targets: snapshot.state.targets,
+        },
+        null,
+        2
+      );
+      const cmd = `curl -sS -X PATCH "${serverUrl}/v1/dashboard/state" \\\n  -H "Authorization: Bearer $VITABRIDGE_MCP_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '${shSingleQuote(jsonBody)}'`;
+      copyText(cmd, e.currentTarget);
+    });
+
+    // Simulate / Push AI Pin (POST /v1/dashboard/pins)
+    $('[data-simulate-pin]')?.addEventListener('click', async () => {
+      const samplePins = uiStrings.isZh
+        ? [
+            {
+              id: `agent-note-${Date.now().toString(36).slice(-4)}`,
+              title: '碳水循环提示：今日训练日建议补充高碳餐，睡前静息心率稳定',
+              body: '结合近 7 天活动消耗均值 484 kcal 与昨晚深睡比例 22.8%，神经疲劳度处于低位。',
+              tone: 'info',
+              metric: 'active_kcal',
+              value_label: '484 kcal/d',
+              source_label: 'API Agent Push',
+            },
+          ]
+        : [
+            {
+              id: `agent-note-${Date.now().toString(36).slice(-4)}`,
+              title:
+                'Training Day Fuel Note: Resting HR steady, high-output day cleared',
+              body: '7-day active burn averages 484 kcal with 22.8% deep sleep ratio—autonomic load remains low.',
+              tone: 'info',
+              metric: 'active_kcal',
+              value_label: '484 kcal/d',
+              source_label: 'API Agent Push',
+            },
+          ];
+      const payload = samplePins[0];
+
+      if (mode === 'demo') {
+        snapshot.state.pins = [
+          {
+            ...payload,
+            created_at: new Date().toISOString(),
+            expires_at: null,
+          },
+          ...(snapshot.state.pins ?? []),
+        ].slice(0, 8);
+        renderPins();
+        showToast(uiStrings.labels.savedToast);
+        return;
+      }
+      try {
+        const { data } = await apiFetch('/v1/dashboard/pins', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        snapshot.state = data;
+        renderPins();
+        showToast(uiStrings.labels.savedToast);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    $('[data-copy-pin-curl]')?.addEventListener('click', e => {
+      const pinJson = JSON.stringify(
+        {
+          id: 'morning-brief',
+          title: uiStrings.isZh
+            ? 'HRV 66 ms · 适合按计划训练'
+            : 'HRV 66 ms · Ready for training',
+          body: uiStrings.isZh
+            ? '静息心率低于 14 日基线 2 bpm。'
+            : 'Resting HR is 2 bpm below 14-day baseline.',
+          tone: 'good',
+          metric: 'hrv',
+          value_label: '66 ms',
+          source_label: 'Hermes Agent',
+          ttl_hours: 18,
+        },
+        null,
+        2
+      );
+      const cmd = `curl -sS -X POST "${serverUrl}/v1/dashboard/pins" \\\n  -H "Authorization: Bearer $VITABRIDGE_MCP_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '${shSingleQuote(pinJson)}'`;
+      copyText(cmd, e.currentTarget);
+    });
+
+    // API Key Create / Toggle / Revoke & Clear Cache
+    $('[data-key-create-form]')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const label = String(fd.get('label') || 'Agent').trim();
+      const canWrite = fd.get('can_write_dashboard') === 'on';
+      if (mode !== 'account') {
+        const fakeRaw = `vb_mcp_demo_${Math.random().toString(36).slice(2, 14)}`;
+        const created = {
+          id: Date.now(),
+          label,
+          token_prefix: fakeRaw.slice(0, 13),
+          created_at: new Date().toISOString(),
+          last_used_at: null,
+          can_write_dashboard: canWrite,
+        };
+        tokens = [created, ...tokens];
+        renderNewKeyReveal(fakeRaw, label, canWrite);
+        renderKeysPanel();
+        e.currentTarget.reset();
+        return;
+      }
+      try {
+        const { data } = await apiFetch('/v1/mcp/tokens', {
+          method: 'POST',
+          body: JSON.stringify({ label, can_write_dashboard: canWrite }),
+        });
+        tokens = [
+          {
+            id: data.id,
+            label: data.label,
+            token_prefix: data.mcp_token_prefix,
+            created_at: data.created_at,
+            last_used_at: null,
+            can_write_dashboard: data.can_write_dashboard,
+          },
+          ...tokens,
+        ];
+        renderNewKeyReveal(
+          data.mcp_token,
+          data.label,
+          data.can_write_dashboard
+        );
+        renderKeysPanel();
+        e.currentTarget.reset();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    function renderNewKeyReveal(rawToken, label, canWrite) {
+      const box = $('[data-new-key-reveal]');
+      if (!box) return;
+      const mcpJson = JSON.stringify(
+        {
+          mcpServers: {
+            vitabridge: {
+              type: 'http',
+              url: `${serverUrl}/mcp`,
+              headers: { Authorization: `Bearer ${rawToken}` },
+            },
+          },
+        },
+        null,
+        2
+      );
+      box.hidden = false;
+      box.innerHTML = `
+        <div class="reveal-head">
+          <strong>${uiStrings.isZh ? '新密钥已生成（明文仅显示一次，请立即复制保存）：' : 'New key issued (plaintext shown once—copy now):'}</strong>
+          <span class="badge ${canWrite ? 'badge-info' : 'badge-neutral'}">${esc(label)}</span>
+        </div>
+        <code class="reveal-token">${esc(rawToken)}</code>
+        <div class="dash-form-actions">
+          <button type="button" class="button primary compact-btn" data-copy-raw-tok>${uiStrings.isZh ? '复制密钥' : 'Copy key'}</button>
+          <button type="button" class="button secondary compact-btn" data-copy-mcp-cfg>${uiStrings.isZh ? '复制 MCP JSON' : 'Copy MCP JSON'}</button>
+        </div>
+      `;
+      box
+        .querySelector('[data-copy-raw-tok]')
+        ?.addEventListener('click', ev => copyText(rawToken, ev.currentTarget));
+      box
+        .querySelector('[data-copy-mcp-cfg]')
+        ?.addEventListener('click', ev => copyText(mcpJson, ev.currentTarget));
+    }
+
+    const armBtn = $('[data-clear-cache-arm]');
+    const confirmBtn = $('[data-clear-cache-confirm]');
+    armBtn?.addEventListener('click', () => {
+      if (confirmBtn) confirmBtn.hidden = !confirmBtn.hidden;
+    });
+    confirmBtn?.addEventListener('click', async () => {
+      confirmBtn.hidden = true;
+      if (mode !== 'account') {
+        showToast(
+          uiStrings.isZh
+            ? '演示模式下模拟清空完成（真实模式需登录云账号执行）'
+            : 'Simulated cache clear in Demo mode (sign in with account for live server)'
+        );
+        return;
+      }
+      try {
+        await apiFetch('/v1/account/data', { method: 'DELETE' });
+        await loadLiveSnapshot();
+        showToast(
+          uiStrings.isZh ? '已清空云端热缓存' : 'Cloud hot cache cleared'
+        );
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    // Playground
+    const presetSel = $('[data-pg-preset]');
+    const pathInp = $('[data-pg-path]');
+    const bodyWrap = $('[data-pg-body-wrap]');
+    const bodyArea = $('[data-pg-body]');
+
+    const presetBodies = {
+      'POST|/v1/dashboard/pins': JSON.stringify(
+        {
+          id: 'morning-brief',
+          title: uiStrings.isZh
+            ? '今日恢复建议：适合中等强度训练'
+            : 'Recovery Brief: Cleared for moderate session',
+          body: uiStrings.isZh
+            ? '通过 API Playground 实时写入看板置顶区。'
+            : 'Pinned live from the API Playground.',
+          tone: 'good',
+          metric: 'hrv',
+          value_label: '66 ms',
+          source_label: 'Playground',
+        },
+        null,
+        2
+      ),
+      'PATCH|/v1/dashboard/state': JSON.stringify(
+        {
+          focus_metric: 'hrv',
+          targets: { daily_steps: 9500, sleep_minutes: 460, weight_kg: 71.0 },
+        },
+        null,
+        2
+      ),
+    };
+
+    presetSel?.addEventListener('change', () => {
+      const [method, p] = presetSel.value.split('|');
+      if (pathInp) pathInp.value = p;
+      const needsBody =
+        method === 'POST' || method === 'PATCH' || method === 'PUT';
+      if (bodyWrap) bodyWrap.hidden = !needsBody;
+      if (needsBody && bodyArea)
+        bodyArea.value = presetBodies[presetSel.value] ?? '{}';
+    });
+
+    $('[data-pg-form]')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const [method] = (presetSel?.value || 'GET|').split('|');
+      const reqPath = (pathInp?.value || '/v1/dashboard/snapshot').trim();
+      const rawBody = bodyWrap && !bodyWrap.hidden ? bodyArea.value : undefined;
+      const t0 = performance.now();
+      const metaEl = $('[data-pg-meta]');
+      const outEl = $('[data-pg-output]');
+
+      if (mode === 'demo') {
+        let resp = snapshot;
+        if (reqPath.startsWith('/v1/dashboard/pins') && method === 'POST') {
+          const parsed = JSON.parse(rawBody || '{}');
+          const pin = {
+            id: parsed.id || `pin_${Date.now().toString(36)}`,
+            title: parsed.title || 'Pinned Card',
+            body: parsed.body || '',
+            tone: parsed.tone || 'info',
+            metric: parsed.metric || null,
+            value_label: parsed.value_label || null,
+            source_label: parsed.source_label || 'Playground',
+            created_at: new Date().toISOString(),
+            expires_at: null,
+          };
+          snapshot.state.pins = [
+            pin,
+            ...snapshot.state.pins.filter(x => x.id !== pin.id),
+          ];
+          renderPins();
+          resp = snapshot.state;
+        } else if (
+          reqPath.startsWith('/v1/dashboard/state') &&
+          method === 'PATCH'
+        ) {
+          const parsed = JSON.parse(rawBody || '{}');
+          if (parsed.title) snapshot.state.title = parsed.title;
+          if (parsed.default_days)
+            snapshot.state.default_days = Number(parsed.default_days);
+          if (parsed.focus_metric)
+            snapshot.state.focus_metric = parsed.focus_metric;
+          if (
+            Array.isArray(parsed.visible_widgets) &&
+            parsed.visible_widgets.length > 0
+          ) {
+            snapshot.state.visible_widgets = parsed.visible_widgets;
+          }
+          if (
+            Array.isArray(parsed.widget_order) &&
+            parsed.widget_order.length > 0
+          ) {
+            snapshot.state.widget_order = parsed.widget_order;
+          }
+          if (parsed.targets)
+            snapshot.state.targets = {
+              ...snapshot.state.targets,
+              ...parsed.targets,
+            };
+          renderAll();
+          resp = snapshot.state;
+        } else if (
+          reqPath.startsWith('/v1/dashboard/intraday') ||
+          reqPath.startsWith('/v1/health/intraday')
+        ) {
+          resp = snapshot.intraday;
+        } else if (reqPath.startsWith('/v1/health/overview'))
+          resp = snapshot.overview;
+        else if (reqPath.startsWith('/v1/health/sleep')) resp = snapshot.sleep;
+        else if (reqPath.startsWith('/v1/health/body-composition'))
+          resp = snapshot.body_composition;
+        else if (reqPath.startsWith('/v1/health/workouts'))
+          resp = snapshot.workouts;
+        else if (reqPath.startsWith('/v1/health/devices'))
+          resp = snapshot.devices;
+        else if (reqPath.startsWith('/v1/health/events'))
+          resp = snapshot.events;
+
+        const dt = (performance.now() - t0).toFixed(1);
+        if (metaEl)
+          metaEl.textContent = `Demo Virtual Router · HTTP 200 · ${dt} ms`;
+        if (outEl) outEl.textContent = JSON.stringify(resp, null, 2);
+        return;
+      }
+
+      try {
+        const { status, data } = await apiFetch(reqPath, {
+          method,
+          body: rawBody,
+        });
+        const dt = Math.round(performance.now() - t0);
+        if (metaEl)
+          metaEl.textContent = `${serverUrl} · HTTP ${status} · ${dt} ms`;
+        if (outEl) outEl.textContent = JSON.stringify(data, null, 2);
+        if (method !== 'GET' && reqPath.startsWith('/v1/dashboard/')) {
+          await loadLiveSnapshot();
+        }
+      } catch (err) {
+        const scopeHint =
+          err.status === 403 &&
+          mode === 'account' &&
+          reqPath.startsWith('/v1/health/')
+            ? ` — ${uiStrings.labels.healthScopeHint}`
+            : '';
+        if (metaEl)
+          metaEl.textContent = `HTTP ${err.status || 'ERR'} · ${err.message}${scopeHint}`;
+        if (outEl)
+          outEl.textContent = JSON.stringify(
+            err.payload ?? { error: err.message },
+            null,
+            2
+          );
+      }
+    });
+
+    $('[data-pg-copy-curl]')?.addEventListener('click', ev => {
+      const [method] = (presetSel?.value || 'GET|').split('|');
+      const reqPath = (pathInp?.value || '/v1/dashboard/snapshot').trim();
+      const rawBody = bodyWrap && !bodyWrap.hidden ? bodyArea.value : '';
+      const cmd = rawBody
+        ? `curl -sS -X ${method} "${serverUrl}${reqPath}" \\\n  -H "Authorization: Bearer $VITABRIDGE_MCP_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '${shSingleQuote(rawBody)}'`
+        : `curl -sS -H "Authorization: Bearer $VITABRIDGE_MCP_TOKEN" "${serverUrl}${reqPath}"`;
+      copyText(cmd, ev.currentTarget);
+    });
+
+    // === RENDERERS ===
+    function getSlicedSeries(arr) {
+      if (!Array.isArray(arr)) return [];
+      const days = Number(snapshot?.state?.default_days || 14);
+      return arr.length > days ? arr.slice(arr.length - days) : arr;
+    }
+
+    function renderStatusAndHeader() {
+      const statusText = $('[data-dash-status-text]');
+      const discBtn = $('[data-dash-disconnect]');
+      const refBtn = $('[data-dash-refresh]');
+      const canEdit = Boolean(snapshot?.state?.can_edit ?? true);
+
+      if (mode === 'demo') {
+        if (statusText) statusText.textContent = uiStrings.demoNotice;
+        if (discBtn) discBtn.hidden = true;
+        if (refBtn) refBtn.hidden = true;
+      } else {
+        if (statusText) {
+          statusText.textContent = `${serverUrl} · ${canEdit ? uiStrings.editableNotice : uiStrings.readOnlyNotice}`;
+        }
+        if (discBtn) discBtn.hidden = false;
+        if (refBtn) refBtn.hidden = false;
+      }
+
+      const titleEl = $('[data-dash-title]');
+      if (titleEl)
+        titleEl.textContent = snapshot?.state?.title || 'VitaBridge Console';
+
+      const chipsEl = $('[data-account-chips]');
+      if (chipsEl) {
+        const acc = snapshot?.account ?? {};
+        const who = acc.email_masked || acc.account_id || 'demo';
+        const encLabel = acc.encryption_enabled
+          ? 'AES-256-GCM'
+          : 'Plaintext Dev';
+        const range =
+          acc.available_from && acc.available_to
+            ? `${acc.available_from} → ${acc.available_to}`
+            : '—';
+        chipsEl.innerHTML = `
+          <span class="badge badge-info">${esc(who)}</span>
+          <span class="badge badge-good">${esc(encLabel)}</span>
+          <span class="badge badge-neutral">${esc(acc.timezone || 'UTC')} · ${esc(range)}</span>
+        `;
+      }
+
+      const bannerEl = $('[data-prog-banner]');
+      const b = snapshot?.state?.banner;
+      if (bannerEl) {
+        if (b && (b.title || b.body)) {
+          bannerEl.hidden = false;
+          bannerEl.dataset.tone = b.tone || 'info';
+          bannerEl.innerHTML = `
+            <div>
+              <strong>${esc(b.title)}</strong>
+              ${b.body ? `<p>${esc(b.body)}</p>` : ''}
+            </div>
+            ${b.updated_by ? `<span class="badge badge-neutral">${esc(b.updated_by)}</span>` : ''}
+          `;
+        } else {
+          bannerEl.hidden = true;
+        }
+      }
+
+      // Sync layout form fields
+      const lf = $('[data-layout-form]');
+      if (lf) {
+        lf.elements.title.value = snapshot?.state?.title || '';
+        lf.elements.daily_steps.value =
+          snapshot?.state?.targets?.daily_steps ?? 8000;
+        lf.elements.sleep_minutes.value =
+          snapshot?.state?.targets?.sleep_minutes ?? 450;
+        lf.elements.weight_kg.value = snapshot?.state?.targets?.weight_kg ?? '';
+        lf.elements.banner_title.value = snapshot?.state?.banner?.title ?? '';
+        lf.elements.banner_body.value = snapshot?.state?.banner?.body ?? '';
+        const visSet = new Set(snapshot?.state?.visible_widgets ?? []);
+        for (const cb of lf.querySelectorAll('input[name="widget"]')) {
+          cb.checked = visSet.has(cb.value);
+        }
+      }
+
+      // Sync toolbar range, focus metric, and intraday controls with state
+      const activeDays = Number(snapshot?.state?.default_days || 14);
+      for (const b of $$('[data-range-days]')) {
+        b.setAttribute(
+          'aria-pressed',
+          String(Number(b.dataset.rangeDays) === activeDays)
+        );
+      }
+      const activeFocus = snapshot?.state?.focus_metric || 'steps';
+      for (const c of $$('[data-focus-metric]')) {
+        c.setAttribute(
+          'aria-pressed',
+          String(c.dataset.focusMetric === activeFocus)
+        );
+      }
+      const activeIntrMetric =
+        snapshot?.intraday?.metric || snapshot?.state?.intraday_metric || 'hr';
+      for (const b of $$('[data-intr-metric]')) {
+        b.setAttribute(
+          'aria-pressed',
+          String(b.dataset.intrMetric === activeIntrMetric)
+        );
+      }
+      const intrDateInput = $('[data-intraday-date]');
+      if (intrDateInput && snapshot?.intraday?.date) {
+        intrDateInput.value = snapshot.intraday.date;
+      }
+
+      // Apply widget visibility and DOM widget_order
+      const container = $('[data-widgets-container]');
+      const vis = new Set(snapshot?.state?.visible_widgets ?? []);
+      const widgetsById = new Map();
+      for (const w of $$('[data-widget-id]')) {
+        const id = w.dataset.widgetId;
+        widgetsById.set(id, w);
+        w.hidden = vis.size > 0 && !vis.has(id);
+      }
+      const order = Array.isArray(snapshot?.state?.widget_order)
+        ? snapshot.state.widget_order
+        : [];
+      if (container && order.length > 0) {
+        const placed = new Set();
+        for (const id of order) {
+          const el = widgetsById.get(id);
+          if (el) {
+            container.appendChild(el);
+            placed.add(id);
+          }
+        }
+        for (const [id, el] of widgetsById.entries()) {
+          if (!placed.has(id)) container.appendChild(el);
+        }
+      }
+      // Pair devices & events side-by-side only when both are visible and adjacent
+      const visibleIds = container
+        ? Array.from(container.querySelectorAll(':scope > [data-widget-id]'))
+            .filter(el => !el.hidden)
+            .map(el => el.dataset.widgetId)
+        : [];
+      const devIdx = visibleIds.indexOf('devices');
+      const evtIdx = visibleIds.indexOf('events');
+      const pairCompact =
+        devIdx >= 0 && evtIdx >= 0 && Math.abs(devIdx - evtIdx) === 1;
+      for (const id of ['devices', 'events']) {
+        const el = widgetsById.get(id);
+        if (el) el.classList.toggle('dash-widget-half', pairCompact);
+      }
+    }
+
+    function renderPins() {
+      const grid = $('[data-pins-grid]');
+      if (!grid) return;
+      const pins = snapshot?.state?.pins ?? [];
+      const canEdit = Boolean(snapshot?.state?.can_edit ?? true);
+      if (pins.length === 0) {
+        grid.innerHTML = `<p class="muted-empty">${esc(uiStrings.pinsEmpty)}</p>`;
+        return;
+      }
+      grid.innerHTML = pins
+        .map(
+          p => `
+        <article class="pin-card" data-tone="${esc(p.tone || 'info')}">
+          <div class="pin-card-top">
+            <span class="badge badge-info">${esc(p.source_label || 'AI Agent')}</span>
+            ${p.value_label ? `<span class="numbers pin-val">${esc(p.value_label)}</span>` : ''}
+            ${
+              canEdit
+                ? `<button type="button" class="pin-remove" data-unpin="${esc(p.id)}" aria-label="${esc(uiStrings.labels.removePin)}">×</button>`
+                : ''
+            }
+          </div>
+          <h4>${esc(p.title)}</h4>
+          ${p.body ? `<p>${esc(p.body)}</p>` : ''}
+        </article>
+      `
+        )
+        .join('');
+
+      for (const btn of grid.querySelectorAll('[data-unpin]')) {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.unpin;
+          if (mode === 'demo') {
+            snapshot.state.pins = snapshot.state.pins.filter(x => x.id !== id);
+            renderPins();
+            return;
+          }
+          try {
+            const { data } = await apiFetch(
+              `/v1/dashboard/pins/${encodeURIComponent(id)}`,
+              {
+                method: 'DELETE',
+              }
+            );
+            snapshot.state = data;
+            renderPins();
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        });
+      }
+    }
+
+    function renderOverview() {
+      const s = snapshot?.overview?.summary ?? {};
+      const targets = snapshot?.state?.targets ?? {};
+      const kpiEl = $('[data-kpi-grid]');
+      if (kpiEl) {
+        const wDelta =
+          s.weight_delta_kg != null
+            ? `${s.weight_delta_kg > 0 ? '+' : ''}${s.weight_delta_kg} kg`
+            : '';
+        kpiEl.innerHTML = `
+          <div class="kpi-tile">
+            <span class="kpi-label">${esc(uiStrings.metrics.steps)}</span>
+            <strong class="numbers kpi-value">${s.avg_daily_steps != null ? Number(s.avg_daily_steps).toLocaleString() : '—'}</strong>
+            <span class="kpi-sub">${esc(uiStrings.goalPrefix)} ${Number(targets.daily_steps || 8000).toLocaleString()}</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">${esc(uiStrings.labels.rhrHrv)}</span>
+            <strong class="numbers kpi-value">${s.avg_resting_hr ?? '—'} <small>bpm</small> · ${s.latest_hrv_rmssd_ms ?? s.avg_hrv_rmssd_ms ?? '—'} <small>ms</small></strong>
+            <span class="kpi-sub">${esc(uiStrings.labels.rmssdAvgPrefix)} ${s.avg_hrv_rmssd_ms ?? '—'} ms</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">${esc(uiStrings.metrics.sleep)}</span>
+            <strong class="numbers kpi-value">${fmtMin(s.avg_sleep_minutes)}</strong>
+            <span class="kpi-sub">${esc(uiStrings.goalPrefix)} ${fmtMin(targets.sleep_minutes || 450)}</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">${esc(uiStrings.labels.weight)} / ${esc(uiStrings.labels.bodyFat)}</span>
+            <strong class="numbers kpi-value">${s.latest_weight_kg ?? '—'} <small>kg</small> · ${s.latest_body_fat_percent ?? '—'}<small>%</small></strong>
+            <span class="kpi-sub">${esc(wDelta)}</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">${esc(uiStrings.labels.spo2Stress)}</span>
+            <strong class="numbers kpi-value">${s.avg_spo2 ?? '—'}<small>%</small> · ${s.avg_stress ?? '—'}</strong>
+            <span class="kpi-sub">${uiStrings.isZh ? `${esc(uiStrings.labels.activeKcalDay)} ${s.avg_active_kcal ?? '—'} ${esc(uiStrings.labels.kcalUnit)}` : `${s.avg_active_kcal ?? '—'} active kcal/d`}</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">${uiStrings.isZh ? '训练次数' : 'Workouts'}</span>
+            <strong class="numbers kpi-value">${s.workout_count ?? 0}</strong>
+            <span class="kpi-sub">${uiStrings.isZh ? `${esc(uiStrings.labels.totalPrefix)} ${Math.round(s.workout_minutes_total || 0)} ${esc(uiStrings.labels.minUnit)}` : `${Math.round(s.workout_minutes_total || 0)} min total`}</span>
+          </div>
+        `;
+      }
+
+      const chartEl = $('[data-overview-chart]');
+      if (!chartEl) return;
+      const series = getSlicedSeries(snapshot?.overview?.series ?? []);
+      const focus = snapshot?.state?.focus_metric || 'steps';
+      const fieldMap = {
+        steps: {
+          key: 'steps_avg',
+          altKey: 'steps_total',
+          unit: '',
+          goal: targets.daily_steps,
+        },
+        resting_hr: {
+          key: 'resting_hr_avg',
+          unit: 'bpm',
+          goal: targets.resting_hr_max,
+        },
+        hrv: { key: 'hrv_rmssd_ms_avg', unit: 'ms', goal: null },
+        sleep: {
+          key: 'sleep_minutes_avg',
+          unit: 'min',
+          goal: targets.sleep_minutes,
+        },
+        weight: { key: 'weight_kg_avg', unit: 'kg', goal: targets.weight_kg },
+        body_fat: {
+          key: 'body_fat_percent_avg',
+          unit: '%',
+          goal: targets.body_fat_percent,
+        },
+        active_kcal: { key: 'active_kcal_avg', unit: 'kcal', goal: null },
+      };
+      const cfg = fieldMap[focus] ?? fieldMap.steps;
+      const pts = series
+        .map(row => ({
+          period: row.period,
+          val: row[cfg.key] ?? (cfg.altKey ? row[cfg.altKey] : null),
+        }))
+        .filter(p => p.val != null);
+
+      if (pts.length === 0) {
+        chartEl.innerHTML = `<p class="muted-empty">${esc(uiStrings.labels.noData)}</p>`;
+        return;
+      }
+
+      const vals = pts.map(p => Number(p.val));
+      if (cfg.goal != null) vals.push(Number(cfg.goal));
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const pad = (maxV - minV) * 0.16 || 1;
+      const lo = focus === 'steps' || focus === 'active_kcal' ? 0 : minV - pad;
+      const hi = maxV + pad;
+      const W = 860;
+      const H = 220;
+      const L = 48;
+      const R = 20;
+      const T = 18;
+      const B = 32;
+      const plotW = W - L - R;
+      const plotH = H - T - B;
+      const xAt = i =>
+        L + (pts.length === 1 ? plotW / 2 : (i / (pts.length - 1)) * plotW);
+      const yAt = v => T + plotH - ((v - lo) / (hi - lo || 1)) * plotH;
+
+      const goalSvg =
+        cfg.goal != null
+          ? `<line x1="${L}" y1="${yAt(cfg.goal).toFixed(1)}" x2="${W - R}" y2="${yAt(cfg.goal).toFixed(1)}" class="svg-goal-line" stroke-dasharray="5 4" />
+             <text x="${W - R - 4}" y="${(yAt(cfg.goal) - 6).toFixed(1)}" text-anchor="end" class="svg-goal-text">${esc(uiStrings.goalPrefix)} ${cfg.goal} ${cfg.unit}</text>`
+          : '';
+
+      if (focus === 'steps' || focus === 'active_kcal') {
+        const barW = Math.max(10, Math.min(36, (plotW / pts.length) * 0.62));
+        const xPad = barW / 2 + 6;
+        const innerW = Math.max(1, plotW - xPad * 2);
+        const xBar = i =>
+          L +
+          xPad +
+          (pts.length === 1 ? innerW / 2 : (i / (pts.length - 1)) * innerW);
+        const bars = pts
+          .map((p, i) => {
+            const cx = xBar(i);
+            const x = cx - barW / 2;
+            const y = yAt(p.val);
+            const h = Math.max(2, T + plotH - y);
+            const hit = cfg.goal ? p.val >= cfg.goal : true;
+            return `<g>
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="5" class="${hit ? 'svg-bar-strong' : 'svg-bar-soft'}">
+                <title>${esc(p.period)}: ${p.val} ${cfg.unit}</title>
+              </rect>
+              ${i % Math.ceil(pts.length / 7) === 0 || i === pts.length - 1 ? `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" class="svg-axis-text">${esc(p.period.slice(5))}</text>` : ''}
+            </g>`;
+          })
+          .join('');
+        chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="vb-svg" role="img" aria-label="${esc(uiStrings.metrics[focus])}">
+          <text x="${L - 6}" y="${T + 8}" text-anchor="end" class="svg-axis-text">${Math.round(hi)}</text>
+          <text x="${L - 6}" y="${T + plotH}" text-anchor="end" class="svg-axis-text">${Math.round(lo)}</text>
+          ${bars}
+          ${goalSvg}
+        </svg>`;
+      } else {
+        const poly = pts
+          .map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.val).toFixed(1)}`)
+          .join(' ');
+        const area = `${xAt(0).toFixed(1)},${T + plotH} ${poly} ${xAt(pts.length - 1).toFixed(1)},${T + plotH}`;
+        const dots = pts
+          .map(
+            (p, i) => `<g>
+              <circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.val).toFixed(1)}" r="4.2" class="svg-dot">
+                <title>${esc(p.period)}: ${p.val} ${cfg.unit}</title>
+              </circle>
+              ${i % Math.ceil(pts.length / 7) === 0 || i === pts.length - 1 ? `<text x="${xAt(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="svg-axis-text">${esc(p.period.slice(5))}</text>` : ''}
+            </g>`
+          )
+          .join('');
+        chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="vb-svg" role="img" aria-label="${esc(uiStrings.metrics[focus])}">
+          <text x="${L - 6}" y="${T + 8}" text-anchor="end" class="svg-axis-text">${hi.toFixed(1)}</text>
+          <text x="${L - 6}" y="${T + plotH}" text-anchor="end" class="svg-axis-text">${lo.toFixed(1)}</text>
+          <polygon points="${area}" class="svg-area" />
+          <polyline points="${poly}" fill="none" class="svg-line" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+          ${goalSvg}
+        </svg>`;
+      }
+    }
+
+    function renderIntraday() {
+      const box = $('[data-intraday-chart]');
+      if (!box) return;
+      const intr = snapshot?.intraday;
+      if (
+        !intr ||
+        !intr.found ||
+        !Array.isArray(intr.points) ||
+        intr.points.length === 0
+      ) {
+        box.innerHTML = `<p class="muted-empty">${esc(intr?.meta?.hint || uiStrings.labels.noData)}</p>`;
+        return;
+      }
+      const isSteps = intr.metric === 'steps';
+      const pts = intr.points.map(p =>
+        Array.isArray(p)
+          ? {
+              minOff: p[0],
+              val: p[1],
+              min: p[1],
+              max: p[1],
+              label: `${String(Math.floor(p[0] / 60)).padStart(2, '0')}:${String(p[0] % 60).padStart(2, '0')}`,
+            }
+          : {
+              minOff: p.minute_offset,
+              val: isSteps ? p.sum : p.avg,
+              min: isSteps ? 0 : (p.min ?? p.avg),
+              max: isSteps ? p.sum : (p.max ?? p.avg),
+              label: p.t,
+            }
+      );
+      const lo = isSteps ? 0 : Math.min(...pts.map(p => p.min)) - 3;
+      const hi = Math.max(...pts.map(p => p.max)) + 3;
+      const W = 860;
+      const H = 195;
+      const L = 44;
+      const R = 16;
+      const T = 14;
+      const B = 28;
+      const plotW = W - L - R;
+      const plotH = H - T - B;
+      const xAt = m => L + (Math.min(1440, Math.max(0, m)) / 1440) * plotW;
+      const yAt = v => T + plotH - ((v - lo) / (hi - lo || 1)) * plotH;
+
+      const ticks = [0, 360, 720, 1080, 1440]
+        .map(
+          m =>
+            `<text x="${xAt(m).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="svg-axis-text">${String(m / 60).padStart(2, '0')}:00</text>`
+        )
+        .join('');
+
+      const sum = intr.summary ?? {};
+      const metricText =
+        uiStrings.intradayLabels?.[intr.metric] ||
+        String(intr.metric || '').toUpperCase();
+      const headerMeta = `<div class="intr-summary-strip numbers">
+        <span>${esc(intr.date)} · ${esc(metricText)} (${esc(intr.resolution)})</span>
+        <span>${esc(uiStrings.labels.avgLabel)} <strong>${sum.avg ?? '—'}</strong> ${esc(intr.unit)}</span>
+        <span>${esc(uiStrings.labels.minLabel)} <strong>${sum.min ?? '—'}</strong> · ${esc(uiStrings.labels.maxLabel)} <strong>${sum.max ?? '—'}</strong></span>
+        ${sum.total != null ? `<span>${esc(uiStrings.labels.totalPrefix)} <strong>${Number(sum.total).toLocaleString()}</strong></span>` : ''}
+      </div>`;
+
+      if (isSteps) {
+        const bw = Math.max(3, (plotW / 96) * 0.72);
+        const bars = pts
+          .map(
+            p =>
+              `<rect x="${(xAt(p.minOff) - bw / 2).toFixed(1)}" y="${yAt(p.val).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5, T + plotH - yAt(p.val)).toFixed(1)}" rx="2" class="svg-bar-strong"><title>${esc(p.label)}: ${p.val}</title></rect>`
+          )
+          .join('');
+        box.innerHTML = `${headerMeta}<svg viewBox="0 0 ${W} ${H}" class="vb-svg">${bars}${ticks}</svg>`;
+      } else {
+        const upper = pts.map(
+          p => `${xAt(p.minOff).toFixed(1)},${yAt(p.max).toFixed(1)}`
+        );
+        const lower = [...pts]
+          .reverse()
+          .map(p => `${xAt(p.minOff).toFixed(1)},${yAt(p.min).toFixed(1)}`);
+        const line = pts
+          .map(p => `${xAt(p.minOff).toFixed(1)},${yAt(p.val).toFixed(1)}`)
+          .join(' ');
+        box.innerHTML = `${headerMeta}<svg viewBox="0 0 ${W} ${H}" class="vb-svg">
+          <text x="${L - 6}" y="${T + 8}" text-anchor="end" class="svg-axis-text">${Math.round(hi)}</text>
+          <text x="${L - 6}" y="${T + plotH}" text-anchor="end" class="svg-axis-text">${Math.round(lo)}</text>
+          <polygon points="${[...upper, ...lower].join(' ')}" class="svg-area" />
+          <polyline points="${line}" fill="none" class="svg-line" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          ${ticks}
+        </svg>`;
+      }
+    }
+
+    function renderSleep() {
+      const chartBox = $('[data-sleep-chart]');
+      const detailBox = $('[data-sleep-detail]');
+      if (!chartBox || !detailBox) return;
+      const sessions = getSlicedSeries(
+        (snapshot?.sleep?.sessions ?? []).filter(s => !s.is_nap)
+      );
+      if (sessions.length === 0) {
+        const rollup = snapshot?.sleep?.series ?? [];
+        if (rollup.length > 0) {
+          chartBox.innerHTML = `<p class="muted-empty">${uiStrings.isZh ? '长周期按周/月汇总：平均主睡眠 ' : 'Aggregated period avg main sleep: '}${fmtMin(snapshot?.sleep?.summary?.avg_total_sleep_minutes)}</p>`;
+        } else {
+          chartBox.innerHTML = `<p class="muted-empty">${esc(uiStrings.labels.noData)}</p>`;
+        }
+        detailBox.innerHTML = '';
+        return;
+      }
+
+      if (selectedSleepIdx < 0 || selectedSleepIdx >= sessions.length) {
+        selectedSleepIdx = sessions.length - 1;
+      }
+
+      const maxM = Math.max(
+        540,
+        ...sessions.map(
+          s => (s.total_sleep_minutes || 0) + (s.awake_minutes || 0)
+        )
+      );
+      const W = 860;
+      const H = 185;
+      const L = 44;
+      const R = 16;
+      const T = 12;
+      const B = 28;
+      const plotW = W - L - R;
+      const plotH = H - T - B;
+      const bw = Math.max(12, Math.min(38, (plotW / sessions.length) * 0.62));
+      const xPad = bw / 2 + 6;
+      const innerW = Math.max(1, plotW - xPad * 2);
+      const xAt = i =>
+        L +
+        xPad +
+        (sessions.length === 1
+          ? innerW / 2
+          : (i / (sessions.length - 1)) * innerW);
+
+      const bars = sessions
+        .map((s, i) => {
+          const cx = xAt(i) - bw / 2;
+          let curY = T + plotH;
+          const parts = [
+            ['deep', s.deep_minutes || 0, 'stage-deep'],
+            ['light', s.light_minutes || 0, 'stage-light'],
+            ['rem', s.rem_minutes || 0, 'stage-rem'],
+            ['awake', s.awake_minutes || 0, 'stage-awake'],
+          ];
+          const rects = parts
+            .map(([, mins, cls]) => {
+              const h = (mins / maxM) * plotH;
+              curY -= h;
+              return h > 0
+                ? `<rect x="${cx.toFixed(1)}" y="${curY.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" class="${cls}" />`
+                : '';
+            })
+            .join('');
+          const active = i === selectedSleepIdx;
+          return `<g class="sleep-bar-group" data-sleep-idx="${i}">
+            ${active ? `<rect x="${(cx - 4).toFixed(1)}" y="${T}" width="${(bw + 8).toFixed(1)}" height="${plotH}" rx="6" class="sleep-active-halo" />` : ''}
+            ${rects}
+            ${i % Math.ceil(sessions.length / 7) === 0 || i === sessions.length - 1 ? `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="svg-axis-text">${esc(s.local_date.slice(5))}</text>` : ''}
+          </g>`;
+        })
+        .join('');
+
+      chartBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="vb-svg">${bars}</svg>`;
+      for (const g of chartBox.querySelectorAll('[data-sleep-idx]')) {
+        g.addEventListener('click', () => {
+          selectedSleepIdx = Number(g.dataset.sleepIdx);
+          renderSleep();
+        });
+      }
+
+      const sel = sessions[selectedSleepIdx];
+      const stages = Array.isArray(sel.stages) ? sel.stages : [];
+      const validStages = new Set(['deep', 'light', 'rem', 'awake']);
+      const stageStrip =
+        stages.length > 0
+          ? `<div class="hypno-strip">${stages
+              .map(st => {
+                const rawDur =
+                  st.minutes ||
+                  Math.round(
+                    (Date.parse(st.end) - Date.parse(st.start)) / 60000
+                  ) ||
+                  20;
+                const safeDur = Math.max(1, Math.round(Number(rawDur) || 1));
+                const stageKey = validStages.has(String(st.stage))
+                  ? String(st.stage)
+                  : 'light';
+                return `<span class="hypno-seg stage-${stageKey}" style="flex:${safeDur}" title="${esc(stageKey)}: ${safeDur} ${esc(uiStrings.labels.minUnit)}"></span>`;
+              })
+              .join('')}</div>`
+          : '';
+
+      detailBox.innerHTML = `
+        <div class="hypno-meta numbers">
+          <strong>${esc(sel.local_date)} · ${fmtMin(sel.total_sleep_minutes)}</strong>
+          <span>${esc(uiStrings.labels.deep)} ${sel.deep_minutes ?? 0}m · ${esc(uiStrings.labels.light)} ${sel.light_minutes ?? 0}m · REM ${sel.rem_minutes ?? 0}m · ${esc(uiStrings.labels.awake)} ${sel.awake_minutes ?? 0}m</span>
+          ${sel.sleep_hr_avg ? `<span>${esc(uiStrings.labels.sleepHr)} ${sel.sleep_hr_avg} bpm</span>` : ''}
+          ${sel.score ? `<span class="badge badge-good">${esc(uiStrings.labels.score)} ${sel.score}</span>` : ''}
+        </div>
+        ${stageStrip}
+      `;
+    }
+
+    function renderBody() {
+      const box = $('[data-body-chart]');
+      const badge = $('[data-body-summary-badge]');
+      if (!box) return;
+      const sum = snapshot?.body_composition?.summary ?? {};
+      if (badge) {
+        badge.textContent =
+          sum.latest_weight_kg != null
+            ? `${sum.latest_weight_kg} kg · ${sum.latest_body_fat_percent ?? '—'}% (${uiStrings.labels.leanMass} ${sum.latest_lean_body_mass_kg ?? '—'} kg)`
+            : '—';
+      }
+      const rows = getSlicedSeries(
+        snapshot?.body_composition?.measurements ??
+          snapshot?.body_composition?.series ??
+          []
+      );
+      const pts = rows
+        .map(r => ({
+          d: r.local_date || r.period,
+          w: r.weight_kg ?? r.weight_kg_avg,
+          f: r.body_fat_percent ?? r.body_fat_percent_avg,
+          waist: r.calibration_waist_cm,
+        }))
+        .filter(p => p.w != null);
+
+      if (pts.length === 0) {
+        box.innerHTML = `<p class="muted-empty">${esc(uiStrings.labels.noData)}</p>`;
+        return;
+      }
+
+      const ws = pts.map(p => Number(p.w));
+      const minW = Math.min(...ws) - 0.4;
+      const maxW = Math.max(...ws) + 0.4;
+      const W = 860;
+      const H = 175;
+      const L = 48;
+      const R = 20;
+      const T = 14;
+      const B = 28;
+      const plotW = W - L - R;
+      const plotH = H - T - B;
+      const xAt = i =>
+        L + (pts.length === 1 ? plotW / 2 : (i / (pts.length - 1)) * plotW);
+      const yAt = v => T + plotH - ((v - minW) / (maxW - minW || 1)) * plotH;
+
+      const poly = pts
+        .map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.w).toFixed(1)}`)
+        .join(' ');
+      const dots = pts
+        .map(
+          (p, i) => `<g>
+            <circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.w).toFixed(1)}" r="4" class="svg-dot">
+              <title>${esc(p.d)}: ${p.w} kg (${p.f ?? '—'}%)</title>
+            </circle>
+            ${i % Math.ceil(pts.length / 7) === 0 || i === pts.length - 1 ? `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="svg-axis-text">${esc(p.d.slice(5))}</text>` : ''}
+          </g>`
+        )
+        .join('');
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="vb-svg">
+        <text x="${L - 6}" y="${T + 8}" text-anchor="end" class="svg-axis-text">${maxW.toFixed(1)}</text>
+        <text x="${L - 6}" y="${T + plotH}" text-anchor="end" class="svg-axis-text">${minW.toFixed(1)}</text>
+        <polyline points="${poly}" fill="none" class="svg-line" stroke-width="2.5" />
+        ${dots}
+      </svg>`;
+    }
+
+    async function renderWorkoutDetail(wk) {
+      const box = $('[data-workout-detail]');
+      if (!box || !wk) return;
+      const zones = wk.hr_zones_minutes || {};
+      const zEntries = [
+        ['Z1', zones.z1_warmup || 0, 'z-1'],
+        ['Z2', zones.z2_fat_burn || 0, 'z-2'],
+        ['Z3', zones.z3_aerobic || 0, 'z-3'],
+        ['Z4', zones.z4_threshold || 0, 'z-4'],
+        ['Z5', zones.z5_max || 0, 'z-5'],
+      ];
+      const zSum = zEntries.reduce((a, [, v]) => a + Number(v), 0);
+      const zoneHtml =
+        zSum > 0
+          ? `<div class="hr-zone-bar">${zEntries
+              .filter(([, v]) => Number(v) > 0)
+              .map(([lbl, v, cls]) => {
+                const safeV = Math.max(0.1, Number(v) || 0.1);
+                return `<span class="hz-seg ${cls}" style="flex:${safeV}" title="${lbl}: ${safeV} ${esc(uiStrings.labels.minUnit)}">${lbl} ${safeV}m</span>`;
+              })
+              .join('')}</div>`
+          : '';
+
+      const splitsHtml = Array.isArray(wk.km_splits)
+        ? `<div class="wk-sublist numbers">${wk.km_splits
+            .map(
+              sp =>
+                `<div class="wk-subrow"><span>KM ${sp.km}</span><span>${fmtPace(sp.pace_sec_per_km)}</span><span>${sp.avg_hr ?? '—'} bpm</span></div>`
+            )
+            .join('')}</div>`
+        : '';
+
+      const strengthHtml = Array.isArray(wk.strength_exercises)
+        ? `<div class="wk-sublist">${wk.strength_exercises
+            .map(
+              ex =>
+                `<div class="wk-subrow"><strong>${esc(ex.name)}</strong><span class="numbers">${esc(ex.summary || `${ex.sets || ''} ${uiStrings.labels.setsUnit}`)}</span></div>`
+            )
+            .join('')}</div>`
+        : '';
+
+      box.innerHTML = `
+        <div class="wk-detail-head">
+          <h4>${esc(wk.title || wk.category)}</h4>
+          <span class="badge badge-neutral">${esc(wk.data_origin || wk.local_date)}</span>
+        </div>
+        <div class="wk-metrics-strip numbers">
+          <span>${wk.duration_minutes ?? '—'} ${esc(uiStrings.labels.minUnit)}</span>
+          <span>${wk.active_calories_kcal ?? '—'} ${esc(uiStrings.labels.kcalUnit)}</span>
+          ${wk.distance_meters ? `<span>${(wk.distance_meters / 1000).toFixed(2)} km</span>` : ''}
+          ${wk.avg_heart_rate ? `<span>${esc(uiStrings.labels.avgLabel)} ${wk.avg_heart_rate} / ${esc(uiStrings.labels.peakLabel)} ${wk.max_heart_rate ?? '—'} bpm</span>` : ''}
+        </div>
+        ${zoneHtml}
+        <div class="wk-curve-slot" data-wk-curve>${esc(uiStrings.labels.workoutSeriesLoading)}</div>
+        ${splitsHtml}
+        ${strengthHtml}
+      `;
+
+      const curveSlot = box.querySelector('[data-wk-curve]');
+      if (!curveSlot) return;
+      let series = null;
+      if (mode === 'demo') {
+        series = demoBundle.workoutSeriesByKey[wk.record_key] ?? null;
+      } else if (wk.record_key) {
+        try {
+          const res = await apiFetch(
+            `/v1/dashboard/workouts/${encodeURIComponent(wk.record_key)}/series?max_points=180`
+          );
+          series = res.data;
+        } catch {}
+      }
+      if (
+        !series ||
+        !series.found ||
+        !Array.isArray(series.hr) ||
+        series.hr.length < 2
+      ) {
+        curveSlot.innerHTML = `<span class="muted-meta">${esc(uiStrings.labels.workoutNoSeries)}</span>`;
+        return;
+      }
+      const hrs = series.hr.filter(x => x != null);
+      const lo = Math.min(...hrs) - 4;
+      const hi = Math.max(...hrs) + 4;
+      const W = 440;
+      const H = 105;
+      const pts = series.hr
+        .map((v, i) => {
+          const val = v ?? hrs[0];
+          const x = 8 + (i / (series.hr.length - 1)) * (W - 16);
+          const y = H - 10 - ((val - lo) / (hi - lo || 1)) * (H - 20);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        })
+        .join(' ');
+      curveSlot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="vb-svg"><polyline points="${pts}" fill="none" class="svg-line" stroke-width="2.2" /></svg>`;
+    }
+
+    function renderWorkouts() {
+      const listEl = $('[data-workouts-list]');
+      const sumEl = $('[data-workouts-summary]');
+      const detailBox = $('[data-workout-detail]');
+      if (!listEl) return;
+      const sum = snapshot?.workouts?.summary ?? {};
+      if (sumEl) {
+        sumEl.textContent = `${sum.session_count ?? 0} ${uiStrings.labels.sessionsUnit} · ${Math.round(sum.total_duration_minutes || 0)} ${uiStrings.labels.minUnit} · ${Math.round(sum.total_calories_kcal || 0)} ${uiStrings.labels.kcalUnit}`;
+      }
+      const items = snapshot?.workouts?.workouts ?? [];
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="muted-empty">${esc(uiStrings.labels.noData)}</p>`;
+        if (detailBox) detailBox.innerHTML = '';
+        return;
+      }
+      if (
+        !selectedWorkoutKey ||
+        !items.some(w => w.record_key === selectedWorkoutKey)
+      ) {
+        selectedWorkoutKey = items[0].record_key;
+      }
+      listEl.innerHTML = items
+        .map(
+          w => `
+        <button type="button" class="wk-item-btn" data-wk-key="${esc(w.record_key)}" aria-pressed="${w.record_key === selectedWorkoutKey}">
+          <div>
+            <strong>${esc(w.title || w.category)}</strong>
+            <span class="wk-item-sub">${esc(w.local_date)} · ${w.duration_minutes ?? '—'} ${esc(uiStrings.labels.minUnit)}</span>
+          </div>
+          <span class="numbers badge badge-neutral">${w.avg_heart_rate ? `${w.avg_heart_rate} bpm` : `${w.active_calories_kcal ?? 0} kcal`}</span>
+        </button>
+      `
+        )
+        .join('');
+
+      for (const b of listEl.querySelectorAll('[data-wk-key]')) {
+        b.addEventListener('click', () => {
+          selectedWorkoutKey = b.dataset.wkKey;
+          renderWorkouts();
+        });
+      }
+      const activeWk =
+        items.find(w => w.record_key === selectedWorkoutKey) || items[0];
+      renderWorkoutDetail(activeWk);
+    }
+
+    function renderDevicesAndEvents() {
+      const devBox = $('[data-devices-list]');
+      const evtBox = $('[data-events-list]');
+      const curEl = $('[data-events-cursor]');
+
+      if (devBox) {
+        const devs = snapshot?.devices?.devices ?? [];
+        devBox.innerHTML =
+          devs.length === 0
+            ? `<p class="muted-empty">${esc(uiStrings.labels.noData)}</p>`
+            : devs
+                .map(
+                  d => `
+              <div class="snap-row">
+                <div>
+                  <strong>${esc(d.name || d.type)}</strong>
+                  <span class="snap-sub"><code>${esc(d.device_key)}</code></span>
+                </div>
+                <span class="numbers badge badge-good">
+                  ${d.battery_percent != null ? `${uiStrings.labels.battery} ${d.battery_percent}%` : esc(uiStrings.labels.passiveBle)}
+                </span>
+              </div>
+            `
+                )
+                .join('');
+      }
+
+      if (curEl) {
+        curEl.textContent = `${uiStrings.labels.cursor}: ${snapshot?.events?.next_cursor ?? '—'}`;
+      }
+      if (evtBox) {
+        const evts = snapshot?.events?.events ?? [];
+        evtBox.innerHTML =
+          evts.length === 0
+            ? `<p class="muted-empty">${esc(uiStrings.labels.noData)}</p>`
+            : evts
+                .map(
+                  ev => `
+              <div class="snap-row">
+                <div>
+                  <strong><code>${esc(ev.event_type)}</code></strong>
+                  <span class="snap-sub">${esc(ev.device?.name || ev.local_date)} · ${esc((ev.occurred_at || '').slice(11, 16))}</span>
+                </div>
+                <code class="snap-payload">${esc(JSON.stringify(ev.payload || {}))}</code>
+              </div>
+            `
+                )
+                .join('');
+      }
+    }
+
+    function renderKeysPanel() {
+      const qBox = $('[data-quota-box]');
+      const listEl = $('[data-tokens-list]');
+      const acc = snapshot?.account ?? {};
+      if (qBox) {
+        const recPct = Math.min(
+          100,
+          ((acc.active_record_count || 0) /
+            (acc.max_records_per_account || 50000)) *
+            100
+        ).toFixed(1);
+        const mbUsed = ((acc.storage_bytes_used || 0) / 1048576).toFixed(2);
+        const mbMax = (
+          (acc.max_storage_bytes_per_account || 20971520) / 1048576
+        ).toFixed(0);
+        const sep = uiStrings.isZh ? '：' : ': ';
+        qBox.innerHTML = `
+          <div class="quota-stats numbers">
+            <span>${esc(uiStrings.labels.quotaRecords)}${sep}<strong>${acc.active_record_count ?? 0}</strong> / ${acc.max_records_per_account ?? 50000} (${recPct}%)</span>
+            <span>${esc(uiStrings.labels.quotaStorage)}${sep}<strong>${mbUsed} MiB</strong> / ${mbMax} MiB</span>
+            <span>${esc(uiStrings.labels.quotaRetention)}${sep}<strong>${acc.retention_days ?? 30}${esc(uiStrings.labels.quotaLive)}</strong> / <strong>${acc.backfill_retention_days ?? 7}${esc(uiStrings.labels.quotaBackfill)}</strong></span>
+          </div>
+        `;
+      }
+      if (!listEl) return;
+      listEl.innerHTML = tokens
+        .map(
+          t => `
+        <div class="token-row">
+          <div>
+            <strong>${esc(t.label)}</strong>
+            <div class="token-sub">
+              <code>${esc(t.token_prefix)}…</code>
+              <span class="badge ${t.can_write_dashboard ? 'badge-info' : 'badge-neutral'}">
+                ${esc(t.can_write_dashboard ? uiStrings.labels.dashWriteBadge : uiStrings.labels.readOnlyBadge)}
+              </span>
+            </div>
+          </div>
+          <div class="token-actions">
+            <button type="button" class="button secondary compact-btn" data-tok-toggle="${t.id}" data-next="${!t.can_write_dashboard}">
+              ${esc(t.can_write_dashboard ? uiStrings.labels.disableDashWrite : uiStrings.labels.enableDashWrite)}
+            </button>
+            <button type="button" class="button secondary compact-btn" data-tok-revoke="${t.id}">
+              ${esc(uiStrings.labels.revoke)}
+            </button>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+
+      for (const btn of listEl.querySelectorAll('[data-tok-toggle]')) {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.tokToggle);
+          const next = btn.dataset.next === 'true';
+          if (mode !== 'account') {
+            tokens = tokens.map(t =>
+              t.id === id ? { ...t, can_write_dashboard: next } : t
+            );
+            renderKeysPanel();
+            return;
+          }
+          try {
+            const { data } = await apiFetch(`/v1/mcp/tokens/${id}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ can_write_dashboard: next }),
+            });
+            tokens = tokens.map(t => (t.id === id ? data : t));
+            renderKeysPanel();
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        });
+      }
+
+      for (const btn of listEl.querySelectorAll('[data-tok-revoke]')) {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.tokRevoke);
+          if (mode !== 'account') {
+            tokens = tokens.filter(t => t.id !== id);
+            renderKeysPanel();
+            return;
+          }
+          try {
+            await apiFetch(`/v1/mcp/tokens/${id}`, { method: 'DELETE' });
+            tokens = tokens.filter(t => t.id !== id);
+            renderKeysPanel();
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        });
+      }
+    }
+
+    function renderAll() {
+      renderStatusAndHeader();
+      renderPins();
+      renderOverview();
+      renderIntraday();
+      renderSleep();
+      renderBody();
+      renderWorkouts();
+      renderDevicesAndEvents();
+      renderKeysPanel();
+    }
+
+    // Restore tab session if user refreshed page
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+      if (
+        saved &&
+        saved.bearerToken &&
+        (saved.mode === 'apikey' || saved.mode === 'account')
+      ) {
+        mode = saved.mode;
+        serverUrl = saved.serverUrl || uiStrings.defaultApiBase;
+        bearerToken = saved.bearerToken;
+        refreshToken = saved.refreshToken || '';
+        setModeTabUI(mode);
+        loadLiveSnapshot().catch(() => {
+          mode = 'demo';
+          setModeTabUI('demo');
+          renderAll();
+        });
+      } else {
+        renderAll();
+      }
+    } catch {
+      renderAll();
+    }
+  }
+</script>
