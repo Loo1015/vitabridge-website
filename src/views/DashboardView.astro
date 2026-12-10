@@ -955,7 +955,8 @@ const uiStrings = {
 
     $('[data-conn-panel="apikey"]')?.addEventListener('submit', async e => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget);
+      const form = e.currentTarget;
+      const fd = new FormData(form);
       serverUrl = String(fd.get('server') || uiStrings.defaultApiBase)
         .trim()
         .replace(/\/+$/, '');
@@ -965,7 +966,8 @@ const uiStrings = {
         mode = 'apikey';
         await loadLiveSnapshot();
         saveSession();
-        e.currentTarget.hidden = true;
+        setModeTabUI('apikey');
+        if (form) form.hidden = true;
         showToast(
           uiStrings.isZh
             ? '已连接实时服务端节点'
@@ -974,13 +976,15 @@ const uiStrings = {
       } catch (err) {
         mode = 'demo';
         bearerToken = '';
+        saveSession();
         showToast(`${uiStrings.labels.authError}${err.message}`, true);
       }
     });
 
     $('[data-conn-panel="account"]')?.addEventListener('submit', async e => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget);
+      const form = e.currentTarget;
+      const fd = new FormData(form);
       serverUrl = String(fd.get('server') || uiStrings.defaultApiBase)
         .trim()
         .replace(/\/+$/, '');
@@ -1016,7 +1020,8 @@ const uiStrings = {
         refreshToken = body.refresh_token || '';
         await loadLiveSnapshot();
         saveSession();
-        e.currentTarget.hidden = true;
+        setModeTabUI('account');
+        if (form) form.hidden = true;
         showToast(
           uiStrings.isZh
             ? '已登录云账号控制台'
@@ -1026,6 +1031,7 @@ const uiStrings = {
         mode = 'demo';
         bearerToken = '';
         refreshToken = '';
+        saveSession();
         showToast(`${uiStrings.labels.authError}${err.message}`, true);
       }
     });
@@ -1272,7 +1278,8 @@ const uiStrings = {
     // API Key Create / Toggle / Revoke & Clear Cache
     $('[data-key-create-form]')?.addEventListener('submit', async e => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget);
+      const form = e.currentTarget;
+      const fd = new FormData(form);
       const label = String(fd.get('label') || 'Agent').trim();
       const canWrite = fd.get('can_write_dashboard') === 'on';
       if (mode !== 'account') {
@@ -1288,7 +1295,7 @@ const uiStrings = {
         tokens = [created, ...tokens];
         renderNewKeyReveal(fakeRaw, label, canWrite);
         renderKeysPanel();
-        e.currentTarget.reset();
+        form?.reset();
         return;
       }
       try {
@@ -1313,7 +1320,7 @@ const uiStrings = {
           data.can_write_dashboard
         );
         renderKeysPanel();
-        e.currentTarget.reset();
+        form?.reset();
       } catch (err) {
         showToast(err.message, true);
       }
