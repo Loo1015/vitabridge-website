@@ -1,7 +1,7 @@
 ---
 title: 'Account and data deletion'
 description: 'Clear public cloud records, delete your account and manage copies elsewhere.'
-draft_review: true
+draft_review: false
 ---
 
 ## In the app
@@ -12,7 +12,7 @@ draft_review: true
 
 ## Request by email
 
-If you cannot sign in, email **[TODO: maintainer to add the deletion request inbox]** with your request, preferably from the address registered to your account. The maintainer will verify ownership before acting. Keep passwords, verification codes, recovery codes, API keys and health records out of the message.
+If you cannot sign in, email [haonanl409@gmail.com](mailto:haonanl409@gmail.com) with your request, preferably from the address registered to your account. The maintainer will verify ownership before acting. Keep passwords, verification codes, recovery codes, API keys and health records out of the message.
 
 If your request concerns a device diagnostic report, include its report ID if available. The maintainer will determine whether additional verification is needed.
 

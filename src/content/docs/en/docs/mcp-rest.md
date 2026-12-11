@@ -24,6 +24,13 @@ description: 'Connect AI assistants with scoped keys, control your Web Dashboard
 - Programmable Dashboard base URL: `https://api.vitabridge.org/v1/dashboard`
 - Live self-describing server guide: [Live REST guide, parameters and examples](https://api.vitabridge.org/v1/health/guide)
 
+### Try without installing: Public Read-Only Demo Key
+
+Want to test all 9 MCP tools in Claude, Cursor, OpenClaw, or Hermes before installing the Android app? Open the [live server guide](https://api.vitabridge.org/v1/health/guide) (or `?format=json`) to copy the public node’s read-only `vb_mcp_demo_*` key and ready-to-paste MCP client snippet:
+
+- **Isolated & zero-PII**: Demo requests hit a dedicated daily-refreshed in-memory synthetic dataset (sleep stages, smart-scale body composition, workouts, and intraday series) with zero access to real user accounts, protected by separate per-IP and global rate limits.
+- **Strictly read-only**: Every ingest, account, and dashboard write endpoint returns `403`. When ready to connect your own wearable or scale, grab the APK on the [Download page](/en/download/) or on [GitHub](https://github.com/Loo1015/VitaBridge).
+
 ### MCP client JSON (`claude_desktop_config.json` / Cursor / Claude Code)
 
 ```json

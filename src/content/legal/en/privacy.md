@@ -1,7 +1,7 @@
 ---
 title: 'Privacy policy'
 description: 'How the VitaBridge app, optional cloud service, and website handle data.'
-draft_review: true
+draft_review: false
 ---
 
 ## Local records and permissions
@@ -33,4 +33,4 @@ Starting with the second public beta, released on December 8, 2026, you can repr
 
 Cloudflare serves the pages and download distribution. Browsing and downloading generate the requests needed to establish connections and deliver files. This site loads no third-party fonts or analytics scripts in your browser. If you follow an external link, the destination handles your requests under its own policies. Theme preference is stored in your browser.
 
-Operator and contact **[TODO: maintainer to add the operator name and privacy contact email]**.
+Operated by the VitaBridge Open-Source Project (Independent Maintainer Loo1015). Privacy contact: [haonanl409@gmail.com](mailto:haonanl409@gmail.com).

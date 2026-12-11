@@ -24,6 +24,13 @@ description: '用细粒度密钥连接个人 AI 助理、操控网页看板、�
 - 可编程看板控制基础路径：`https://api.vitabridge.org/v1/dashboard`
 - 服务端实时自描述说明：[实时 REST 说明、参数和示例](https://api.vitabridge.org/v1/health/guide)
 
+### 免安装免注册体验：公开只读 Demo Key
+
+如果你还没安装 Android App，想先在 Claude、Cursor、OpenClaw 或 Hermes 里实际测试 9 个健康查询工具的返回结构，可直接访问 [服务端实时接入说明](https://api.vitabridge.org/v1/health/guide)（或 JSON 版 `https://api.vitabridge.org/v1/health/guide?format=json`）复制公共节点发布的 `vb_mcp_demo_*` 只读体验密钥与配置片段：
+
+- **完全隔离、零隐私风险**：Demo 密钥仅查询每日按 UTC 自动刷新的纯合成只读内存样本库（含睡眠分期、体脂、训练与分钟级曲线），与真实用户数据库零接触，且自动受单 IP 与全局限流保护。
+- **严格只读**：所有数据写入、账号接口与看板修改接口均返回 `403`。体验满意后，前往 [下载页](/download/) 或 [GitHub](https://github.com/Loo1015/VitaBridge) 连接你自己的穿戴设备与体脂秤即可。
+
 ### MCP 客户端 JSON 配置（Claude Desktop / Cursor / Claude Code）
 
 ```json

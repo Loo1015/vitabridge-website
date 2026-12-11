@@ -1,7 +1,7 @@
 ---
 title: '隐私政策'
 description: '了解 VitaBridge 应用、可选云服务与本站如何处理数据。'
-draft_review: true
+draft_review: false
 ---
 
 ## 本机数据和权限
@@ -33,4 +33,4 @@ VitaBridge 在 Android 手机上连接设备、处理选定的通知并保存健
 
 本站使用 Cloudflare 提供静态网页和下载分发。浏览网页和下载会产生建立连接及交付内容所需的网络请求。本站在浏览器中不加载第三方字体或统计脚本。点击 GitHub 或其他外部链接后，目标站点按自己的规则处理请求。站点主题偏好保存在浏览器本地。
 
-运营主体与联系邮箱 **[TODO：由维护者填写运营主体及隐私联系邮箱]**。
+运营主体为 VitaBridge 开源项目（独立维护者 Loo1015），隐私联系邮箱为 [haonanl409@gmail.com](mailto:haonanl409@gmail.com)。

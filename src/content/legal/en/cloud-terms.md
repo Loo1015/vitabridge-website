@@ -1,7 +1,7 @@
 ---
 title: 'Cloud service terms'
 description: 'Terms for the public VitaBridge cloud node during beta.'
-draft_review: true
+draft_review: false
 ---
 
 ## Beta access

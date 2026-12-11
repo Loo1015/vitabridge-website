@@ -1,7 +1,7 @@
 ---
 title: '云服务条款'
 description: 'VitaBridge 公共云节点的公测使用条件。'
-draft_review: true
+draft_review: false
 ---
 
 ## 公测访问
