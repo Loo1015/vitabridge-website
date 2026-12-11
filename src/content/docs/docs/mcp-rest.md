@@ -106,14 +106,17 @@ def verify_vitabridge_webhook(secret: str, timestamp: str, raw_body: bytes, sig_
 
 ## Docker 快速自建节点（可选）
 
-如果你希望将热缓存运行在自己的 Linux 服务器上，直接用 Docker Compose 启动开源服务端，并在环境变量 `CORS_ALLOW_ORIGINS` 中保留 `https://vitabridge.org`，即可继续用官网的[数据看板](/dashboard/)直连你的私有节点：
+如果你希望将热缓存运行在自己的家庭 NAS、树莓派或 Linux VPS 上，可以直接使用 `vitabridge-server` 仓库提供的 GHCR 预构建镜像与初始化脚本（默认生成个人免邮箱匿名认证、随机 AES-256-GCM 静态加密密钥、`VB-...` 邀请码，并保留 `CORS_ALLOW_ORIGINS=https://vitabridge.org` 以继续直连官网[数据看板](/dashboard/)）：
 
 ```bash
-# 生成高熵 JWT 密钥与 32 字节 AES-256-GCM 静态加密密钥写入 .env
-python3 -c 'import secrets; print("JWT_SECRET=" + secrets.token_urlsafe(48)); print("DATA_ENCRYPTION_KEY=" + secrets.token_hex(32))' >> .env
-echo "PUBLIC_BASE_URL=https://api.yourdomain.com" >> .env
-echo "CORS_ALLOW_ORIGINS=https://vitabridge.org" >> .env
+git clone https://github.com/Loo1015/vitabridge-server.git
+cd vitabridge-server
 
-# 启动只读非 root 容器（默认监听 localhost:8000，配合 Nginx TLS 反代对外提供 HTTPS）
-docker compose up -d --build
+# 交互生成 .env（支持 Cloudflare Tunnel / Caddy / Tailscale / 宿主机 Nginx）
+./scripts/init-selfhost.sh
+
+# 例：使用内置 Caddy 自动签发 HTTPS 证书启动
+docker compose --env-file .env -f deploy/compose.selfhost.yml -f deploy/compose.caddy.yml up -d
 ```
+
+如处于内网或 NAS（无公网开放端口），可在初始化时选择 `tunnel`（Cloudflare Tunnel）或宿主机 `tailscale serve` / `tailscale funnel`。完整方案对比、备份与排障步骤见 [vitabridge-server 自托管指南](https://github.com/Loo1015/vitabridge-server/blob/main/docs/SELF_HOSTING_ZH.md)。

@@ -106,12 +106,17 @@ def verify_vitabridge_webhook(secret: str, timestamp: str, raw_body: bytes, sig_
 
 ## Self-hosting `vitabridge-server` with Docker (optional)
 
-You can run your own private node on any Linux VPS with Docker Compose while still using the official [Web Dashboard](/en/dashboard/)—just include `https://vitabridge.org` in `CORS_ALLOW_ORIGINS`:
+You can run your own private node on a home NAS, Raspberry Pi, or Linux VPS using the prebuilt multi-arch GHCR images and setup script in `vitabridge-server`. It enables personal no-mail mode (`AUTH_ALLOW_EMAIL=false`, `AUTH_ALLOW_ANONYMOUS=true`), generates random AES-256-GCM and JWT keys plus a personal `VB-...` invite code, and keeps `CORS_ALLOW_ORIGINS=https://vitabridge.org` so the official [Web Dashboard](/en/dashboard/) still connects directly to your node:
 
 ```bash
-python3 -c 'import secrets; print("JWT_SECRET=" + secrets.token_urlsafe(48)); print("DATA_ENCRYPTION_KEY=" + secrets.token_hex(32))' >> .env
-echo "PUBLIC_BASE_URL=https://api.yourdomain.com" >> .env
-echo "CORS_ALLOW_ORIGINS=https://vitabridge.org" >> .env
+git clone https://github.com/Loo1015/vitabridge-server.git
+cd vitabridge-server
 
-docker compose up -d --build
+# Generate .env interactively (supports Cloudflare Tunnel, Caddy, Tailscale, or host Nginx)
+./scripts/init-selfhost.sh
+
+# Example: start with built-in Caddy automatic HTTPS
+docker compose --env-file .env -f deploy/compose.selfhost.yml -f deploy/compose.caddy.yml up -d
 ```
+
+For home servers without open ports, choose `tunnel` (Cloudflare Tunnel) or host `tailscale serve` / `tailscale funnel`. See the full [Self-Hosting Guide](https://github.com/Loo1015/vitabridge-server/blob/main/docs/SELF_HOSTING.md) for mode comparisons, backups, and troubleshooting.
