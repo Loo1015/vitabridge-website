@@ -86,6 +86,7 @@ const checks = ['', '/en'].flatMap(prefix => {
   return [
     ...pages.map(page => {
       const content = [];
+      const forbidden = [];
 
       if (page === '/') {
         const mediaBase = prefix ? '/media/en/hero' : '/media/hero';
@@ -137,13 +138,19 @@ const checks = ['', '/en'].flatMap(prefix => {
           'https://api.vitabridge.org/v1/health/guide',
           '/v1/dashboard/pins'
         );
-      if (page.startsWith('/legal/') && page !== '/legal/') content.push(draft);
+      if (page.startsWith('/legal/') && page !== '/legal/') {
+        forbidden.push(draft, 'TODO');
+      }
+      if (page === '/legal/privacy/' || page === '/legal/data-deletion/') {
+        content.push('haonanl409@gmail.com');
+      }
 
       const versionLabels = page === '/' ? 2 : page === '/download/' ? 1 : 0;
       return {
         route: prefix + page,
         status: 200,
         content,
+        forbidden,
         normalizedLang,
         versionLabels,
       };
@@ -205,6 +212,7 @@ try {
     route,
     status,
     content,
+    forbidden = [],
     normalizedLang,
     versionLabels = 0,
   } of checks) {
@@ -218,6 +226,8 @@ try {
     }
     for (const needle of content)
       assert.ok(body.includes(needle), `${route} missing ${needle}`);
+    for (const needle of forbidden)
+      assert.ok(!body.includes(needle), `${route} unexpectedly contains ${needle}`);
     console.log(`OK ${response.status} ${route}`);
   }
 } finally {
