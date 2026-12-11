@@ -227,7 +227,10 @@ try {
     for (const needle of content)
       assert.ok(body.includes(needle), `${route} missing ${needle}`);
     for (const needle of forbidden)
-      assert.ok(!body.includes(needle), `${route} unexpectedly contains ${needle}`);
+      assert.ok(
+        !body.includes(needle),
+        `${route} unexpectedly contains ${needle}`
+      );
     console.log(`OK ${response.status} ${route}`);
   }
 } finally {
