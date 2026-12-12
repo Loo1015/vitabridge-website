@@ -32,15 +32,31 @@ Pick whichever method fits your setup (the key stays valid indefinitely as long 
 
 ### Step 3: Force-stop the vendor app (do NOT unpair!) and connect in VitaBridge
 
-1. **Critical rule**: Once you have the key, **never tap “Unpair” or “Factory reset”** inside the vendor app—unpairing rotates or wipes the key immediately. Instead, **Force stop** or **Uninstall** the vendor app (or revoke its Nearby devices permission) so it releases the Bluetooth link.
-2. Open VitaBridge → **Devices** → tap **`+`** to scan (on Android 8–11, ensure the system Location toggle is turned on).
-3. Select your device to open its authentication settings:
-   - **Wearable AuthKey**: Enter `0x` followed by the 32 hex characters (`0x8f3a...`).
+1. **Critical rule**: Once you have the key, **never tap “Unpair” or “Factory reset”** inside the vendor app—unpairing rotates or wipes the key immediately.
+   - If your wearable’s vendor app has a **“Discoverable”** toggle (common on Xiaomi / Redmi / Amazfit wearables), turn it **on** first, then **Force stop** or **Uninstall** the vendor app (or revoke its Nearby devices permission) so it releases the Bluetooth link.
+2. Open VitaBridge → **Devices** → tap **`+`** to scan (on Android 8–11, ensure the system Location toggle is turned on; for smart scales, wake the display first).
+3. Select your device to open the pairing key screen (or for an already-added device, open **Devices → tap the device card → Hardware settings → Auth Key**):
+   - **Wearable AuthKey**: Enter `0x` followed by the 32 hex characters (`0x8f3a...`; pasting a bare 32-char hex string on the pairing key screen also prepends `0x` automatically).
    - **S400 / S800 Bindkey**: Paste the 32 hex characters directly.
 4. Save and connect. If stale OS bonding blocks the handshake, forget the device once in Android’s system Bluetooth settings and initiate pairing again from VitaBridge.
 
-## Quick pairing troubleshooting
+## Still not showing up? 3 fallback steps
 
-- **Device does not appear during scan**: Usually caused by the official vendor app still holding an active BLE connection in the background, or an older phone nearby auto-reconnecting. Turn off Bluetooth on secondary phones and force-stop the vendor app.
+If the scan list stays empty or your device does not appear after tapping **`+`**, work through these three checks in order:
+
+1. **Release active links and enable advertising (most common)**:
+   - Confirm the vendor app is **Force stopped** (never unpaired) and turn off Bluetooth on any other phone that previously connected to the device.
+   - Many Xiaomi / Redmi / Amazfit bands stop advertising after the vendor app is stopped unless **“Discoverable”** was enabled inside the vendor app beforehand.
+   - Wake the device screen, keep it close to the phone, and on Android 8–11 or custom ROMs (MIUI, HyperOS, ColorOS), try turning on the system **Location** toggle briefly.
+2. **Enable “Discover unsupported devices” and scan again**:
+   - Tap the **gear icon** in the top-right corner of the scan screen and turn on **Discover unsupported devices**, then scan again.
+   - If your device’s advertisement was not auto-recognized, it will now show up alongside nearby Bluetooth devices. **Long-press** it → **Add test device** → choose your exact model to enter the key and pairing flow.
+3. **Already have the MAC address? Add the device manually**:
+   - If your key extractor already printed the device’s Bluetooth MAC address (for example `AA:BB:CC:DD:EE:FF`), you do not need to wait for a Bluetooth scan:
+   - Go to **Settings → Advanced settings → Diagnostics & compatibility → Device debug console → Add test device**, paste the MAC address, and select your exact model.
+   - Return to **Devices**, tap the newly added device card → **Hardware settings** → **Auth Key**, paste your key (include the `0x` prefix for wearables), save, and tap **Connect**.
+
+## More pairing troubleshooting
+
 - **Handshake fails or disconnects right away**: Double-check the `0x` prefix on wearable AuthKeys, strip accidental spaces, and confirm the device was not unpaired in the vendor app after extracting the key.
 - **Xiaomi Scale S400 shows no persistent connection**: By design, S400 uses zero-drain passive MiBeacon v5 advertisements rather than an active GATT link. Once your 32-char Bindkey is saved, step barefoot onto the scale until its display finishes blinking—VitaBridge decrypts the broadcast automatically.
