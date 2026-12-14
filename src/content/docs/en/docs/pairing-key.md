@@ -52,9 +52,9 @@ If the scan list stays empty or your device does not appear after tapping **`+`*
    - Tap the **gear icon** in the top-right corner of the scan screen and turn on **Discover unsupported devices**, then scan again.
    - If your device’s advertisement was not auto-recognized, it will now show up alongside nearby Bluetooth devices. **Long-press** it → **Add test device** → choose your exact model to enter the key and pairing flow.
 3. **Already have the MAC address? Add the device manually**:
-   - If your key extractor already printed the device’s Bluetooth MAC address (for example `AA:BB:CC:DD:EE:FF`), you do not need to wait for a Bluetooth scan:
-   - Go to **Settings → Advanced settings → Diagnostics & compatibility → Device debug console → Add test device**, paste the MAC address, and select your exact model.
-   - Return to **Devices**, tap the newly added device card → **Hardware settings** → **Auth Key**, paste your key (include the `0x` prefix for wearables), save, and tap **Connect**.
+   - If your key extractor already printed the device’s Bluetooth MAC address (for example `AA:BB:CC:DD:EE:FF`), you do not need to wait for a Bluetooth scan (`v0.1.0-beta.4`+ adds a direct shortcut on the scan screen):
+   - Tap **“Have a MAC address? Add manually”** on the empty-scan card (or open the top-right menu → **“Add manually by MAC”**), paste the MAC address (colons, hyphens, spaces, or bare 12-hex strings are normalized automatically), and select your exact model.
+   - Enter your key and connect right away, or tap **“Save device, enter key later”** if you don’t have the key handy yet—when ready, open **Devices → tap the device card → Hardware settings → Auth Key** (include the `0x` prefix for wearables), save, and tap **Connect**.
 
 ## More pairing troubleshooting
 
