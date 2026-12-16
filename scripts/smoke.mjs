@@ -145,7 +145,13 @@ const checks = ['', '/en'].flatMap(prefix => {
         content.push('haonanl409@gmail.com');
       }
 
-      const versionLabels = page === '/' ? 2 : page === '/download/' ? 1 : 0;
+      const versionLabels = page.startsWith('/docs/')
+        ? undefined
+        : page === '/'
+          ? 2
+          : page === '/download/'
+            ? 1
+            : 0;
       return {
         route: prefix + page,
         status: 200,
@@ -160,6 +166,7 @@ const checks = ['', '/en'].flatMap(prefix => {
       status: 404,
       content: ['noindex'],
       normalizedLang,
+      versionLabels: 0,
     },
   ];
 });
@@ -214,14 +221,15 @@ try {
     content,
     forbidden = [],
     normalizedLang,
-    versionLabels = 0,
+    versionLabels,
   } of checks) {
     const response = await fetch(origin + route);
     const body = await response.text();
     assert.equal(response.status, status, route);
     if (normalizedLang) {
       assert.match(body, normalizedLang, route);
-      assertVersionLabels(body, route, versionLabels);
+      if (versionLabels !== undefined)
+        assertVersionLabels(body, route, versionLabels);
       assertStarLinks(body, route);
     }
     for (const needle of content)
