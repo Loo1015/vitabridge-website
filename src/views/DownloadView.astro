@@ -4,7 +4,7 @@ import Heading from '@components/Heading.astro';
 import Icon from '@components/ui/icons/Icon.astro';
 import GithubBtn from '@components/ui/buttons/GithubBtn.astro';
 import { localePath, LOCALE_INFO } from '@utils/locale';
-import { getRelease } from '@utils/release';
+import { getRelease, trackedDownloadUrl } from '@utils/release';
 import { apkSigningCertSha256, issues } from '@utils/project';
 import { headingText } from '@/copy/headings';
 
@@ -17,6 +17,8 @@ const {
   locale,
 } = Astro.locals;
 const release = await getRelease();
+const downloadUrl = trackedDownloadUrl(release.tag, 'site');
+const mirrorUrl = trackedDownloadUrl(release.tag, 'site-github');
 const title = thanks ? copy.thanksTitle : copy.title;
 const path = (url: string) => localePath(locale, url);
 const downloadLabel = release.source === 'r2' ? copy.primary : copy.fallback;
@@ -44,11 +46,11 @@ const date = new Intl.DateTimeFormat(intl, {
     {thanks ? (
       <div class="card download-card thanks">
         <div class="actions">
-          <a class="button primary" href={release.apk_url} data-autostart>
+          <a class="button primary" href={downloadUrl} data-autostart>
             {downloadLabel}
           </a>
           {release.source === 'r2' && (
-            <a class="button secondary" href={release.github_url}>
+            <a class="button secondary" href={mirrorUrl}>
               {copy.mirror}
             </a>
           )}
@@ -81,7 +83,7 @@ const date = new Intl.DateTimeFormat(intl, {
             <a class="button primary" href={path('/download/thanks/')}>
               {downloadLabel}
             </a>
-            <a class="button secondary" href={release.github_url}>
+            <a class="button secondary" href={mirrorUrl}>
               {copy.mirror}
             </a>
             <a class="button secondary" href={path('/dashboard/')}>

@@ -185,6 +185,16 @@ async function resolveRelease(): Promise<Release> {
   return { ...localRelease, source: 'committed-fallback' };
 }
 
+const downloadTrackUrl = 'https://api.vitabridge.org/v1/app/download';
+
+export function trackedDownloadUrl(
+  tag: string,
+  channel: 'site' | 'site-github'
+): string {
+  const filename = `VitaBridge-${tag}-release.apk`;
+  return `${downloadTrackUrl}/${tag}/${filename}?channel=${channel}`;
+}
+
 let pendingRelease: Promise<Release> | undefined;
 
 export function getRelease() {

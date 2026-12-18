@@ -24,6 +24,8 @@ const release = JSON.parse(
 assert.match(release.tag, /^v\d+\.\d+\.\d+/);
 assert.equal(release.tag, `v${release.version}`);
 assert.match(release.sha256, /^[a-f0-9]{64}$/);
+const trackedDownload = channel =>
+  `https://api.vitabridge.org/v1/app/download/${release.tag}/VitaBridge-${release.tag}-release.apk?channel=${channel}`;
 const policies = [
   'privacy',
   'cloud-terms',
@@ -124,13 +126,13 @@ const checks = ['', '/en'].flatMap(prefix => {
           'SHA-256',
           release.sha256,
           apkSigningCertSha256,
-          release.github_url,
+          trackedDownload('site-github'),
           release.notes_url,
           'nodomain.freeyourgadget.vitabridge'
         );
       if (page === '/download/thanks/')
         content.push(
-          `href="${release.apk_url}" data-autostart`,
+          `href="${trackedDownload('site')}" data-autostart`,
           `${github}/issues`
         );
       if (page === '/docs/mcp-rest/')
