@@ -1,4 +1,4 @@
-import { copyFile, readdir, stat } from 'node:fs/promises';
+import { copyFile, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,3 +21,42 @@ async function verifyAssetSizes(directory) {
 }
 
 await verifyAssetSizes(dist);
+
+const headersFile = join(dist, '_headers');
+const headers = await readFile(headersFile, 'utf8');
+const baseCsp = headers.match(/^  Content-Security-Policy: (.+)$/m)?.[1];
+const beaconScript = 'https://static.cloudflareinsights.com/beacon.min.js';
+if (!baseCsp || !baseCsp.includes("script-src 'self'"))
+  throw new Error('Cannot locate the default CSP for public analytics');
+const publicCsp = baseCsp.replace(
+  "script-src 'self'",
+  "script-src 'self' " + beaconScript
+);
+
+// Absolute production rules sort after the default /* rule, including for /.
+// Leave dashboards, download confirmation pages, and future routes opt-out.
+const publicPages = [
+  '/',
+  '/features/',
+  '/devices/',
+  '/ai/',
+  '/download/',
+  '/docs/',
+  '/docs/*',
+  '/legal/',
+  '/legal/*',
+];
+const analyticsRules = ['', '/en']
+  .flatMap(locale =>
+    publicPages.map(path => 'https://vitabridge.org' + locale + path)
+  )
+  .map(
+    route =>
+      route +
+      '\n  ! Content-Security-Policy\n  Content-Security-Policy: ' +
+      publicCsp
+  );
+await writeFile(
+  headersFile,
+  headers.trimEnd() + '\n\n' + analyticsRules.join('\n\n') + '\n'
+);

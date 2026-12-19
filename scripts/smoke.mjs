@@ -18,6 +18,45 @@ assert.equal(
 );
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+const headers = await readFile(resolve(dist, '_headers'), 'utf8');
+const analyticsRules = headers
+  .trimEnd()
+  .split(/\n\s*\n/)
+  .filter(rule =>
+    rule.includes('https://static.cloudflareinsights.com/beacon.min.js')
+  );
+const expectedAnalyticsPaths = ['', '/en'].flatMap(prefix =>
+  [
+    '/',
+    '/features/',
+    '/devices/',
+    '/ai/',
+    '/download/',
+    '/docs/',
+    '/docs/*',
+    '/legal/',
+    '/legal/*',
+  ].map(page => 'https://vitabridge.org' + prefix + page)
+);
+assert.deepEqual(
+  analyticsRules.map(rule => rule.split('\n')[0]),
+  expectedAnalyticsPaths
+);
+const defaultCsp = headers.match(/^  Content-Security-Policy: (.+)$/m)?.[1];
+assert.ok(defaultCsp);
+assert.doesNotMatch(defaultCsp, /cloudflareinsights\.com/);
+for (const rule of analyticsRules) {
+  assert.ok(rule.includes('\n  ! Content-Security-Policy\n'));
+  assert.ok(
+    rule.endsWith(
+      '  Content-Security-Policy: ' +
+        defaultCsp.replace(
+          "script-src 'self'",
+          "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js"
+        )
+    )
+  );
+}
 const release = JSON.parse(
   await readFile(resolve(dist, 'release.json'), 'utf8')
 );
