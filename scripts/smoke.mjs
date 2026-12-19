@@ -23,7 +23,7 @@ const analyticsRules = headers
   .trimEnd()
   .split(/\n\s*\n/)
   .filter(rule =>
-    rule.includes('https://static.cloudflareinsights.com/beacon.min.js')
+    rule.includes('https://static.cloudflareinsights.com')
   );
 const expectedAnalyticsPaths = ['', '/en'].flatMap(prefix =>
   [
@@ -52,7 +52,7 @@ for (const rule of analyticsRules) {
       '  Content-Security-Policy: ' +
         defaultCsp.replace(
           "script-src 'self'",
-          "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js"
+          "script-src 'self' https://static.cloudflareinsights.com"
         )
     )
   );

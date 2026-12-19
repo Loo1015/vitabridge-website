@@ -25,7 +25,7 @@ await verifyAssetSizes(dist);
 const headersFile = join(dist, '_headers');
 const headers = await readFile(headersFile, 'utf8');
 const baseCsp = headers.match(/^  Content-Security-Policy: (.+)$/m)?.[1];
-const beaconScript = 'https://static.cloudflareinsights.com/beacon.min.js';
+const beaconScript = 'https://static.cloudflareinsights.com';
 if (!baseCsp || !baseCsp.includes("script-src 'self'"))
   throw new Error('Cannot locate the default CSP for public analytics');
 const publicCsp = baseCsp.replace(
